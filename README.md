@@ -18,7 +18,7 @@ google-apps-script/      Backend for the "Tell me about your project" form (see 
 
 ## Features
 
-- **4 languages** (EN / PL / DE / RU) switched client-side, no reload — see the `TRANSLATIONS` object at the top of `js/script.js`. All page text is edited there, matched to the page via `data-i18n="key"` attributes.
+- **7 languages** (EN / PL / DE / FR / IT / ES / RU) switched client-side, no reload — see the `TRANSLATIONS` object at the top of `js/script.js`. All page text is edited there, matched to the page via `data-i18n="key"` attributes.
 - **Demo project mockups** — service calculator, booking widget, product configurator, order list, and a contact form with live validation (name / email format / phone with a real country-code picker), all client-side only.
 - SEO basics wired in: Open Graph, Twitter Card, JSON-LD (`ProfessionalService`), canonical URL — search `REPLACE_WITH_YOUR_DOMAIN` in `index.html` once the site has a real domain.
 

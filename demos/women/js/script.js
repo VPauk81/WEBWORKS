@@ -45,7 +45,7 @@
 
   // Сайт всегда открывается на английском; выбор языка не запоминается.
   let lang = "en";
-  const LOCALES = { en: "en-GB", pl: "pl-PL", de: "de-DE", ru: "ru-RU" };
+  const LOCALES = { en: "en-GB", pl: "pl-PL", de: "de-DE", fr: "fr-FR", it: "it-IT", es: "es-ES", ru: "ru-RU" };
   const locale = () => LOCALES[lang] || "en-GB";
   const t = (key, ...args) => {
     let s = dict[lang]?.[key] ?? en[key] ?? key;

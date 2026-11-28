@@ -2153,6 +2153,22 @@
   }
   /* taps fire at once (no double-tap-zoom wait) on every button and link-button */
   .btn, .featured-frame, .nav-links a, .lang-switch button{ touch-action:manipulation; -webkit-tap-highlight-color:transparent; }
+  /* seven language buttons, flags on every device: on phones and on narrower computer windows the flag sits
+     above the code, so the row stays on one line (even on a 320 px phone) */
+  @media (max-width: 520px){
+    .lang-switch button{ flex-direction:column; gap:3px; padding:5px 7px 4px; line-height:1.1; }
+    .lang-switch .lang-flag{ width:20px; height:15px; }
+  }
+  @media (max-width: 360px){ .lang-switch button{ padding:5px 5px 4px; font-size:11px; } }
+  @media (min-width: 861px) and (max-width: 1439px){
+    .nav-row .lang-switch button{ flex-direction:column; gap:3px; padding:4px 7px 3px; line-height:1.1; font-size:11px; }
+    .nav-row .nav-links{ gap:18px; }
+    .nav-row .nav-right{ gap:12px; }
+  }
+  /* small laptop windows: menu and language row no longer fit side by side, so the header uses two lines */
+  @media (min-width: 861px) and (max-width: 1099px){
+    .nav-row{ flex-wrap:wrap; justify-content:center; height:auto; padding-top:8px; padding-bottom:8px; row-gap:8px; column-gap:24px; }
+  }
   @keyframes arrowDown{
     0%,100%{ transform:translateY(-6px); opacity:.35; }
     50%{ transform:translateY(8px); opacity:1; }

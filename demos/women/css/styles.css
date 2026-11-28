@@ -49,6 +49,8 @@ button { cursor: pointer; }
 .btn--soft { background: #fff; border-color: var(--blush-2); color: var(--plum-2); }
 .btn--soft:hover { background: var(--rose-soft); transform: translateY(-2px); }
 .btn:disabled { opacity: .5; cursor: not-allowed; transform: none; }
+/* narrow phones: long button texts (French, German) wrap instead of widening the page */
+@media (max-width: 480px) { .btn { white-space: normal; text-align: center; padding-block: 8px; } }
 
 /* Header */
 .header { position: sticky; top: 0; z-index: 50; background: rgba(255, 248, 244, .92); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom: 1px solid transparent; transition: border-color .2s, box-shadow .2s; }
@@ -337,3 +339,16 @@ button { cursor: pointer; }
   .marquee__track, .petals, .float-card { animation: none; }
   .js .reveal { opacity: 1; transform: none; transition: none; }
 }
+
+/* Flags in the language switcher, on every device (images, because Windows does not draw emoji flags) */
+.lang__toggle > .ico:not(.lang__caret) { display: none; }
+#langCurrent::before, .lang__menu [data-lang]::before { content: ""; flex: none; display: inline-block; width: 20px; height: 15px; border-radius: 2px; background: url(https://flagcdn.com/48x36/gb.png) center / cover no-repeat; box-shadow: 0 0 0 1px rgba(0, 0, 0, .18); }
+#langCurrent::before { margin-right: 6px; vertical-align: -2px; }
+html[lang="pl"] #langCurrent::before, .lang__menu [data-lang="pl"]::before { background-image: url(https://flagcdn.com/48x36/pl.png); }
+html[lang="de"] #langCurrent::before, .lang__menu [data-lang="de"]::before { background-image: url(https://flagcdn.com/48x36/de.png); }
+html[lang="fr"] #langCurrent::before, .lang__menu [data-lang="fr"]::before { background-image: url(https://flagcdn.com/48x36/fr.png); }
+html[lang="it"] #langCurrent::before, .lang__menu [data-lang="it"]::before { background-image: url(https://flagcdn.com/48x36/it.png); }
+html[lang="es"] #langCurrent::before, .lang__menu [data-lang="es"]::before { background-image: url(https://flagcdn.com/48x36/es.png); }
+html[lang="ru"] #langCurrent::before, .lang__menu [data-lang="ru"]::before { background-image: url(https://flagcdn.com/48x36/ru.png); }
+/* 320 px phones: keep the logo, the language switcher and the menu button inside the screen */
+@media (max-width: 360px) { .header__inner { gap: 8px; } .header__actions { gap: 6px; } .logo__text { font-size: 17px; } .logo__text small { display: none; } .logo__mark { width: 34px; height: 34px; } .lang__toggle { padding-inline: 8px; gap: 3px; } .lang__caret { display: none; } }

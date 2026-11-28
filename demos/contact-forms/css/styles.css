@@ -305,3 +305,14 @@ button { cursor: pointer; }
   .burger { width: 40px; height: 40px; }
   .stat { padding: 10px 8px; }
 }
+
+/* Flags in the language switcher, on every device (images, because Windows does not draw emoji flags) */
+.lang__toggle > .ico:not(.lang__caret) { display: none; }
+#langCurrent::before, .lang__menu [data-lang]::before { content: ""; flex: none; display: inline-block; width: 20px; height: 15px; border-radius: 2px; background: url(https://flagcdn.com/48x36/gb.png) center / cover no-repeat; box-shadow: 0 0 0 1px rgba(0, 0, 0, .18); }
+#langCurrent::before { margin-right: 6px; vertical-align: -2px; }
+html[lang="pl"] #langCurrent::before, .lang__menu [data-lang="pl"]::before { background-image: url(https://flagcdn.com/48x36/pl.png); }
+html[lang="de"] #langCurrent::before, .lang__menu [data-lang="de"]::before { background-image: url(https://flagcdn.com/48x36/de.png); }
+html[lang="fr"] #langCurrent::before, .lang__menu [data-lang="fr"]::before { background-image: url(https://flagcdn.com/48x36/fr.png); }
+html[lang="it"] #langCurrent::before, .lang__menu [data-lang="it"]::before { background-image: url(https://flagcdn.com/48x36/it.png); }
+html[lang="es"] #langCurrent::before, .lang__menu [data-lang="es"]::before { background-image: url(https://flagcdn.com/48x36/es.png); }
+html[lang="ru"] #langCurrent::before, .lang__menu [data-lang="ru"]::before { background-image: url(https://flagcdn.com/48x36/ru.png); }

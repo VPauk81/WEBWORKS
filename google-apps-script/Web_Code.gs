@@ -285,14 +285,16 @@ function handleInquiry(data) {
   // Письмо клиенту — "спасибо, получил заявку". safeSendEmail сама
   // пишет в столбец C метку времени + ✅ или причину ошибки.
   if (data.email) {
+    // на языке, на котором клиент смотрел сайт
+    const T = STATUS_LANG[data.language] || STATUS_LANG.ru;
     safeSendEmail({
       to: data.email,
       replyTo: OWNER_EMAIL,
-      subject: "Спасибо за заявку — WEBWORKS",
+      subject: T.thanksSubject + " — WEBWORKS",
       body:
-        "Здравствуйте" + (data.name ? ", " + data.name : "") + "!\n\n" +
-        "Я получил вашу заявку (" + orderID + ") и скоро свяжусь с вами.\n\n" +
-        "С уважением,\nWEBWORKS"
+        T.greeting + (data.name ? ", " + data.name : "") + (T.greetingEnd || "!") + "\n\n" +
+        T.thanksBody.replace("{id}", orderID) + "\n\n" +
+        T.regards + "\nWEBWORKS"
     }, sheet, row, "письмо клиенту");
   } else {
     sheet.getRange(row, COL_CLIENT_EMAIL).setValue("—");
@@ -352,7 +354,9 @@ const STATUS_LANG = {
     completedText: "Ваш проект полностью завершён.",
     cancelledText: "К сожалению, ваша заявка была отменена.",
     order: "Номер заявки", orderWord: "Заявка", status: "Статус",
-    progressLink: "Посмотреть текущий прогресс по вашему сайту:"
+    progressLink: "Посмотреть текущий прогресс по вашему сайту:",
+    thanksSubject: "Спасибо за заявку", greeting: "Здравствуйте", regards: "С уважением,",
+    thanksBody: "Я получил вашу заявку ({id}) и скоро свяжусь с вами."
   },
 
   pl: {
@@ -370,7 +374,9 @@ const STATUS_LANG = {
     completedText: "Projekt został zakończony.",
     cancelledText: "Niestety zgłoszenie zostało anulowane.",
     order: "Numer zgłoszenia", orderWord: "Zgłoszenie", status: "Status",
-    progressLink: "Zobacz aktualny postęp Twojej strony:"
+    progressLink: "Zobacz aktualny postęp Twojej strony:",
+    thanksSubject: "Dziękuję za zgłoszenie", greeting: "Dzień dobry", regards: "Z poważaniem,",
+    thanksBody: "Otrzymałem Twoje zgłoszenie ({id}) i wkrótce się skontaktuję."
   },
 
   en: {
@@ -388,7 +394,9 @@ const STATUS_LANG = {
     completedText: "Your project has been completed.",
     cancelledText: "Unfortunately your inquiry has been cancelled.",
     order: "Inquiry number", orderWord: "Inquiry", status: "Status",
-    progressLink: "See the current progress on your website:"
+    progressLink: "See the current progress on your website:",
+    thanksSubject: "Thank you for your inquiry", greeting: "Hello", regards: "Best regards,",
+    thanksBody: "I have received your inquiry ({id}) and will contact you soon."
   },
 
   de: {
@@ -406,7 +414,69 @@ const STATUS_LANG = {
     completedText: "Ihr Projekt ist vollständig abgeschlossen.",
     cancelledText: "Leider wurde Ihre Anfrage storniert.",
     order: "Anfragenummer", orderWord: "Anfrage", status: "Status",
-    progressLink: "Aktuellen Fortschritt Ihrer Website ansehen:"
+    progressLink: "Aktuellen Fortschritt Ihrer Website ansehen:",
+    thanksSubject: "Vielen Dank für Ihre Anfrage", greeting: "Hallo", regards: "Mit freundlichen Grüßen",
+    thanksBody: "Ich habe Ihre Anfrage ({id}) erhalten und melde mich bald bei Ihnen."
+  },
+
+  fr: {
+    new: "🟢 Nouvelle", checking: "🟡 En vérification", payment: "🟠 En attente de paiement",
+    working: "🔵 En cours", ready: "🟣 Prête", sent: "📦 Envoyée",
+    completed: "✔️ Terminée", cancelled: "❌ Annulée",
+
+    hello: "Bonjour !",
+    received: "Votre demande a bien été reçue.",
+    verify: "Nous avons commencé à examiner votre demande.",
+    paymentText: "Votre projet est en attente de paiement.",
+    workingText: "Nous avons commencé à travailler sur votre projet.",
+    readyText: "Votre projet est prêt.",
+    sentText: "Les fichiers de votre projet ont été envoyés.",
+    completedText: "Votre projet est entièrement terminé.",
+    cancelledText: "Malheureusement, votre demande a été annulée.",
+    order: "Numéro de demande ", orderWord: "Demande", status: "Statut ",   // по-французски перед ":" пробел
+    progressLink: "Voir l'avancement actuel de votre site :",
+    thanksSubject: "Merci pour votre demande", greeting: "Bonjour", greetingEnd: " !", regards: "Cordialement,",
+    thanksBody: "J'ai bien reçu votre demande ({id}) et je vous contacte très bientôt."
+  },
+
+  it: {
+    new: "🟢 Nuova", checking: "🟡 In verifica", payment: "🟠 In attesa di pagamento",
+    working: "🔵 In lavorazione", ready: "🟣 Pronta", sent: "📦 Inviata",
+    completed: "✔️ Completata", cancelled: "❌ Annullata",
+
+    hello: "Buongiorno!",
+    received: "La tua richiesta è stata ricevuta.",
+    verify: "Abbiamo iniziato a esaminare la tua richiesta.",
+    paymentText: "Il tuo progetto è in attesa di pagamento.",
+    workingText: "Abbiamo iniziato a lavorare al tuo progetto.",
+    readyText: "Il tuo progetto è pronto.",
+    sentText: "I file del tuo progetto sono stati inviati.",
+    completedText: "Il tuo progetto è completato.",
+    cancelledText: "Purtroppo la tua richiesta è stata annullata.",
+    order: "Numero richiesta", orderWord: "Richiesta", status: "Stato",
+    progressLink: "Guarda l'avanzamento attuale del tuo sito:",
+    thanksSubject: "Grazie per la tua richiesta", greeting: "Buongiorno", regards: "Cordiali saluti,",
+    thanksBody: "Ho ricevuto la tua richiesta ({id}) e ti contatterò presto."
+  },
+
+  es: {
+    new: "🟢 Nueva", checking: "🟡 En revisión", payment: "🟠 Pendiente de pago",
+    working: "🔵 En curso", ready: "🟣 Lista", sent: "📦 Enviada",
+    completed: "✔️ Completada", cancelled: "❌ Cancelada",
+
+    hello: "¡Hola!",
+    received: "Hemos recibido tu solicitud.",
+    verify: "Hemos empezado a revisar tu solicitud.",
+    paymentText: "Tu proyecto está pendiente de pago.",
+    workingText: "Hemos empezado a trabajar en tu proyecto.",
+    readyText: "Tu proyecto está listo.",
+    sentText: "Los archivos de tu proyecto se han enviado.",
+    completedText: "Tu proyecto se ha completado.",
+    cancelledText: "Lamentablemente, tu solicitud se ha cancelado.",
+    order: "Número de solicitud", orderWord: "Solicitud", status: "Estado",
+    progressLink: "Consulta el avance actual de tu sitio:",
+    thanksSubject: "Gracias por tu solicitud", greeting: "¡Hola", regards: "Un saludo,",
+    thanksBody: "He recibido tu solicitud ({id}) y me pondré en contacto contigo pronto."
   }
 
 };
@@ -471,13 +541,14 @@ function checkStatusChanges(e) {
       completed: T.completedText, cancelled: T.cancelledText
     };
 
-    const subject = T.orderWord + " " + orderID + " — " + status;
+    // статус в таблице всегда по-русски, а клиенту — на языке его заявки
+    const subject = T.orderWord + " " + orderID + " — " + T[key];
     const body =
       T.hello + "\n\n" +
       MESSAGES[key] + "\n\n" +
       (progressLink && progressStatuses[key] ? T.progressLink + " " + progressLink + "\n\n" : "") +
       T.order + ": " + orderID + "\n" +
-      T.status + ": " + status + "\n\n" +
+      T.status + ": " + T[key] + "\n\n" +
       "WEBWORKS";
 
     safeSendEmail({ to: email, replyTo: OWNER_EMAIL, subject: subject, body: body }, sheet, row, "письмо клиенту, статус");
@@ -1025,6 +1096,9 @@ const LANG_COUNTRY_FALLBACK = {
   pl: "Польша (по языку)",
   de: "Германия/Австрия/Швейцария (по языку)",
   ru: "Россия/СНГ (по языку)",
+  fr: "Франция/франкоязычные страны (по языку)",
+  it: "Италия (по языку)",
+  es: "Испания/испаноязычные страны (по языку)",
   en: "Англоязычный регион (по языку)"
 };
 
@@ -2009,6 +2083,9 @@ const LANGUAGE_META = {
   pl: { flag: "🇵🇱", name: "Polski" },
   de: { flag: "🇩🇪", name: "Deutsch" },
   en: { flag: "🇬🇧", name: "English" },
+  fr: { flag: "🇫🇷", name: "Français" },
+  it: { flag: "🇮🇹", name: "Italiano" },
+  es: { flag: "🇪🇸", name: "Español" },
   unknown: { flag: "🌐", name: "Неизвестно" }
 };
 

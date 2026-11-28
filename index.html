@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<!-- The site has its own EN/PL/DE/RU switcher, so phones must NOT machine-translate
+<!-- The site has its own EN/PL/DE/FR/IT/ES/RU switcher, so phones must NOT machine-translate
      it: in-app browsers (Viber, etc.) otherwise auto-run Google Translate on the
      English default and the visitor sees garbled, error-ridden text. -->
 <meta name="google" content="notranslate">
@@ -20,7 +20,7 @@
 <script>try{var n=navigator,c=n.connection||{};if((n.hardwareConcurrency&&n.hardwareConcurrency<=4)||(n.deviceMemory&&n.deviceMemory<=4)||c.saveData){document.documentElement.className+=' perf-lite'}}catch(e){}</script>
 <script>
 (function(){
-  var PAGE_BUILD = 67;
+  var PAGE_BUILD = 68;
   try {
     fetch("version.json?_=" + Date.now(), { cache: "no-store" })
       .then(function(r){ return r.ok ? r.text() : null; })
@@ -48,6 +48,9 @@
 <meta property="og:locale" content="en_US">
 <meta property="og:locale:alternate" content="pl_PL">
 <meta property="og:locale:alternate" content="de_DE">
+<meta property="og:locale:alternate" content="fr_FR">
+<meta property="og:locale:alternate" content="it_IT">
+<meta property="og:locale:alternate" content="es_ES">
 <meta property="og:locale:alternate" content="ru_RU">
 <!-- Social preview image — no og-image.jpg exists yet. Add a real 1200x630px
      PNG/JPG to images/ and point this at it (e.g. images/og-image.jpg) —
@@ -78,7 +81,7 @@
   "url": "https://vpauk81.github.io/WEBWORKS/",
   "email": "mailto:s.i.pauchak@gmail.com",
   "areaServed": ["PL", "DE", "EU"],
-  "availableLanguage": ["en", "pl", "de", "ru"],
+  "availableLanguage": ["en", "pl", "de", "fr", "it", "es", "ru"],
   "sameAs": ["https://github.com/VPauk81/WEBWORKS"]
 }
 </script>
@@ -102,7 +105,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <noscript><link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet"></noscript>
 
-<link rel="stylesheet" href="css/style.css?v=116">
+<link rel="stylesheet" href="css/style.css?v=117">
 </head>
 <body>
 
@@ -132,6 +135,9 @@
         <button type="button" data-lang="en" aria-pressed="true"><img class="lang-flag" src="https://flagcdn.com/24x18/gb.png" alt="">EN</button>
         <button type="button" data-lang="pl" aria-pressed="false"><img class="lang-flag" src="https://flagcdn.com/24x18/pl.png" alt="">PL</button>
         <button type="button" data-lang="de" aria-pressed="false"><img class="lang-flag" src="https://flagcdn.com/24x18/de.png" alt="">DE</button>
+        <button type="button" data-lang="fr" aria-pressed="false"><img class="lang-flag" src="https://flagcdn.com/24x18/fr.png" alt="">FR</button>
+        <button type="button" data-lang="it" aria-pressed="false"><img class="lang-flag" src="https://flagcdn.com/24x18/it.png" alt="">IT</button>
+        <button type="button" data-lang="es" aria-pressed="false"><img class="lang-flag" src="https://flagcdn.com/24x18/es.png" alt="">ES</button>
         <button type="button" data-lang="ru" aria-pressed="false"><img class="lang-flag" src="https://flagcdn.com/24x18/ru.png" alt="">RU</button>
       </div>
       <a href="#contact" class="btn btn--primary cta-btn" data-i18n="nav_cta">Start a Project</a>
@@ -152,6 +158,9 @@
       <button type="button" data-lang="en" aria-pressed="true"><img class="lang-flag" src="https://flagcdn.com/24x18/gb.png" alt="">EN</button>
       <button type="button" data-lang="pl" aria-pressed="false"><img class="lang-flag" src="https://flagcdn.com/24x18/pl.png" alt="">PL</button>
       <button type="button" data-lang="de" aria-pressed="false"><img class="lang-flag" src="https://flagcdn.com/24x18/de.png" alt="">DE</button>
+      <button type="button" data-lang="fr" aria-pressed="false"><img class="lang-flag" src="https://flagcdn.com/24x18/fr.png" alt="">FR</button>
+      <button type="button" data-lang="it" aria-pressed="false"><img class="lang-flag" src="https://flagcdn.com/24x18/it.png" alt="">IT</button>
+      <button type="button" data-lang="es" aria-pressed="false"><img class="lang-flag" src="https://flagcdn.com/24x18/es.png" alt="">ES</button>
       <button type="button" data-lang="ru" aria-pressed="false"><img class="lang-flag" src="https://flagcdn.com/24x18/ru.png" alt="">RU</button>
     </div>
     <a href="#contact" class="btn btn--primary cta-btn mobile-panel-cta" data-i18n="nav_cta">Start a Project</a>
@@ -178,7 +187,7 @@
 
       <!-- Honest, verifiable facts only — no invented client/project counts. -->
       <div class="hero-stats">
-        <div class="hero-stat"><span class="num">4</span><span class="label" data-i18n="stat_languages">languages supported</span></div>
+        <div class="hero-stat"><span class="num">7</span><span class="label" data-i18n="stat_languages">languages supported</span></div>
         <div class="hero-stat"><span class="num">9</span><span class="label" data-i18n="stat_services">services offered</span></div>
         <div class="hero-stat"><span class="num">100%</span><span class="label" data-i18n="stat_mobile">mobile-friendly</span></div>
       </div>
@@ -210,7 +219,7 @@
     <p class="video-sound-note"><span class="snd-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 9.5h3.2L12 5.5v13l-4.8-4H4z" fill="currentColor" stroke="none"/><path class="w1" d="M15 9.2a4 4 0 0 1 0 5.6"/><path class="w2" d="M17.6 6.6a7.6 7.6 0 0 1 0 10.8"/></svg></span><span data-i18n="video_sound">The video has sound: turn it on or put on headphones.</span></p>
     <div class="video-frame" id="introVideoFrame">
       <button type="button" class="video-play" id="videoPlay" data-i18n-aria="video_play" aria-label="Play video"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.2v13.6a1 1 0 0 0 1.5.86l11-6.8a1 1 0 0 0 0-1.72l-11-6.8A1 1 0 0 0 8 5.2z" fill="#fff"/></svg></button>
-      <video id="introVideo" data-key="en" playsinline preload="metadata" src="videos/webworks-en.mp4?v=6" data-i18n-aria="video_aria" aria-label="Introduction video"></video>
+      <video id="introVideo" data-key="en" playsinline preload="metadata" src="videos/webworks-en.mp4?v=7" data-i18n-aria="video_aria" aria-label="Introduction video"></video>
       <div class="video-bar" role="group" data-i18n-aria="video_vol_group" aria-label="Video controls"><button type="button" id="vbPlay" class="vb-btn" data-i18n-aria="video_playpause" aria-label="Play / pause"><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.2v13.6a1 1 0 0 0 1.5.86l11-6.8a1 1 0 0 0 0-1.72l-11-6.8A1 1 0 0 0 8 5.2z" fill="#fff" stroke="none"/></svg><svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14" stroke-width="3.4"/></svg></button><span class="vb-time"><span id="vbCur">0:00</span> / <span id="vbDur">--:--</span></span><input type="range" id="vbSeek" class="vb-seek" min="0" max="1000" value="0" step="1" data-i18n-aria="video_seek" aria-label="Position"><button type="button" id="volDown" class="vb-btn" data-i18n-aria="video_quieter" aria-label="Quieter"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12"/></svg></button><button type="button" id="volMute" class="vb-btn" data-i18n-aria="video_mute_toggle" aria-label="Sound on / off"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 9.5h3.2L11.5 5.5v13l-4.8-4H3.5z" fill="#fff" stroke="none"/><path class="vw1" d="M14.6 9.3a4 4 0 0 1 0 5.4"/><path class="vw2" d="M17.4 6.8a7.6 7.6 0 0 1 0 10.4"/><path class="vx" d="M15 9.5l5.5 5M20.5 9.5l-5.5 5"/></svg></button><button type="button" id="volUp" class="vb-btn" data-i18n-aria="video_louder" aria-label="Louder"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12M12 6v12"/></svg></button><button type="button" id="vbFull" class="vb-btn" data-i18n-aria="video_full" aria-label="Fullscreen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button></div>
     </div>
   </div>
@@ -364,7 +373,7 @@
       </div>
 
       <div class="case-facts">
-        <div class="case-fact"><span class="num">4</span><span data-i18n="case_fact_langs">site languages</span></div>
+        <div class="case-fact"><span class="num">7</span><span data-i18n="case_fact_langs">site languages</span></div>
         <div class="case-fact"><span class="num">70</span><span data-i18n="case_fact_countries">countries in the phone picker</span></div>
         <div class="case-fact"><span class="num">8</span><span data-i18n="case_fact_statuses">order statuses with auto-emails</span></div>
         <div class="case-fact"><span class="num">100</span><span data-i18n="case_fact_bp">Lighthouse Best Practices</span></div>
@@ -400,7 +409,7 @@
       <div>
         <p class="desc" data-i18n="p1_desc">A complete website for a car service: services with prices, a price list, reviews, FAQ and online booking.</p>
         <ul class="case-list project-features">
-          <li data-i18n="p1_feat_1">4 languages: EN / PL / DE / RU</li>
+          <li data-i18n="p1_feat_1">7 languages: EN / PL / DE / FR / IT / ES / RU</li>
           <li data-i18n="p1_feat_2">Online booking: make, model, year and engine type</li>
           <li data-i18n="p1_feat_3">Price list with tabs, GDPR consent in the form</li>
           <li data-i18n="p1_feat_4">Works on phones, tablets and computers</li>
@@ -437,7 +446,7 @@
       <div>
         <p class="desc" data-i18n="p2_desc">A complete website for a barbershop: services and prices, barbers, reviews, FAQ and a 4-step online booking.</p>
         <ul class="case-list project-features">
-          <li data-i18n="p2_feat_1">4 languages: EN / PL / DE / RU</li>
+          <li data-i18n="p2_feat_1">7 languages: EN / PL / DE / FR / IT / ES / RU</li>
           <li data-i18n="p2_feat_2">Booking: services, barber, day and free time slot</li>
           <li data-i18n="p2_feat_3">Confirmation with a booking code and calendar file</li>
           <li data-i18n="p2_feat_4">Works on phones, tablets and computers</li>
@@ -474,7 +483,7 @@
       <div>
         <p class="desc" data-i18n="p3_desc">A complete site for custom Arduino / ESP32 devices: a configurator with live price and build time, ready-made kits and a quote request with the e-mails you and your customer receive.</p>
         <ul class="case-list project-features">
-          <li data-i18n="p3_feat_1">4 languages: EN / PL / DE / RU</li>
+          <li data-i18n="p3_feat_1">7 languages: EN / PL / DE / FR / IT / ES / RU</li>
           <li data-i18n="p3_feat_2">Working configurator: pick parts, see the price and build time</li>
           <li data-i18n="p3_feat_3">Ready-made kits and a quote request you can try</li>
           <li data-i18n="p3_feat_4">Works on phones, tablets and computers</li>
@@ -511,7 +520,7 @@
       <div>
         <p class="desc" data-i18n="p4_desc">A complete site for order management: order form, Google Sheets view, status board and the e-mail the customer receives.</p>
         <ul class="case-list project-features">
-          <li data-i18n="p4_feat_1">4 languages: EN / PL / DE / RU</li>
+          <li data-i18n="p4_feat_1">7 languages: EN / PL / DE / FR / IT / ES / RU</li>
           <li data-i18n="p4_feat_2">Working demo: place an order and change its status</li>
           <li data-i18n="p4_feat_3">Automatic e-mail preview at every status change</li>
           <li data-i18n="p4_feat_4">Works on phones, tablets and computers</li>
@@ -548,7 +557,7 @@
       <div>
         <p class="desc" data-i18n="p5_desc">A complete site for contact forms: live validation, a phone field with a country picker, an inbox view and the e-mails you and your customer receive.</p>
         <ul class="case-list project-features">
-          <li data-i18n="p5_feat_1">4 languages: EN / PL / DE / RU</li>
+          <li data-i18n="p5_feat_1">7 languages: EN / PL / DE / FR / IT / ES / RU</li>
           <li data-i18n="p5_feat_2">Working demo: send a message and see your inbox</li>
           <li data-i18n="p5_feat_3">Phone check by country, e-mail and name validation</li>
           <li data-i18n="p5_feat_4">Works on phones, tablets and computers</li>
@@ -585,7 +594,7 @@
       <div>
         <p class="desc" data-i18n="p6_desc">A complete website for a women's beauty studio: services with prices, a nail-shade picker, masters, online booking in four steps and the e-mails you and your client receive.</p>
         <ul class="case-list project-features">
-          <li data-i18n="p6_feat_1">4 languages: EN / PL / DE / RU</li>
+          <li data-i18n="p6_feat_1">7 languages: EN / PL / DE / FR / IT / ES / RU</li>
           <li data-i18n="p6_feat_2">Try a nail shade and add it to your booking</li>
           <li data-i18n="p6_feat_3">Pick a master, a day and a time, then confirm</li>
           <li data-i18n="p6_feat_4">Works on phones, tablets and computers</li>
@@ -858,6 +867,6 @@
   </div>
 </footer>
 
-<script src="js/script.js?v=110" defer></script>
+<script src="js/script.js?v=111" defer></script>
 </body>
 </html>
