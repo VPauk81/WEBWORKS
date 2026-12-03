@@ -14,6 +14,7 @@ tools/build_langs.py     Builds the seven language pages from the template + TRA
 index-legacy.html        Old single page (language switched by JS) — kept until the new pages are approved
 css/style.css            All styles (shared by every language)
 js/script.js             TRANSLATIONS, language switcher, demo calculators, order form (shared)
+js/emblem.js             WebWorks logo: rotating globe with W (header of every page + browser-tab icon)
 images/                  Site images / screenshots
 demos/autoservice/       Full "Auto Service" demo website (own index.html, css/, js/) —
                          opened from the Project 1 card; its screenshot is images/autoservice-demo.jpg

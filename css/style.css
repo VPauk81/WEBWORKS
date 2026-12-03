@@ -154,16 +154,32 @@
     justify-content:space-between;
     height:64px;
   }
+  /* logo: globe emblem (js/emblem.js) + "Web" "Works" in Unbounded, as on the main WebWorks site */
   .brand{
     display:inline-flex;
     align-items:center;
-    gap:9px;
-    font-family:var(--font-head);
-    font-weight:600;
-    font-size:19px;
-    letter-spacing:0.01em;
+    gap:0;
+    font-family:'Unbounded', var(--font-head);
+    font-weight:800;
+    font-size:20px;
+    letter-spacing:-0.03em;
+    color:var(--ink);
+    flex:none;
+    white-space:nowrap;
   }
-  .brand-icon{ width:28px; height:28px; flex-shrink:0; }
+  .brand span{ color:var(--accent); }
+  .brand-mark{ display:inline-flex; flex:none; width:34px; height:34px; margin-right:10px; font-style:normal; }
+  .brand-mark svg{ width:100%; height:100%; overflow:visible; filter:drop-shadow(0 4px 12px rgba(124,92,255,.4)); }
+  @media (hover:hover){ .brand:hover .brand-mark{ animation:emHop .6s cubic-bezier(.2,.8,.2,1); } }
+  @keyframes emHop{ 40%{ transform:translateY(-3px) rotate(-8deg) scale(1.08); } }
+  @media (max-width:380px){ .brand{ font-size:17px; } .brand-mark{ width:28px; height:28px; margin-right:8px; } }
+  /* animations inside the emblem; only the parts that move get a rotation centre */
+  [data-emblem] svg *{ transform-box:view-box; transform-origin:0 0; }
+  .em-flow{ animation:emFlow 1.1s linear infinite; }
+  @keyframes emFlow{ to{ stroke-dashoffset:-11; } }
+  .em-pulse{ animation:emPulse 1.8s ease-in-out infinite; }
+  @keyframes emPulse{ 50%{ opacity:.25; } }
+  @media (prefers-reduced-motion:reduce){ .em-flow, .em-pulse{ animation:none; } }
   .nav-links{
     display:flex;
     gap:36px;
@@ -2142,7 +2158,8 @@
     .lang-switch .lang-flag{ width:20px; height:15px; }
   }
   @media (max-width: 360px){ .lang-switch button, .lang-switch a{ padding:5px 5px 4px; font-size:11px; } }
-  @media (min-width: 861px) and (max-width: 1439px){
+  /* computers: flag above the code in the header language row, so it fits next to the WebWorks logo on every width */
+  @media (min-width: 861px){
     .nav-row .lang-switch button, .nav-row .lang-switch a{ flex-direction:column; gap:3px; padding:4px 7px 3px; line-height:1.1; font-size:11px; }
     .nav-row .nav-links{ gap:18px; }
     .nav-row .nav-right{ gap:12px; }

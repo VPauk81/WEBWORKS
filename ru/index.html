@@ -54,7 +54,7 @@
 <script>try{var n=navigator,c=n.connection||{};if((n.hardwareConcurrency&&n.hardwareConcurrency<=4)||(n.deviceMemory&&n.deviceMemory<=4)||c.saveData){document.documentElement.className+=' perf-lite'}}catch(e){}</script>
 <script>
 (function(){
-  var PAGE_BUILD = 82;
+  var PAGE_BUILD = 83;
   try {
     fetch("../version.json?_=" + Date.now(), { cache: "no-store" })
       .then(function(r){ return r.ok ? r.text() : null; })
@@ -198,8 +198,8 @@
 }
 </script>
 
-<!-- Favicon — inline placeholder monogram (no external file needed). Replace with your own icon later. -->
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23101A21'/%3E%3Ctext x='32' y='42' font-family='Arial,sans-serif' font-size='30' font-weight='700' fill='%232F7D68' text-anchor='middle'%3EW%3C/text%3E%3C/svg%3E">
+<!-- Favicon: placeholder until js/emblem.js swaps in the globe emblem -->
+<link rel="icon" id="favicon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23101A21'/%3E%3Ctext x='32' y='42' font-family='Arial,sans-serif' font-size='30' font-weight='700' fill='%232F7D68' text-anchor='middle'%3EW%3C/text%3E%3C/svg%3E">
 
 <!--
   Optional web fonts. The site is fully functional and looks correct
@@ -213,11 +213,11 @@
 <link rel="dns-prefetch" href="https://luminous-profiterole.netlify.app">
 <!-- Fonts load without blocking the first paint (text shows in a system
      font for a moment, then swaps) — was the biggest Lighthouse delay. -->
-<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&amp;family=Inter:wght@400;500;600&amp;display=swap">
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet" media="print" onload="this.media='all'">
-<noscript><link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"></noscript>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&amp;family=Inter:wght@400;500;600&amp;family=Unbounded:wght@800&amp;display=swap">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&amp;family=Inter:wght@400;500;600&amp;family=Unbounded:wght@800&amp;display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&amp;family=Inter:wght@400;500;600&amp;family=Unbounded:wght@800&amp;display=swap" rel="stylesheet"></noscript>
 
-<link rel="stylesheet" href="../css/style.css?v=124">
+<link rel="stylesheet" href="../css/style.css?v=125">
 </head>
 <body>
 
@@ -227,13 +227,7 @@
 <header class="site-header">
   <div class="wrap nav-row">
     <!-- BRAND NAME: replace "WEBWORKS" here and in the footer with your studio name -->
-    <a href="#top" class="brand">
-      <svg class="brand-icon" viewBox="0 0 32 32" aria-hidden="true">
-        <rect x="1" y="1" width="30" height="30" rx="8" fill="#101A21"/>
-        <path d="M8 11 L12 21 L16 13 L20 21 L24 11" stroke="#2F7D68" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-      </svg>
-      WEBWORKS
-    </a>
+    <a href="#top" class="brand"><i class="brand-mark" data-emblem></i>Web<span>Works</span></a>
 
     <nav class="nav-links" aria-label="Главное меню" data-i18n-aria="aria_nav_main">
       <a href="#services" data-i18n="nav_services">Услуги</a>
@@ -311,7 +305,7 @@
     <div class="video-frame" id="introVideoFrame">
       <button type="button" class="video-play" id="videoPlay" data-i18n-aria="video_play" aria-label="Воспроизвести видео"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.2v13.6a1 1 0 0 0 1.5.86l11-6.8a1 1 0 0 0 0-1.72l-11-6.8A1 1 0 0 0 8 5.2z" fill="#fff"/></svg></button>
       <video id="introVideo" data-key="ru" playsinline preload="metadata" data-i18n-aria="video_aria" aria-label="Видео-презентация">
-        <source id="introVideoSrc" src="../videos/webworks-ru.mp4?v=7" type="video/mp4">
+        <source id="introVideoSrc" src="../videos/webworks-ru.mp4?v=8" type="video/mp4">
       </video>
       <div class="video-bar" role="group" data-i18n-aria="video_vol_group" aria-label="Громкость"><button type="button" id="vbPlay" class="vb-btn" data-i18n-aria="video_playpause" aria-label="Пуск / пауза"><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.2v13.6a1 1 0 0 0 1.5.86l11-6.8a1 1 0 0 0 0-1.72l-11-6.8A1 1 0 0 0 8 5.2z" fill="#fff" stroke="none"/></svg><svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14" stroke-width="3.4"/></svg></button><span class="vb-time" id="vbTime" hidden><span id="vbCur">0:00</span> / <span id="vbDur">0:00</span></span><input type="range" id="vbSeek" class="vb-seek" min="0" max="1000" value="0" step="1" data-i18n-aria="video_seek" aria-label="Перемотка"><button type="button" id="volDown" class="vb-btn" data-i18n-aria="video_quieter" aria-label="Тише"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12"/></svg></button><button type="button" id="volMute" class="vb-btn" data-i18n-aria="video_mute_toggle" aria-label="Звук вкл./выкл."><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 9.5h3.2L11.5 5.5v13l-4.8-4H3.5z" fill="#fff" stroke="none"/><path class="vw1" d="M14.6 9.3a4 4 0 0 1 0 5.4"/><path class="vw2" d="M17.4 6.8a7.6 7.6 0 0 1 0 10.4"/><path class="vx" d="M15 9.5l5.5 5M20.5 9.5l-5.5 5"/></svg></button><button type="button" id="volUp" class="vb-btn" data-i18n-aria="video_louder" aria-label="Громче"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12M12 6v12"/></svg></button><button type="button" id="vbFull" class="vb-btn" data-i18n-aria="video_full" aria-label="На весь экран"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button></div>
     </div>
@@ -989,6 +983,7 @@
   </div>
 </footer>
 
-<script src="../js/script.js?v=125" defer></script>
+<script src="../js/emblem.js?v=1" defer></script>
+<script src="../js/script.js?v=126" defer></script>
 </body>
 </html>

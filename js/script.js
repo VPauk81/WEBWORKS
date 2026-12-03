@@ -1192,9 +1192,9 @@
     v.pause();
     var frame = v.parentNode;
     if (frame && frame.classList){ frame.classList.toggle("is-portrait", portrait); }
-    v.setAttribute("data-poster", ASSET_BASE + "images/video-poster-" + key + ".jpg?v=4");
+    v.setAttribute("data-poster", ASSET_BASE + "images/video-poster-" + key + ".jpg?v=5");
     if (v.getAttribute("data-near")){ v.setAttribute("poster", v.getAttribute("data-poster")); }
-    var file = ASSET_BASE + "videos/webworks-" + key + ".mp4?v=7";
+    var file = ASSET_BASE + "videos/webworks-" + key + ".mp4?v=8";
     var source = document.getElementById("introVideoSrc");
     var fallback = document.getElementById("introVideoFallback");
     if (source){ source.setAttribute("src", file); } else { v.setAttribute("src", file); }
@@ -3005,7 +3005,7 @@
     if (!v) return;
     function attach(){
       v.setAttribute("data-near", "1");
-      var p = v.getAttribute("data-poster") || (ASSET_BASE + "images/video-poster-" + (v.getAttribute("data-key") || "en") + ".jpg?v=4");
+      var p = v.getAttribute("data-poster") || (ASSET_BASE + "images/video-poster-" + (v.getAttribute("data-key") || "en") + ".jpg?v=5");
       v.setAttribute("poster", p);
     }
     if (!("IntersectionObserver" in window)){ attach(); return; }
