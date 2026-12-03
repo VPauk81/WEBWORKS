@@ -6,6 +6,43 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- LANGUAGE ON LOAD — the site always opens in English. A language page (pl/, de/, …) keeps its language only when
+     the visitor has just picked it with the flags (same tab), comes back with Back/Forward, arrives from a search
+     engine, or is a search-engine crawler (so all seven languages stay findable). Reload (F5), bookmark, typed
+     address or a link from a messenger -> the English page, same #section. Nothing is kept between visits.
+     Runs first, before anything is shown, so the other language never flashes. -->
+<script>
+(function(){
+  function decide(lang, navType, referrer, ua, pickedAt, okPath, search, path, now){
+    if (lang === "en") return "stay";
+    if (/bot|crawl|spider|slurp|mediapartners|google-inspectiontool|bingpreview|yandex|baidu|duckduck|lighthouse|pagespeed/i.test(ua)) return "stay";
+    if (navType === "back_forward") return "stay";
+    if (navType === "reload") return "en";
+    if (pickedAt && now - pickedAt < 60000) return "stay";                       // just chosen with a flag
+    if (/[?&]_fresh=/.test(search) && okPath === path) return "stay";            // the cache check reloading a chosen page
+    if (/^https?:\/\/([^\/]*\.)?(google|bing|duckduckgo|yahoo|yandex|ecosia|qwant|baidu|startpage|seznam|brave)\.[a-z.]+(\/|$)/i.test(referrer)) return "stay";
+    return "en";
+  }
+  window.__wwLangDecide = decide;
+  try {
+    var lang = document.documentElement.getAttribute("lang") || "en";
+    if (lang === "en") return;
+    var pn = window.performance || {}, nav = pn.getEntriesByType ? pn.getEntriesByType("navigation")[0] : null;
+    var type = nav ? nav.type : (pn.navigation ? ["navigate", "reload", "back_forward"][pn.navigation.type] || "navigate" : "navigate");
+    var pickedAt = 0, okPath = "";
+    try {
+      var p = JSON.parse(sessionStorage.getItem("ww_lang_switch") || "null");   // written by the flag click (js/script.js)
+      pickedAt = (p && p.t) || 0;
+      okPath = sessionStorage.getItem("ww_lang_ok") || "";
+    } catch (e) { /* storage blocked: treated as "not chosen" */ }
+    if (decide(lang, type, document.referrer || "", navigator.userAgent || "", pickedAt, okPath, location.search, location.pathname, Date.now()) === "stay") {
+      try { sessionStorage.setItem("ww_lang_ok", location.pathname); } catch (e) {}
+      return;
+    }
+    location.replace(location.pathname.replace(/\/[a-z]{2}\/(index\.html)?$/, "/en/") + location.hash);
+  } catch (e) { /* never block the page */ }
+})();
+</script>
 <!-- SELF-HEALING CACHE CHECK — runs before anything else loads.
      GitHub Pages' CDN and browsers cache this HTML page itself, so
      a visitor can land on a stale copy even after we've pushed and
@@ -18,7 +55,7 @@
 <script>try{var n=navigator,c=n.connection||{};if((n.hardwareConcurrency&&n.hardwareConcurrency<=4)||(n.deviceMemory&&n.deviceMemory<=4)||c.saveData){document.documentElement.className+=' perf-lite'}}catch(e){}</script>
 <script>
 (function(){
-  var PAGE_BUILD = 81;
+  var PAGE_BUILD = 82;
   try {
     fetch("version.json?_=" + Date.now(), { cache: "no-store" })
       .then(function(r){ return r.ok ? r.text() : null; })
