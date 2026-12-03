@@ -216,7 +216,7 @@ def build_page(site, lang, doc, legal, dicts, langs, ready, main_css_version):
 <footer class="site-footer">
   <div class="wrap">
     <div class="footer-row">
-      <span>&copy; 2015&ndash;%(year)s WEBWORKS.&#32;<span>%(rights)s</span></span>
+      <span>&copy; %(year)s WEBWORKS.&#32;<span>%(rights)s</span></span>
       <nav class="footer-links" aria-label="%(aria_footer)s">
         <a href="../#services">%(nav_services)s</a>
         <a href="../#projects">%(nav_projects)s</a>

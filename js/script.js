@@ -54,7 +54,7 @@
       fold_show: "Show", fold_hide: "Hide",
       hero_sub: "Websites, calculators, configurators and order systems for businesses across Europe.",
       hero_cta_primary: "View Projects", hero_cta_secondary: "Start a Project", hero_cta_video: "Video guide",
-      video_title: "See it in two minutes", video_intro: "A short video about the services and the six demo websites. Voice-over: English.", video_aria: "Introduction video", video_play: "Play video", video_sound: "The video has sound: turn it on or put on headphones.", video_lang: "Voice-over: English", video_fallback: "Download the video (MP4)", video_vol_group: "Volume", video_quieter: "Quieter", video_louder: "Louder", video_mute_toggle: "Sound on / off", video_playpause: "Play / pause", video_full: "Fullscreen", video_seek: "Position",
+      video_title: "See it in two minutes", video_intro: "A short video about the services and the six example websites. Voice-over: English.", video_aria: "Introduction video", video_play: "Play video", video_sound: "The video has sound: turn it on or put on headphones.", video_lang: "Voice-over: English", video_fallback: "Download the video (MP4)", video_vol_group: "Volume", video_quieter: "Quieter", video_louder: "Louder", video_mute_toggle: "Sound on / off", video_playpause: "Play / pause", video_full: "Fullscreen", video_seek: "Position",
       stat_languages: "languages supported", stat_services: "areas of work", stat_mobile: "Adapted for phones, tablets and computers",
 
       services_title: "Services",
@@ -65,10 +65,10 @@
 
 
       projects_title: "Selected Projects",
-      projects_intro: "One live, working project and six demo projects that show how a finished site can look and work.",
-      project_demo_tag: "Demo concept",
+      projects_intro: "One live, working project and six example projects that show how a finished site can look and work.",
+      project_demo_tag: "Example",
 
-      featured_badge: "Live project — not a demo",
+      featured_badge: "Live project — not an example",
       featured_title: "Arduino / ESP32 Firmware Studio",
       featured_desc: "A real, working ordering site: pick the options, the price is calculated automatically, and the order goes straight to the owner. I can build one like it for your business.",
       featured_cta: "Open Live Site →",
@@ -82,7 +82,7 @@
       p1_feat_2: "Online booking: make, model, year and engine type",
       p1_feat_3: "Price list with tabs, GDPR consent in the form",
       p1_feat_4: "Works on phones, tablets and computers",
-      p1_cta: "Open auto service demo",
+      p1_cta: "Open auto service example",
 
       p2_category: "Barbershop", p2_title: "Booking Website",
       p2_desc: "A complete website for a barbershop: services and prices, barbers, reviews, FAQ and a 4-step online booking.",
@@ -90,10 +90,10 @@
       p2_feat_2: "Booking: services, barber, day and free time slot",
       p2_feat_3: "Confirmation with a booking code and calendar file",
       p2_feat_4: "Works on phones, tablets and computers",
-      p2_cta: "Open barbershop demo",
+      p2_cta: "Open barbershop example",
 
       p3_category: "Electronics", p3_title: "Product Configurator",
-      p3_desc: "A complete site for custom Arduino / ESP32 devices: a configurator with live price and build time, ready-made kits and a quote request with the e-mails you and your customer receive.",      p3_feat_1: "7 languages: EN / PL / DE / FR / IT / ES / RU", p3_feat_2: "Working configurator: pick parts, see the price and build time",      p3_feat_3: "Ready-made kits and a quote request you can try", p3_feat_4: "Works on phones, tablets and computers",      p3_cta: "Open electronics demo",
+      p3_desc: "A complete site for custom Arduino / ESP32 devices: a configurator with live price and build time, ready-made kits and a quote request with the e-mails you and your customer receive.",      p3_feat_1: "7 languages: EN / PL / DE / FR / IT / ES / RU", p3_feat_2: "Working configurator: pick parts, see the price and build time",      p3_feat_3: "Ready-made kits and a quote request you can try", p3_feat_4: "Works on phones, tablets and computers",      p3_cta: "Open electronics example",
       p3_mock_title: "Board Configurator", p3_mock_label1: "Controller", p3_mock_label2: "Display", p3_mock_total_label: "Configuration total",
       p3_opt_b1: "Arduino Uno", p3_opt_b2: "ESP8266", p3_opt_b3: "ESP32",
       p3_opt_d1: "None", p3_opt_d2: "LCD 16x2", p3_opt_d3: "OLED", p3_opt_d4: "TFT touch",
@@ -101,27 +101,27 @@
 
       p4_category: "Business Tools", p4_title: "Order Management",
       p4_desc: "A complete site for order management: order form, Google Sheets view, status board and the e-mail the customer receives.",
-      p4_feat_1: "7 languages: EN / PL / DE / FR / IT / ES / RU", p4_feat_2: "Working demo: place an order and change its status",
+      p4_feat_1: "7 languages: EN / PL / DE / FR / IT / ES / RU", p4_feat_2: "Working example: place an order and change its status",
       p4_feat_3: "Automatic e-mail preview at every status change", p4_feat_4: "Works on phones, tablets and computers",
-      p4_cta: "Open business tools demo",
+      p4_cta: "Open business tools example",
       p4_mock_title: "Orders", p4_status_new: "New", p4_status_progress: "Processing", p4_status_done: "Shipped",
 
       p5_category: "Contact Forms", p5_title: "Clear Contact Form",
       p5_desc: "A complete site for contact forms: live validation, a phone field with a country picker, an inbox view and the e-mails you and your customer receive.",
-      p5_feat_1: "7 languages: EN / PL / DE / FR / IT / ES / RU", p5_feat_2: "Working demo: send a message and see your inbox",
+      p5_feat_1: "7 languages: EN / PL / DE / FR / IT / ES / RU", p5_feat_2: "Working example: send a message and see your inbox",
       p5_feat_3: "Phone check by country, e-mail and name validation", p5_feat_4: "Works on phones, tablets and computers",
-      p5_cta: "Open contact form demo",
+      p5_cta: "Open contact form example",
       p6_category: "Beauty Salon", p6_title: "Beauty Studio Website",
       p6_desc: "A complete website for a women's beauty studio: services with prices, a nail-shade picker, masters, online booking in four steps and the e-mails you and your client receive.",
       p6_feat_1: "7 languages: EN / PL / DE / FR / IT / ES / RU", p6_feat_2: "Try a nail shade and add it to your booking",
       p6_feat_3: "Pick a master, a day and a time, then confirm", p6_feat_4: "Works on phones, tablets and computers",
-      p6_cta: "Open beauty studio demo",
-      alt_p6: "Bloom beauty studio demo site: pink home page with 'Book a visit' and 'Try a nail shade' buttons",
+      p6_cta: "Open beauty studio example",
+      alt_p6: "Bloom beauty studio example site: pink home page with 'Book a visit' and 'Try a nail shade' buttons",
       p5_mock_title: "New Order", p5_label_name: "Name", p5_ph_name: "John Smith",
       p5_label_email: "Email", p5_ph_email: "name@mail.com",
       p5_label_phone: "Phone", p5_ph_phone: "512 345 678",
       p5_submit: "Send Request",
-      p5_demo_sent: "Demo only — this is where a real submission confirmation would appear.",
+      p5_demo_sent: "Example only — this is where a real submission confirmation would appear.",
 
       process_title: "How It Works", process_intro: "A short, clear process from first message to a live site.",
       process_1_t: "Discuss", process_1_d: "I talk with you about what you need, who it's for and what a good result looks like.",
@@ -165,7 +165,7 @@
       quality_note: "Google Lighthouse results for this very site — mobile test, 26.09.2026.",
       q_perf: "Performance", q_a11y: "Accessibility", q_bp: "Best Practices", q_seo: "SEO",
 
-      share_copy: "Copy Link", mock_demo: "demo", share_email: "Email", share_copied: "Copied!", share_button: "Share", share_channel_title: "Share the site",
+      share_copy: "Copy Link", mock_demo: "example", share_email: "Email", share_copied: "Copied!", share_button: "Share", share_channel_title: "Share the site",
 
       contact_line1: "Have a project?", contact_line2: "Let's discuss it together.", contact_cta: "Start a Project",
 
@@ -199,9 +199,9 @@
       aria_lang: "Language",
       alt_hero: "Hands typing program code on a laptop",
       alt_featured: "Screenshot of the live Arduino / ESP32 Firmware Studio site, where customers order device firmware online",
-      alt_p1: "AutoService car-repair demo site: home page with a 'Book a service' button and a tachometer graphic",
-      alt_p2: "Crown & Blade barbershop demo site: home page with a barber pole and a 'Book your chair' button", alt_p3: "VoltForge electronics demo site: home page with an ESP32 weather-station panel and a configurator button", alt_p4: "OrderFlow order-management demo site: home page with a list of orders and their statuses", alt_p5: "ClearForm contact-form demo site: home page with a checked form — name, e-mail and phone with a country flag",
-      title_p5_demo: "Demo interface — not a live order form",
+      alt_p1: "AutoService car-repair example site: home page with a 'Book a service' button and a tachometer graphic",
+      alt_p2: "Crown & Blade barbershop example site: home page with a barber pole and a 'Book your chair' button", alt_p3: "VoltForge electronics example site: home page with an ESP32 weather-station panel and a configurator button", alt_p4: "OrderFlow order-management example site: home page with a list of orders and their statuses", alt_p5: "ClearForm contact-form example site: home page with a checked form — name, e-mail and phone with a country flag",
+      title_p5_demo: "Example interface — not a live order form",
       title_inquiry_submit: "Sends your message"
     },
 
@@ -216,7 +216,7 @@
       fold_show: "Pokaż", fold_hide: "Ukryj",
       hero_sub: "Strony, kalkulatory, konfiguratory i systemy zamówień dla firm w całej Europie.",
       hero_cta_primary: "Zobacz projekty", hero_cta_secondary: "Rozpocznij projekt", hero_cta_video: "Wideo-instrukcja",
-      video_title: "Zobacz w dwie minuty", video_intro: "Krótki film o usługach i sześciu stronach demo. Lektor: polski.", video_aria: "Film wprowadzający", video_play: "Odtwórz wideo", video_sound: "Wideo ma dźwięk: włącz go lub załóż słuchawki.", video_lang: "Lektor: polski", video_fallback: "Pobierz film (MP4)", video_vol_group: "Głośność", video_quieter: "Ciszej", video_louder: "Głośniej", video_mute_toggle: "Dźwięk wł./wył.", video_playpause: "Odtwórz / pauza", video_full: "Pełny ekran", video_seek: "Pozycja",
+      video_title: "Zobacz w dwie minuty", video_intro: "Krótki film o usługach i sześciu przykładowych stronach. Lektor: polski.", video_aria: "Film wprowadzający", video_play: "Odtwórz wideo", video_sound: "Wideo ma dźwięk: włącz go lub załóż słuchawki.", video_lang: "Lektor: polski", video_fallback: "Pobierz film (MP4)", video_vol_group: "Głośność", video_quieter: "Ciszej", video_louder: "Głośniej", video_mute_toggle: "Dźwięk wł./wył.", video_playpause: "Odtwórz / pauza", video_full: "Pełny ekran", video_seek: "Pozycja",
       stat_languages: "obsługiwanych języków", stat_services: "obszary usług", stat_mobile: "Dostosowana do telefonów, tabletów i komputerów",
 
       services_title: "Usługi",
@@ -227,10 +227,10 @@
 
 
       projects_title: "Wybrane projekty",
-      projects_intro: "Jeden działający projekt na żywo i sześć projektów demonstracyjnych, które pokazują, jak może wyglądać i działać gotowa strona.",
-      project_demo_tag: "Koncepcja demo",
+      projects_intro: "Jeden działający projekt na żywo i sześć przykładowych projektów, które pokazują, jak może wyglądać i działać gotowa strona.",
+      project_demo_tag: "Przykład",
 
-      featured_badge: "Prawdziwy projekt — to nie demo",
+      featured_badge: "Prawdziwy projekt — to nie przykład",
       featured_title: "Arduino / ESP32 Firmware Studio",
       featured_desc: "Prawdziwa, działająca strona zamówień: wybierasz opcje, cena liczy się automatycznie, a zamówienie trafia od razu do właściciela. Taką samą mogę zbudować dla Twojej firmy.",
       featured_cta: "Otwórz działającą stronę →",
@@ -244,7 +244,7 @@
       p1_feat_2: "Rezerwacja online: marka, model, rok i rodzaj silnika",
       p1_feat_3: "Cennik z zakładkami, zgoda RODO w formularzu",
       p1_feat_4: "Działa na telefonach, tabletach i komputerach",
-      p1_cta: "Otwórz demo warsztatu samochodowego",
+      p1_cta: "Otwórz przykład warsztatu samochodowego",
 
       p2_category: "Barbershop", p2_title: "Strona z rezerwacją",
       p2_desc: "Kompletna strona dla barbershopu: usługi i ceny, fryzjerzy, opinie, FAQ i 4-krokowa rezerwacja online.",
@@ -252,10 +252,10 @@
       p2_feat_2: "Rezerwacja: usługi, fryzjer, dzień i wolny termin",
       p2_feat_3: "Potwierdzenie z kodem rezerwacji i plikiem kalendarza",
       p2_feat_4: "Działa na telefonach, tabletach i komputerach",
-      p2_cta: "Otwórz demo barbershopu",
+      p2_cta: "Otwórz przykład barbershopu",
 
       p3_category: "Elektronika", p3_title: "Konfigurator produktu",
-      p3_desc: "Kompletna strona urządzeń Arduino / ESP32 na zamówienie: konfigurator z ceną i czasem budowy na żywo, gotowe zestawy i zapytanie o wycenę z e-mailami dla Ciebie i klienta.",      p3_feat_1: "7 języków: EN / PL / DE / FR / IT / ES / RU", p3_feat_2: "Działający konfigurator: wybierz części i zobacz cenę oraz czas budowy",      p3_feat_3: "Gotowe zestawy i zapytanie o wycenę do wypróbowania", p3_feat_4: "Działa na telefonach, tabletach i komputerach",      p3_cta: "Otwórz demo elektroniki",
+      p3_desc: "Kompletna strona urządzeń Arduino / ESP32 na zamówienie: konfigurator z ceną i czasem budowy na żywo, gotowe zestawy i zapytanie o wycenę z e-mailami dla Ciebie i klienta.",      p3_feat_1: "7 języków: EN / PL / DE / FR / IT / ES / RU", p3_feat_2: "Działający konfigurator: wybierz części i zobacz cenę oraz czas budowy",      p3_feat_3: "Gotowe zestawy i zapytanie o wycenę do wypróbowania", p3_feat_4: "Działa na telefonach, tabletach i komputerach",      p3_cta: "Otwórz przykład elektroniki",
       p3_mock_title: "Konfigurator płytki", p3_mock_label1: "Sterownik", p3_mock_label2: "Wyświetlacz", p3_mock_total_label: "Suma konfiguracji",
       p3_opt_b1: "Arduino Uno", p3_opt_b2: "ESP8266", p3_opt_b3: "ESP32",
       p3_opt_d1: "Brak", p3_opt_d2: "LCD 16x2", p3_opt_d3: "OLED", p3_opt_d4: "TFT dotykowy",
@@ -263,27 +263,27 @@
 
       p4_category: "Narzędzia biznesowe", p4_title: "Zarządzanie zamówieniami",
       p4_desc: "Kompletna strona do zarządzania zamówieniami: formularz, widok Google Sheets, tablica statusów i e-mail, który dostaje klient.",
-      p4_feat_1: "7 języków: EN / PL / DE / FR / IT / ES / RU", p4_feat_2: "Działające demo: złóż zamówienie i zmień jego status",
+      p4_feat_1: "7 języków: EN / PL / DE / FR / IT / ES / RU", p4_feat_2: "Działający przykład: złóż zamówienie i zmień jego status",
       p4_feat_3: "Podgląd e-maila przy każdej zmianie statusu", p4_feat_4: "Działa na telefonach, tabletach i komputerach",
-      p4_cta: "Otwórz demo narzędzi biznesowych",
+      p4_cta: "Otwórz przykład narzędzi biznesowych",
       p4_mock_title: "Zamówienia", p4_status_new: "Nowe", p4_status_progress: "W realizacji", p4_status_done: "Wysłane",
 
       p5_category: "Formularze kontaktowe", p5_title: "Przejrzysty formularz kontaktowy",
       p5_desc: "Kompletna strona o formularzach kontaktowych: walidacja na żywo, pole telefonu z wyborem kraju, widok skrzynki i e-maile dla Ciebie i klienta.",
-      p5_feat_1: "7 języków: EN / PL / DE / FR / IT / ES / RU", p5_feat_2: "Działające demo: wyślij wiadomość i zobacz skrzynkę",
+      p5_feat_1: "7 języków: EN / PL / DE / FR / IT / ES / RU", p5_feat_2: "Działający przykład: wyślij wiadomość i zobacz skrzynkę",
       p5_feat_3: "Kontrola telefonu wg kraju, walidacja e-maila i imienia", p5_feat_4: "Działa na telefonach, tabletach i komputerach",
-      p5_cta: "Otwórz demo formularza kontaktowego",
+      p5_cta: "Otwórz przykład formularza kontaktowego",
       p6_category: "Salon urody", p6_title: "Strona studia urody",
       p6_desc: "Kompletna strona damskiego studia urody: usługi z cenami, dobór koloru paznokci, mistrzynie, rezerwacja online w czterech krokach oraz e-maile dla Ciebie i klientki.",
       p6_feat_1: "7 języków: EN / PL / DE / FR / IT / ES / RU", p6_feat_2: "Wypróbuj kolor paznokci i dodaj go do rezerwacji",
       p6_feat_3: "Wybierz mistrzynię, dzień i godzinę, a potem potwierdź", p6_feat_4: "Działa na telefonach, tabletach i komputerach",
-      p6_cta: "Otwórz demo salonu urody",
-      alt_p6: "Demo strony studia urody Bloom: różowa strona główna z przyciskami rezerwacji i wyboru koloru paznokci",
+      p6_cta: "Otwórz przykład salonu urody",
+      alt_p6: "Przykładowa strona studia urody Bloom: różowa strona główna z przyciskami rezerwacji i wyboru koloru paznokci",
       p5_mock_title: "Nowe zamówienie", p5_label_name: "Imię", p5_ph_name: "Jan Kowalski",
       p5_label_email: "E-mail", p5_ph_email: "imie@mail.com",
       p5_label_phone: "Telefon", p5_ph_phone: "512 345 678",
       p5_submit: "Wyślij zapytanie",
-      p5_demo_sent: "Tylko demo — tu pojawiłoby się potwierdzenie prawdziwego zgłoszenia.",
+      p5_demo_sent: "Tylko przykład — tu pojawiłoby się potwierdzenie prawdziwego zgłoszenia.",
 
       process_title: "Jak wygląda współpraca", process_intro: "Krótki, jasny proces od pierwszej wiadomości do działającej strony.",
       process_1_t: "Rozmowa", process_1_d: "Rozmawiam z Tobą o tym, czego potrzebujesz, dla kogo jest strona i jak wygląda sukces projektu.",
@@ -327,7 +327,7 @@
       quality_note: "Wyniki Google Lighthouse dla tej strony — test mobilny, 26.09.2026.",
       q_perf: "Wydajność", q_a11y: "Dostępność", q_bp: "Dobre praktyki", q_seo: "SEO",
 
-      share_copy: "Kopiuj link", mock_demo: "demo", share_email: "E-mail", share_copied: "Skopiowano!", share_button: "Udostępnij", share_channel_title: "Udostępnij stronę",
+      share_copy: "Kopiuj link", mock_demo: "przykład", share_email: "E-mail", share_copied: "Skopiowano!", share_button: "Udostępnij", share_channel_title: "Udostępnij stronę",
 
       contact_line1: "Masz projekt?", contact_line2: "Omówmy to razem.", contact_cta: "Rozpocznij projekt",
 
@@ -360,9 +360,9 @@
       aria_lang: "Język",
       alt_hero: "Dłonie piszące kod programu na laptopie",
       alt_featured: "Zrzut ekranu działającej strony Arduino / ESP32 Firmware Studio, na której klienci zamawiają oprogramowanie urządzeń online",
-      alt_p1: "Demo strony warsztatu AutoService: strona główna z przyciskiem rezerwacji wizyty i grafiką obrotomierza",
-      alt_p2: "Demo strony barbershopu Crown & Blade: strona główna ze słupkiem barberskim i przyciskiem rezerwacji", alt_p3: "Demo strony elektroniki VoltForge: strona główna z panelem stacji pogodowej ESP32 i przyciskiem konfiguratora", alt_p4: "Demo strony OrderFlow do obsługi zamówień: strona główna z listą zamówień i ich statusami", alt_p5: "Demo strony formularzy ClearForm: strona główna ze sprawdzonym formularzem — imię, e-mail i telefon z flagą kraju",
-      title_p5_demo: "Interfejs demo — to nie jest prawdziwy formularz zamówienia",
+      alt_p1: "Przykładowa strona warsztatu AutoService: strona główna z przyciskiem rezerwacji wizyty i grafiką obrotomierza",
+      alt_p2: "Przykładowa strona barbershopu Crown & Blade: strona główna ze słupkiem barberskim i przyciskiem rezerwacji", alt_p3: "Przykładowa strona elektroniki VoltForge: strona główna z panelem stacji pogodowej ESP32 i przyciskiem konfiguratora", alt_p4: "Przykładowa strona OrderFlow do obsługi zamówień: strona główna z listą zamówień i ich statusami", alt_p5: "Przykładowa strona formularzy ClearForm: strona główna ze sprawdzonym formularzem — imię, e-mail i telefon z flagą kraju",
+      title_p5_demo: "Przykładowy interfejs — to nie jest prawdziwy formularz zamówienia",
       title_inquiry_submit: "Wysyła Twoją wiadomość"
     },
 
@@ -377,7 +377,7 @@
       fold_show: "Anzeigen", fold_hide: "Ausblenden",
       hero_sub: "Websites, Rechner, Konfiguratoren und Bestellsysteme für Unternehmen in ganz Europa.",
       hero_cta_primary: "Projekte ansehen", hero_cta_secondary: "Projekt starten", hero_cta_video: "Video-Anleitung",
-      video_title: "In zwei Minuten erklärt", video_intro: "Ein kurzes Video über die Leistungen und die sechs Demo-Websites. Sprecher: Deutsch.", video_aria: "Einführungsvideo", video_play: "Video abspielen", video_sound: "Das Video hat Ton: schalten Sie ihn ein oder setzen Sie Kopfhörer auf.", video_lang: "Sprecher: Deutsch", video_fallback: "Video herunterladen (MP4)", video_vol_group: "Lautstärke", video_quieter: "Leiser", video_louder: "Lauter", video_mute_toggle: "Ton an/aus", video_playpause: "Wiedergabe / Pause", video_full: "Vollbild", video_seek: "Position",
+      video_title: "In zwei Minuten erklärt", video_intro: "Ein kurzes Video über die Leistungen und die sechs Beispiel-Websites. Sprecher: Deutsch.", video_aria: "Einführungsvideo", video_play: "Video abspielen", video_sound: "Das Video hat Ton: schalten Sie ihn ein oder setzen Sie Kopfhörer auf.", video_lang: "Sprecher: Deutsch", video_fallback: "Video herunterladen (MP4)", video_vol_group: "Lautstärke", video_quieter: "Leiser", video_louder: "Lauter", video_mute_toggle: "Ton an/aus", video_playpause: "Wiedergabe / Pause", video_full: "Vollbild", video_seek: "Position",
       stat_languages: "unterstützte Sprachen", stat_services: "Leistungsbereiche", stat_mobile: "Angepasst an Smartphones, Tablets und Computer",
 
       services_title: "Leistungen",
@@ -388,10 +388,10 @@
 
 
       projects_title: "Ausgewählte Projekte",
-      projects_intro: "Ein echtes, laufendes Projekt und sechs Demo-Projekte, die zeigen, wie eine fertige Website aussehen und funktionieren kann.",
-      project_demo_tag: "Demo-Konzept",
+      projects_intro: "Ein echtes, laufendes Projekt und sechs Beispielprojekte, die zeigen, wie eine fertige Website aussehen und funktionieren kann.",
+      project_demo_tag: "Beispiel",
 
-      featured_badge: "Live-Projekt — keine Demo",
+      featured_badge: "Live-Projekt — kein Beispiel",
       featured_title: "Arduino / ESP32 Firmware Studio",
       featured_desc: "Eine echte, funktionierende Bestellseite: Optionen wählen, der Preis wird automatisch berechnet, und die Bestellung geht direkt an den Betreiber. So eine Seite baue ich auch für Ihr Unternehmen.",
       featured_cta: "Live-Seite öffnen →",
@@ -405,7 +405,7 @@
       p1_feat_2: "Online-Termin: Marke, Modell, Baujahr und Motorart",
       p1_feat_3: "Preisliste mit Tabs, DSGVO-Einwilligung im Formular",
       p1_feat_4: "Funktioniert auf Smartphones, Tablets und Computern",
-      p1_cta: "Autowerkstatt-Demo öffnen",
+      p1_cta: "Autowerkstatt-Beispiel öffnen",
 
       p2_category: "Barbershop", p2_title: "Buchungswebsite",
       p2_desc: "Eine komplette Website für einen Barbershop: Leistungen und Preise, Barber, Bewertungen, FAQ und Online-Buchung in 4 Schritten.",
@@ -413,10 +413,10 @@
       p2_feat_2: "Buchung: Leistungen, Barber, Tag und freier Termin",
       p2_feat_3: "Bestätigung mit Buchungscode und Kalenderdatei",
       p2_feat_4: "Funktioniert auf Smartphones, Tablets und Computern",
-      p2_cta: "Barbershop-Demo öffnen",
+      p2_cta: "Barbershop-Beispiel öffnen",
 
       p3_category: "Elektronik", p3_title: "Produktkonfigurator",
-      p3_desc: "Eine komplette Website für Arduino- / ESP32-Geräte nach Maß: Konfigurator mit Live-Preis und Bauzeit, fertige Sets und eine Preisanfrage samt E-Mails an Sie und Ihren Kunden.",      p3_feat_1: "7 Sprachen: EN / PL / DE / FR / IT / ES / RU", p3_feat_2: "Funktionierender Konfigurator: Teile wählen, Preis und Bauzeit sehen",      p3_feat_3: "Fertige Sets und eine Preisanfrage zum Ausprobieren", p3_feat_4: "Funktioniert auf Smartphones, Tablets und Computern",      p3_cta: "Elektronik-Demo öffnen",
+      p3_desc: "Eine komplette Website für Arduino- / ESP32-Geräte nach Maß: Konfigurator mit Live-Preis und Bauzeit, fertige Sets und eine Preisanfrage samt E-Mails an Sie und Ihren Kunden.",      p3_feat_1: "7 Sprachen: EN / PL / DE / FR / IT / ES / RU", p3_feat_2: "Funktionierender Konfigurator: Teile wählen, Preis und Bauzeit sehen",      p3_feat_3: "Fertige Sets und eine Preisanfrage zum Ausprobieren", p3_feat_4: "Funktioniert auf Smartphones, Tablets und Computern",      p3_cta: "Elektronik-Beispiel öffnen",
       p3_mock_title: "Board-Konfigurator", p3_mock_label1: "Controller", p3_mock_label2: "Display", p3_mock_total_label: "Konfigurationssumme",
       p3_opt_b1: "Arduino Uno", p3_opt_b2: "ESP8266", p3_opt_b3: "ESP32",
       p3_opt_d1: "Kein Display", p3_opt_d2: "LCD 16x2", p3_opt_d3: "OLED", p3_opt_d4: "TFT Touch",
@@ -424,27 +424,27 @@
 
       p4_category: "Business-Tools", p4_title: "Bestellverwaltung",
       p4_desc: "Eine komplette Website zur Bestellverwaltung: Bestellformular, Google-Sheets-Ansicht, Status-Board und die E-Mail an den Kunden.",
-      p4_feat_1: "7 Sprachen: EN / PL / DE / FR / IT / ES / RU", p4_feat_2: "Funktionierende Demo: Bestellung aufgeben und Status ändern",
+      p4_feat_1: "7 Sprachen: EN / PL / DE / FR / IT / ES / RU", p4_feat_2: "Funktionierendes Beispiel: Bestellung aufgeben und Status ändern",
       p4_feat_3: "E-Mail-Vorschau bei jeder Statusänderung", p4_feat_4: "Funktioniert auf Smartphones, Tablets und Computern",
-      p4_cta: "Business-Tools-Demo öffnen",
+      p4_cta: "Business-Tools-Beispiel öffnen",
       p4_mock_title: "Bestellungen", p4_status_new: "Neu", p4_status_progress: "In Bearbeitung", p4_status_done: "Versendet",
 
       p5_category: "Kontaktformulare", p5_title: "Übersichtliches Kontaktformular",
       p5_desc: "Eine komplette Website zu Kontaktformularen: Live-Prüfung, Telefonfeld mit Länderauswahl, Posteingang und die E-Mails an Sie und Ihren Kunden.",
-      p5_feat_1: "7 Sprachen: EN / PL / DE / FR / IT / ES / RU", p5_feat_2: "Funktionierende Demo: Nachricht senden und Posteingang ansehen",
+      p5_feat_1: "7 Sprachen: EN / PL / DE / FR / IT / ES / RU", p5_feat_2: "Funktionierendes Beispiel: Nachricht senden und Posteingang ansehen",
       p5_feat_3: "Telefonprüfung nach Land, E-Mail- und Namensprüfung", p5_feat_4: "Funktioniert auf Smartphones, Tablets und Computern",
-      p5_cta: "Kontaktformular-Demo öffnen",
+      p5_cta: "Kontaktformular-Beispiel öffnen",
       p6_category: "Beautysalon", p6_title: "Website eines Beautystudios",
       p6_desc: "Eine komplette Website für ein Frauen-Beautystudio: Leistungen mit Preisen, Nagelfarben-Auswahl, Meisterinnen, Online-Buchung in vier Schritten und die E-Mails an Sie und Ihre Kundin.",
       p6_feat_1: "7 Sprachen: EN / PL / DE / FR / IT / ES / RU", p6_feat_2: "Nagelfarbe ausprobieren und zur Buchung hinzufügen",
       p6_feat_3: "Meisterin, Tag und Uhrzeit wählen und bestätigen", p6_feat_4: "Funktioniert auf Smartphones, Tablets und Computern",
-      p6_cta: "Beautysalon-Demo öffnen",
-      alt_p6: "Demo-Website des Beautystudios Bloom: rosa Startseite mit Buttons zur Terminbuchung und zum Testen einer Nagelfarbe",
+      p6_cta: "Beautysalon-Beispiel öffnen",
+      alt_p6: "Beispiel-Website des Beautystudios Bloom: rosa Startseite mit Buttons zur Terminbuchung und zum Testen einer Nagelfarbe",
       p5_mock_title: "Neue Bestellung", p5_label_name: "Name", p5_ph_name: "Max Mustermann",
       p5_label_email: "E-Mail", p5_ph_email: "name@mail.com",
       p5_label_phone: "Telefon", p5_ph_phone: "123 4567890",
       p5_submit: "Anfrage senden",
-      p5_demo_sent: "Nur Demo — hier würde die Bestätigung einer echten Anfrage erscheinen.",
+      p5_demo_sent: "Nur ein Beispiel — hier würde die Bestätigung einer echten Anfrage erscheinen.",
 
       process_title: "So läuft es ab", process_intro: "Ein kurzer, klarer Ablauf von der ersten Nachricht bis zur Live-Website.",
       process_1_t: "Besprechen", process_1_d: "Ich kläre mit Ihnen, was Sie brauchen, für wen es ist und wie Erfolg für Sie aussieht.",
@@ -488,7 +488,7 @@
       quality_note: "Google-Lighthouse-Ergebnisse für genau diese Website — Mobil-Test, 26.09.2026.",
       q_perf: "Leistung", q_a11y: "Barrierefreiheit", q_bp: "Best Practices", q_seo: "SEO",
 
-      share_copy: "Link kopieren", mock_demo: "Demo", share_email: "E-Mail", share_copied: "Kopiert!", share_button: "Teilen", share_channel_title: "Seite teilen",
+      share_copy: "Link kopieren", mock_demo: "Beispiel", share_email: "E-Mail", share_copied: "Kopiert!", share_button: "Teilen", share_channel_title: "Seite teilen",
 
       contact_line1: "Haben Sie ein Projekt?", contact_line2: "Besprechen wir es gemeinsam.", contact_cta: "Projekt starten",
 
@@ -521,9 +521,9 @@
       aria_lang: "Sprache",
       alt_hero: "Hände tippen Programmcode auf einem Laptop",
       alt_featured: "Screenshot der Live-Website Arduino / ESP32 Firmware Studio, auf der Kunden Gerätefirmware online bestellen",
-      alt_p1: "Demo-Website der Autowerkstatt AutoService: Startseite mit Button zur Terminbuchung und Drehzahlmesser-Grafik",
-      alt_p2: "Demo-Website des Barbershops Crown & Blade: Startseite mit Barber-Pole und Buchungs-Button", alt_p3: "Demo-Website für Elektronik VoltForge: Startseite mit ESP32-Wetterstation und Button zum Konfigurator", alt_p4: "Demo-Website OrderFlow für Bestellverwaltung: Startseite mit einer Liste von Bestellungen und ihrem Status", alt_p5: "Demo-Website für Kontaktformulare ClearForm: Startseite mit geprüftem Formular — Name, E-Mail und Telefon mit Länderflagge",
-      title_p5_demo: "Demo-Oberfläche — kein echtes Bestellformular",
+      alt_p1: "Beispiel-Website der Autowerkstatt AutoService: Startseite mit Button zur Terminbuchung und Drehzahlmesser-Grafik",
+      alt_p2: "Beispiel-Website des Barbershops Crown & Blade: Startseite mit Barber-Pole und Buchungs-Button", alt_p3: "Beispiel-Website für Elektronik VoltForge: Startseite mit ESP32-Wetterstation und Button zum Konfigurator", alt_p4: "Beispiel-Website OrderFlow für Bestellverwaltung: Startseite mit einer Liste von Bestellungen und ihrem Status", alt_p5: "Beispiel-Website für Kontaktformulare ClearForm: Startseite mit geprüftem Formular — Name, E-Mail und Telefon mit Länderflagge",
+      title_p5_demo: "Beispieloberfläche — kein echtes Bestellformular",
       title_inquiry_submit: "Sendet Ihre Nachricht"
     },
 
@@ -538,7 +538,7 @@
       fold_show: "Afficher", fold_hide: "Masquer",
       hero_sub: "Sites web, calculateurs, configurateurs et systèmes de commande pour les entreprises en Europe.",
       hero_cta_primary: "Voir les projets", hero_cta_secondary: "Lancer un projet", hero_cta_video: "Guide vidéo",
-      video_title: "Découvrez en deux minutes", video_intro: "Une courte vidéo sur les services et les six sites de démonstration. Voix off : français.", video_aria: "Vidéo de présentation", video_play: "Lire la vidéo", video_sound: "La vidéo a du son : activez-le ou mettez vos écouteurs.", video_lang: "Voix off : français", video_fallback: "Télécharger la vidéo (MP4)", video_vol_group: "Volume", video_quieter: "Baisser le son", video_louder: "Monter le son", video_mute_toggle: "Son activé / coupé", video_playpause: "Lecture / pause", video_full: "Plein écran", video_seek: "Position",
+      video_title: "Découvrez en deux minutes", video_intro: "Une courte vidéo sur les services et les six sites d'exemple. Voix off : français.", video_aria: "Vidéo de présentation", video_play: "Lire la vidéo", video_sound: "La vidéo a du son : activez-le ou mettez vos écouteurs.", video_lang: "Voix off : français", video_fallback: "Télécharger la vidéo (MP4)", video_vol_group: "Volume", video_quieter: "Baisser le son", video_louder: "Monter le son", video_mute_toggle: "Son activé / coupé", video_playpause: "Lecture / pause", video_full: "Plein écran", video_seek: "Position",
       stat_languages: "langues disponibles", stat_services: "domaines d'activité", stat_mobile: "Adapté aux téléphones, tablettes et ordinateurs",
 
       services_title: "Services",
@@ -549,10 +549,10 @@
 
 
       projects_title: "Projets choisis",
-      projects_intro: "Un projet réel en ligne et six projets de démonstration qui montrent à quoi peut ressembler un site terminé et comment il fonctionne.",
-      project_demo_tag: "Concept de démo",
+      projects_intro: "Un projet réel en ligne et six projets d'exemple qui montrent à quoi peut ressembler un site terminé et comment il fonctionne.",
+      project_demo_tag: "Exemple",
 
-      featured_badge: "Projet en ligne — pas une démo",
+      featured_badge: "Projet en ligne — pas un exemple",
       featured_title: "Arduino / ESP32 Firmware Studio",
       featured_desc: "Un vrai site de commande qui fonctionne : choisissez les options, le prix se calcule automatiquement et la commande arrive directement chez le propriétaire. Je peux en créer un semblable pour votre entreprise.",
       featured_cta: "Ouvrir le site en ligne →",
@@ -566,7 +566,7 @@
       p1_feat_2: "Rendez-vous en ligne : marque, modèle, année et motorisation",
       p1_feat_3: "Tarifs par onglets, consentement RGPD dans le formulaire",
       p1_feat_4: "Fonctionne sur téléphone, tablette et ordinateur",
-      p1_cta: "Ouvrir la démo du garage",
+      p1_cta: "Ouvrir l'exemple du garage",
 
       p2_category: "Barbier", p2_title: "Site de réservation",
       p2_desc: "Un site complet pour un barbier : services et prix, barbiers, avis, FAQ et réservation en ligne en 4 étapes.",
@@ -574,10 +574,10 @@
       p2_feat_2: "Réservation : services, barbier, jour et créneau libre",
       p2_feat_3: "Confirmation avec code de réservation et fichier agenda",
       p2_feat_4: "Fonctionne sur téléphone, tablette et ordinateur",
-      p2_cta: "Ouvrir la démo du barbier",
+      p2_cta: "Ouvrir l'exemple du barbier",
 
       p3_category: "Électronique", p3_title: "Configurateur de produit",
-      p3_desc: "Un site complet pour des appareils Arduino / ESP32 sur mesure : configurateur avec prix et délai en direct, kits prêts à l'emploi et demande de devis avec les e-mails reçus par vous et votre client.", p3_feat_1: "7 langues : EN / PL / DE / FR / IT / ES / RU", p3_feat_2: "Configurateur fonctionnel : choisissez les pièces, voyez le prix et le délai", p3_feat_3: "Kits prêts à l'emploi et demande de devis à essayer", p3_feat_4: "Fonctionne sur téléphone, tablette et ordinateur", p3_cta: "Ouvrir la démo électronique",
+      p3_desc: "Un site complet pour des appareils Arduino / ESP32 sur mesure : configurateur avec prix et délai en direct, kits prêts à l'emploi et demande de devis avec les e-mails reçus par vous et votre client.", p3_feat_1: "7 langues : EN / PL / DE / FR / IT / ES / RU", p3_feat_2: "Configurateur fonctionnel : choisissez les pièces, voyez le prix et le délai", p3_feat_3: "Kits prêts à l'emploi et demande de devis à essayer", p3_feat_4: "Fonctionne sur téléphone, tablette et ordinateur", p3_cta: "Ouvrir l'exemple électronique",
       p3_mock_title: "Configurateur de carte", p3_mock_label1: "Contrôleur", p3_mock_label2: "Écran", p3_mock_total_label: "Total de la configuration",
       p3_opt_b1: "Arduino Uno", p3_opt_b2: "ESP8266", p3_opt_b3: "ESP32",
       p3_opt_d1: "Aucun", p3_opt_d2: "LCD 16x2", p3_opt_d3: "OLED", p3_opt_d4: "TFT tactile",
@@ -585,27 +585,27 @@
 
       p4_category: "Outils métier", p4_title: "Gestion des commandes",
       p4_desc: "Un site complet de gestion des commandes : formulaire, vue Google Sheets, tableau des statuts et l'e-mail reçu par le client.",
-      p4_feat_1: "7 langues : EN / PL / DE / FR / IT / ES / RU", p4_feat_2: "Démo fonctionnelle : passez une commande et changez son statut",
+      p4_feat_1: "7 langues : EN / PL / DE / FR / IT / ES / RU", p4_feat_2: "Exemple fonctionnel : passez une commande et changez son statut",
       p4_feat_3: "Aperçu de l'e-mail automatique à chaque changement de statut", p4_feat_4: "Fonctionne sur téléphone, tablette et ordinateur",
-      p4_cta: "Ouvrir la démo des outils de gestion",
+      p4_cta: "Ouvrir l'exemple des outils de gestion",
       p4_mock_title: "Commandes", p4_status_new: "Nouvelle", p4_status_progress: "En cours", p4_status_done: "Expédiée",
 
       p5_category: "Formulaires de contact", p5_title: "Formulaire de contact clair",
       p5_desc: "Un site complet sur les formulaires de contact : vérification en direct, champ téléphone avec choix du pays, boîte de réception et les e-mails reçus par vous et votre client.",
-      p5_feat_1: "7 langues : EN / PL / DE / FR / IT / ES / RU", p5_feat_2: "Démo fonctionnelle : envoyez un message et consultez la boîte de réception",
+      p5_feat_1: "7 langues : EN / PL / DE / FR / IT / ES / RU", p5_feat_2: "Exemple fonctionnel : envoyez un message et consultez la boîte de réception",
       p5_feat_3: "Vérification du téléphone selon le pays, de l'e-mail et du nom", p5_feat_4: "Fonctionne sur téléphone, tablette et ordinateur",
-      p5_cta: "Ouvrir la démo du formulaire de contact",
+      p5_cta: "Ouvrir l'exemple du formulaire de contact",
       p6_category: "Institut de beauté", p6_title: "Site pour un studio de beauté",
       p6_desc: "Un site complet pour un studio de beauté : services avec prix, choix de la teinte des ongles, praticiennes, réservation en quatre étapes et les e-mails reçus par vous et votre cliente.",
       p6_feat_1: "7 langues : EN / PL / DE / FR / IT / ES / RU", p6_feat_2: "Essayez une teinte et ajoutez-la à votre réservation",
       p6_feat_3: "Choisissez la praticienne, le jour et l'heure, puis confirmez", p6_feat_4: "Fonctionne sur téléphone, tablette et ordinateur",
-      p6_cta: "Ouvrir la démo de l'institut de beauté",
-      alt_p6: "Site de démo du studio de beauté Bloom : page d'accueil rose avec des boutons de réservation et d'essai de teinte de vernis",
+      p6_cta: "Ouvrir l'exemple de l'institut de beauté",
+      alt_p6: "Site d'exemple du studio de beauté Bloom : page d'accueil rose avec des boutons de réservation et d'essai de teinte de vernis",
       p5_mock_title: "Nouvelle commande", p5_label_name: "Nom", p5_ph_name: "Jean Dupont",
       p5_label_email: "E-mail", p5_ph_email: "nom@mail.com",
       p5_label_phone: "Téléphone", p5_ph_phone: "512 345 678",
       p5_submit: "Envoyer la demande",
-      p5_demo_sent: "Démo uniquement — la confirmation d'un vrai envoi apparaîtrait ici.",
+      p5_demo_sent: "Simple exemple — la confirmation d'un vrai envoi apparaîtrait ici.",
 
       process_title: "Comment ça se passe", process_intro: "Un processus court et clair, du premier message au site en ligne.",
       process_1_t: "Échange", process_1_d: "Je fais le point avec vous sur votre besoin, le public visé et le résultat attendu.",
@@ -649,7 +649,7 @@
       quality_note: "Résultats Google Lighthouse pour ce site — test mobile, 26.09.2026.",
       q_perf: "Performance", q_a11y: "Accessibilité", q_bp: "Bonnes pratiques", q_seo: "SEO",
 
-      share_copy: "Copier le lien", mock_demo: "démo", share_email: "E-mail", share_copied: "Copié !", share_button: "Partager", share_channel_title: "Partager le site",
+      share_copy: "Copier le lien", mock_demo: "exemple", share_email: "E-mail", share_copied: "Copié !", share_button: "Partager", share_channel_title: "Partager le site",
 
       contact_line1: "Vous avez un projet ?", contact_line2: "Discutons-en ensemble.", contact_cta: "Lancer un projet",
 
@@ -682,9 +682,9 @@
       aria_lang: "Langue",
       alt_hero: "Mains tapant du code sur un ordinateur portable",
       alt_featured: "Capture d'écran du site en ligne Arduino / ESP32 Firmware Studio, où les clients commandent le firmware de leurs appareils",
-      alt_p1: "Site de démo du garage AutoService : page d'accueil avec un bouton de prise de rendez-vous et un compte-tours",
-      alt_p2: "Site de démo du barbier Crown & Blade : page d'accueil avec une enseigne de barbier et un bouton de réservation", alt_p3: "Site de démo d'électronique VoltForge : page d'accueil avec le tableau d'une station météo ESP32 et un bouton vers le configurateur", alt_p4: "Site de démo OrderFlow de gestion des commandes : page d'accueil avec une liste de commandes et leurs statuts", alt_p5: "Site de démo de formulaires ClearForm : page d'accueil avec un formulaire vérifié — nom, e-mail et téléphone avec drapeau du pays",
-      title_p5_demo: "Interface de démonstration — pas un vrai formulaire de commande",
+      alt_p1: "Site d'exemple du garage AutoService : page d'accueil avec un bouton de prise de rendez-vous et un compte-tours",
+      alt_p2: "Site d'exemple du barbier Crown & Blade : page d'accueil avec une enseigne de barbier et un bouton de réservation", alt_p3: "Site d'exemple d'électronique VoltForge : page d'accueil avec le tableau d'une station météo ESP32 et un bouton vers le configurateur", alt_p4: "Site d'exemple OrderFlow de gestion des commandes : page d'accueil avec une liste de commandes et leurs statuts", alt_p5: "Site d'exemple de formulaires ClearForm : page d'accueil avec un formulaire vérifié — nom, e-mail et téléphone avec drapeau du pays",
+      title_p5_demo: "Interface d'exemple — pas un vrai formulaire de commande",
       title_inquiry_submit: "Envoie votre message"
     },
 
@@ -699,7 +699,7 @@
       fold_show: "Mostra", fold_hide: "Nascondi",
       hero_sub: "Siti web, calcolatori, configuratori e sistemi di ordini per imprese in tutta Europa.",
       hero_cta_primary: "Guarda i progetti", hero_cta_secondary: "Avvia un progetto", hero_cta_video: "Guida video",
-      video_title: "Scoprilo in due minuti", video_intro: "Un breve video sui servizi e sui sei siti dimostrativi. Voce: italiano.", video_aria: "Video di presentazione", video_play: "Riproduci il video", video_sound: "Il video ha l'audio: attivalo o indossa le cuffie.", video_lang: "Voce: italiano", video_fallback: "Scarica il video (MP4)", video_vol_group: "Volume", video_quieter: "Abbassa il volume", video_louder: "Alza il volume", video_mute_toggle: "Audio sì / no", video_playpause: "Riproduci / pausa", video_full: "Schermo intero", video_seek: "Posizione",
+      video_title: "Scoprilo in due minuti", video_intro: "Un breve video sui servizi e sui sei siti di esempio. Voce: italiano.", video_aria: "Video di presentazione", video_play: "Riproduci il video", video_sound: "Il video ha l'audio: attivalo o indossa le cuffie.", video_lang: "Voce: italiano", video_fallback: "Scarica il video (MP4)", video_vol_group: "Volume", video_quieter: "Abbassa il volume", video_louder: "Alza il volume", video_mute_toggle: "Audio sì / no", video_playpause: "Riproduci / pausa", video_full: "Schermo intero", video_seek: "Posizione",
       stat_languages: "lingue disponibili", stat_services: "aree di lavoro", stat_mobile: "Adattato a smartphone, tablet e computer",
 
       services_title: "Servizi",
@@ -710,10 +710,10 @@
 
 
       projects_title: "Progetti selezionati",
-      projects_intro: "Un progetto reale e funzionante e sei progetti dimostrativi che mostrano come può apparire e funzionare un sito finito.",
-      project_demo_tag: "Concept demo",
+      projects_intro: "Un progetto reale e funzionante e sei progetti di esempio che mostrano come può apparire e funzionare un sito finito.",
+      project_demo_tag: "Esempio",
 
-      featured_badge: "Progetto reale — non è una demo",
+      featured_badge: "Progetto reale — non è un esempio",
       featured_title: "Arduino / ESP32 Firmware Studio",
       featured_desc: "Un vero sito di ordini funzionante: scegli le opzioni, il prezzo si calcola da solo e l'ordine arriva direttamente al titolare. Posso crearne uno simile per la tua impresa.",
       featured_cta: "Apri il sito online →",
@@ -727,7 +727,7 @@
       p1_feat_2: "Prenotazione online: marca, modello, anno e motore",
       p1_feat_3: "Listino a schede, consenso GDPR nel modulo",
       p1_feat_4: "Funziona su telefono, tablet e computer",
-      p1_cta: "Apri la demo dell'officina",
+      p1_cta: "Apri l'esempio dell'officina",
 
       p2_category: "Barbiere", p2_title: "Sito di prenotazione",
       p2_desc: "Un sito completo per un barbiere: servizi e prezzi, barbieri, recensioni, FAQ e prenotazione online in 4 passi.",
@@ -735,10 +735,10 @@
       p2_feat_2: "Prenotazione: servizi, barbiere, giorno e orario libero",
       p2_feat_3: "Conferma con codice di prenotazione e file per il calendario",
       p2_feat_4: "Funziona su telefono, tablet e computer",
-      p2_cta: "Apri la demo del barbiere",
+      p2_cta: "Apri l'esempio del barbiere",
 
       p3_category: "Elettronica", p3_title: "Configuratore di prodotto",
-      p3_desc: "Un sito completo per dispositivi Arduino / ESP32 su misura: configuratore con prezzo e tempi in diretta, kit pronti e richiesta di preventivo con le e-mail ricevute da te e dal cliente.", p3_feat_1: "7 lingue: EN / PL / DE / FR / IT / ES / RU", p3_feat_2: "Configuratore funzionante: scegli i pezzi, vedi prezzo e tempi", p3_feat_3: "Kit pronti e richiesta di preventivo da provare", p3_feat_4: "Funziona su telefono, tablet e computer", p3_cta: "Apri la demo di elettronica",
+      p3_desc: "Un sito completo per dispositivi Arduino / ESP32 su misura: configuratore con prezzo e tempi in diretta, kit pronti e richiesta di preventivo con le e-mail ricevute da te e dal cliente.", p3_feat_1: "7 lingue: EN / PL / DE / FR / IT / ES / RU", p3_feat_2: "Configuratore funzionante: scegli i pezzi, vedi prezzo e tempi", p3_feat_3: "Kit pronti e richiesta di preventivo da provare", p3_feat_4: "Funziona su telefono, tablet e computer", p3_cta: "Apri l'esempio di elettronica",
       p3_mock_title: "Configuratore scheda", p3_mock_label1: "Controller", p3_mock_label2: "Display", p3_mock_total_label: "Totale configurazione",
       p3_opt_b1: "Arduino Uno", p3_opt_b2: "ESP8266", p3_opt_b3: "ESP32",
       p3_opt_d1: "Nessuno", p3_opt_d2: "LCD 16x2", p3_opt_d3: "OLED", p3_opt_d4: "TFT touch",
@@ -746,27 +746,27 @@
 
       p4_category: "Strumenti aziendali", p4_title: "Gestione ordini",
       p4_desc: "Un sito completo per gestire gli ordini: modulo d'ordine, vista Google Sheets, bacheca degli stati e l'e-mail che riceve il cliente.",
-      p4_feat_1: "7 lingue: EN / PL / DE / FR / IT / ES / RU", p4_feat_2: "Demo funzionante: fai un ordine e cambiane lo stato",
+      p4_feat_1: "7 lingue: EN / PL / DE / FR / IT / ES / RU", p4_feat_2: "Esempio funzionante: fai un ordine e cambiane lo stato",
       p4_feat_3: "Anteprima dell'e-mail automatica a ogni cambio di stato", p4_feat_4: "Funziona su telefono, tablet e computer",
-      p4_cta: "Apri la demo degli strumenti aziendali",
+      p4_cta: "Apri l'esempio degli strumenti aziendali",
       p4_mock_title: "Ordini", p4_status_new: "Nuovo", p4_status_progress: "In lavorazione", p4_status_done: "Spedito",
 
       p5_category: "Moduli di contatto", p5_title: "Modulo di contatto chiaro",
       p5_desc: "Un sito completo sui moduli di contatto: controllo in tempo reale, campo telefono con scelta del paese, casella dei messaggi e le e-mail ricevute da te e dal cliente.",
-      p5_feat_1: "7 lingue: EN / PL / DE / FR / IT / ES / RU", p5_feat_2: "Demo funzionante: invia un messaggio e guarda la casella",
+      p5_feat_1: "7 lingue: EN / PL / DE / FR / IT / ES / RU", p5_feat_2: "Esempio funzionante: invia un messaggio e guarda la casella",
       p5_feat_3: "Controllo del telefono per paese, dell'e-mail e del nome", p5_feat_4: "Funziona su telefono, tablet e computer",
-      p5_cta: "Apri la demo del modulo di contatto",
+      p5_cta: "Apri l'esempio del modulo di contatto",
       p6_category: "Salone di bellezza", p6_title: "Sito per studio di bellezza",
       p6_desc: "Un sito completo per uno studio di bellezza femminile: servizi con prezzi, scelta del colore unghie, specialiste, prenotazione online in quattro passi e le e-mail ricevute da te e dalla cliente.",
       p6_feat_1: "7 lingue: EN / PL / DE / FR / IT / ES / RU", p6_feat_2: "Prova un colore e aggiungilo alla prenotazione",
       p6_feat_3: "Scegli la specialista, il giorno e l'ora, poi conferma", p6_feat_4: "Funziona su telefono, tablet e computer",
-      p6_cta: "Apri la demo del centro estetico",
-      alt_p6: "Sito demo dello studio di bellezza Bloom: pagina iniziale rosa con i pulsanti di prenotazione e di prova del colore unghie",
+      p6_cta: "Apri l'esempio del centro estetico",
+      alt_p6: "Sito di esempio dello studio di bellezza Bloom: pagina iniziale rosa con i pulsanti di prenotazione e di prova del colore unghie",
       p5_mock_title: "Nuovo ordine", p5_label_name: "Nome", p5_ph_name: "Mario Rossi",
       p5_label_email: "E-mail", p5_ph_email: "nome@mail.com",
       p5_label_phone: "Telefono", p5_ph_phone: "512 345 678",
       p5_submit: "Invia richiesta",
-      p5_demo_sent: "Solo demo — qui comparirebbe la conferma di un invio reale.",
+      p5_demo_sent: "Solo un esempio — qui comparirebbe la conferma di un invio reale.",
 
       process_title: "Come funziona", process_intro: "Un percorso breve e chiaro, dal primo messaggio al sito online.",
       process_1_t: "Confronto", process_1_d: "Parlo con te di cosa ti serve, per chi è e quale risultato ti aspetti.",
@@ -810,7 +810,7 @@
       quality_note: "Risultati Google Lighthouse di questo stesso sito — test mobile, 26.09.2026.",
       q_perf: "Prestazioni", q_a11y: "Accessibilità", q_bp: "Buone pratiche", q_seo: "SEO",
 
-      share_copy: "Copia link", mock_demo: "demo", share_email: "E-mail", share_copied: "Copiato!", share_button: "Condividi", share_channel_title: "Condividi il sito",
+      share_copy: "Copia link", mock_demo: "esempio", share_email: "E-mail", share_copied: "Copiato!", share_button: "Condividi", share_channel_title: "Condividi il sito",
 
       contact_line1: "Hai un progetto?", contact_line2: "Parliamone insieme.", contact_cta: "Avvia un progetto",
 
@@ -843,9 +843,9 @@
       aria_lang: "Lingua",
       alt_hero: "Mani che scrivono codice su un portatile",
       alt_featured: "Schermata del sito online Arduino / ESP32 Firmware Studio, dove i clienti ordinano il firmware dei dispositivi",
-      alt_p1: "Sito demo dell'officina AutoService: pagina iniziale con il pulsante di prenotazione e un contagiri",
-      alt_p2: "Sito demo del barbiere Crown & Blade: pagina iniziale con l'insegna da barbiere e il pulsante di prenotazione", alt_p3: "Sito demo di elettronica VoltForge: pagina iniziale con il pannello di una stazione meteo ESP32 e il pulsante del configuratore", alt_p4: "Sito demo OrderFlow per la gestione degli ordini: pagina iniziale con un elenco di ordini e i loro stati", alt_p5: "Sito demo di moduli di contatto ClearForm: pagina iniziale con un modulo verificato — nome, e-mail e telefono con la bandiera del paese",
-      title_p5_demo: "Interfaccia dimostrativa — non è un vero modulo d'ordine",
+      alt_p1: "Sito di esempio dell'officina AutoService: pagina iniziale con il pulsante di prenotazione e un contagiri",
+      alt_p2: "Sito di esempio del barbiere Crown & Blade: pagina iniziale con l'insegna da barbiere e il pulsante di prenotazione", alt_p3: "Sito di esempio di elettronica VoltForge: pagina iniziale con il pannello di una stazione meteo ESP32 e il pulsante del configuratore", alt_p4: "Sito di esempio OrderFlow per la gestione degli ordini: pagina iniziale con un elenco di ordini e i loro stati", alt_p5: "Sito di esempio di moduli di contatto ClearForm: pagina iniziale con un modulo verificato — nome, e-mail e telefono con la bandiera del paese",
+      title_p5_demo: "Interfaccia di esempio — non è un vero modulo d'ordine",
       title_inquiry_submit: "Invia il tuo messaggio"
     },
 
@@ -860,7 +860,7 @@
       fold_show: "Mostrar", fold_hide: "Ocultar",
       hero_sub: "Sitios web, calculadoras, configuradores y sistemas de pedidos para empresas de toda Europa.",
       hero_cta_primary: "Ver proyectos", hero_cta_secondary: "Iniciar un proyecto", hero_cta_video: "Videoguía",
-      video_title: "Míralo en dos minutos", video_intro: "Un vídeo corto sobre los servicios y los seis sitios de demostración. Voz en off: español.", video_aria: "Vídeo de presentación", video_play: "Reproducir vídeo", video_sound: "El vídeo tiene sonido: actívalo o ponte auriculares.", video_lang: "Voz en off: español", video_fallback: "Descargar el vídeo (MP4)", video_vol_group: "Volumen", video_quieter: "Bajar volumen", video_louder: "Subir volumen", video_mute_toggle: "Sonido sí / no", video_playpause: "Reproducir / pausa", video_full: "Pantalla completa", video_seek: "Posición",
+      video_title: "Míralo en dos minutos", video_intro: "Un vídeo corto sobre los servicios y los seis sitios de ejemplo. Voz en off: español.", video_aria: "Vídeo de presentación", video_play: "Reproducir vídeo", video_sound: "El vídeo tiene sonido: actívalo o ponte auriculares.", video_lang: "Voz en off: español", video_fallback: "Descargar el vídeo (MP4)", video_vol_group: "Volumen", video_quieter: "Bajar volumen", video_louder: "Subir volumen", video_mute_toggle: "Sonido sí / no", video_playpause: "Reproducir / pausa", video_full: "Pantalla completa", video_seek: "Posición",
       stat_languages: "idiomas disponibles", stat_services: "áreas de trabajo", stat_mobile: "Adaptado a móviles, tabletas y ordenadores",
 
       services_title: "Servicios",
@@ -871,10 +871,10 @@
 
 
       projects_title: "Proyectos destacados",
-      projects_intro: "Un proyecto real en funcionamiento y seis proyectos de demostración que muestran cómo puede verse y funcionar un sitio terminado.",
-      project_demo_tag: "Concepto de demo",
+      projects_intro: "Un proyecto real en funcionamiento y seis proyectos de ejemplo que muestran cómo puede verse y funcionar un sitio terminado.",
+      project_demo_tag: "Ejemplo",
 
-      featured_badge: "Proyecto real — no es una demo",
+      featured_badge: "Proyecto real — no es un ejemplo",
       featured_title: "Arduino / ESP32 Firmware Studio",
       featured_desc: "Un sitio de pedidos real y en funcionamiento: eliges las opciones, el precio se calcula solo y el pedido llega directamente al propietario. Puedo crear uno parecido para tu empresa.",
       featured_cta: "Abrir el sitio en vivo →",
@@ -888,7 +888,7 @@
       p1_feat_2: "Cita en línea: marca, modelo, año y tipo de motor",
       p1_feat_3: "Tarifas por pestañas y consentimiento RGPD en el formulario",
       p1_feat_4: "Funciona en móviles, tabletas y ordenadores",
-      p1_cta: "Abrir la demo del taller",
+      p1_cta: "Abrir el ejemplo del taller",
 
       p2_category: "Barbería", p2_title: "Sitio de reservas",
       p2_desc: "Un sitio completo para una barbería: servicios y precios, barberos, opiniones, preguntas frecuentes y reserva en línea en 4 pasos.",
@@ -896,10 +896,10 @@
       p2_feat_2: "Reserva: servicios, barbero, día y hora libre",
       p2_feat_3: "Confirmación con código de reserva y archivo para el calendario",
       p2_feat_4: "Funciona en móviles, tabletas y ordenadores",
-      p2_cta: "Abrir la demo de la barbería",
+      p2_cta: "Abrir el ejemplo de la barbería",
 
       p3_category: "Electrónica", p3_title: "Configurador de producto",
-      p3_desc: "Un sitio completo para dispositivos Arduino / ESP32 a medida: configurador con precio y plazo en directo, kits listos y solicitud de presupuesto con los correos que recibís tú y tu cliente.", p3_feat_1: "7 idiomas: EN / PL / DE / FR / IT / ES / RU", p3_feat_2: "Configurador funcional: elige las piezas y ve precio y plazo", p3_feat_3: "Kits listos y solicitud de presupuesto para probar", p3_feat_4: "Funciona en móviles, tabletas y ordenadores", p3_cta: "Abrir la demo de electrónica",
+      p3_desc: "Un sitio completo para dispositivos Arduino / ESP32 a medida: configurador con precio y plazo en directo, kits listos y solicitud de presupuesto con los correos que recibís tú y tu cliente.", p3_feat_1: "7 idiomas: EN / PL / DE / FR / IT / ES / RU", p3_feat_2: "Configurador funcional: elige las piezas y ve precio y plazo", p3_feat_3: "Kits listos y solicitud de presupuesto para probar", p3_feat_4: "Funciona en móviles, tabletas y ordenadores", p3_cta: "Abrir el ejemplo de electrónica",
       p3_mock_title: "Configurador de placa", p3_mock_label1: "Controlador", p3_mock_label2: "Pantalla", p3_mock_total_label: "Total de la configuración",
       p3_opt_b1: "Arduino Uno", p3_opt_b2: "ESP8266", p3_opt_b3: "ESP32",
       p3_opt_d1: "Ninguna", p3_opt_d2: "LCD 16x2", p3_opt_d3: "OLED", p3_opt_d4: "TFT táctil",
@@ -907,27 +907,27 @@
 
       p4_category: "Herramientas de empresa", p4_title: "Gestión de pedidos",
       p4_desc: "Un sitio completo para gestionar pedidos: formulario, vista de Google Sheets, panel de estados y el correo que recibe el cliente.",
-      p4_feat_1: "7 idiomas: EN / PL / DE / FR / IT / ES / RU", p4_feat_2: "Demo funcional: haz un pedido y cambia su estado",
+      p4_feat_1: "7 idiomas: EN / PL / DE / FR / IT / ES / RU", p4_feat_2: "Ejemplo funcional: haz un pedido y cambia su estado",
       p4_feat_3: "Vista previa del correo automático en cada cambio de estado", p4_feat_4: "Funciona en móviles, tabletas y ordenadores",
-      p4_cta: "Abrir la demo de herramientas de negocio",
+      p4_cta: "Abrir el ejemplo de herramientas de negocio",
       p4_mock_title: "Pedidos", p4_status_new: "Nuevo", p4_status_progress: "En proceso", p4_status_done: "Enviado",
 
       p5_category: "Formularios de contacto", p5_title: "Formulario de contacto claro",
       p5_desc: "Un sitio completo sobre formularios de contacto: comprobación en directo, campo de teléfono con selector de país, bandeja de entrada y los correos que recibís tú y tu cliente.",
-      p5_feat_1: "7 idiomas: EN / PL / DE / FR / IT / ES / RU", p5_feat_2: "Demo funcional: envía un mensaje y mira la bandeja de entrada",
+      p5_feat_1: "7 idiomas: EN / PL / DE / FR / IT / ES / RU", p5_feat_2: "Ejemplo funcional: envía un mensaje y mira la bandeja de entrada",
       p5_feat_3: "Comprobación del teléfono por país, del correo y del nombre", p5_feat_4: "Funciona en móviles, tabletas y ordenadores",
-      p5_cta: "Abrir la demo del formulario de contacto",
+      p5_cta: "Abrir el ejemplo del formulario de contacto",
       p6_category: "Salón de belleza", p6_title: "Sitio para un estudio de belleza",
       p6_desc: "Un sitio completo para un estudio de belleza femenino: servicios con precios, selector de color de uñas, profesionales, reserva en línea en cuatro pasos y los correos que recibís tú y tu clienta.",
       p6_feat_1: "7 idiomas: EN / PL / DE / FR / IT / ES / RU", p6_feat_2: "Prueba un color de uñas y añádelo a tu reserva",
       p6_feat_3: "Elige profesional, día y hora, y confirma", p6_feat_4: "Funciona en móviles, tabletas y ordenadores",
-      p6_cta: "Abrir la demo del salón de belleza",
-      alt_p6: "Sitio demo del estudio de belleza Bloom: página de inicio rosa con botones para reservar y probar un color de uñas",
+      p6_cta: "Abrir el ejemplo del salón de belleza",
+      alt_p6: "Sitio de ejemplo del estudio de belleza Bloom: página de inicio rosa con botones para reservar y probar un color de uñas",
       p5_mock_title: "Nuevo pedido", p5_label_name: "Nombre", p5_ph_name: "Juan García",
       p5_label_email: "Correo", p5_ph_email: "nombre@mail.com",
       p5_label_phone: "Teléfono", p5_ph_phone: "512 345 678",
       p5_submit: "Enviar solicitud",
-      p5_demo_sent: "Solo demo: aquí aparecería la confirmación de un envío real.",
+      p5_demo_sent: "Solo un ejemplo: aquí aparecería la confirmación de un envío real.",
 
       process_title: "Cómo funciona", process_intro: "Un proceso corto y claro, desde el primer mensaje hasta el sitio publicado.",
       process_1_t: "Consulta", process_1_d: "Hablo contigo de lo que necesitas, para quién es y qué resultado esperas.",
@@ -971,7 +971,7 @@
       quality_note: "Resultados de Google Lighthouse para este mismo sitio — prueba móvil, 26.09.2026.",
       q_perf: "Rendimiento", q_a11y: "Accesibilidad", q_bp: "Buenas prácticas", q_seo: "SEO",
 
-      share_copy: "Copiar enlace", mock_demo: "demo", share_email: "Correo", share_copied: "¡Copiado!", share_button: "Compartir", share_channel_title: "Compartir el sitio",
+      share_copy: "Copiar enlace", mock_demo: "ejemplo", share_email: "Correo", share_copied: "¡Copiado!", share_button: "Compartir", share_channel_title: "Compartir el sitio",
 
       contact_line1: "¿Tienes un proyecto?", contact_line2: "Hablémoslo juntos.", contact_cta: "Iniciar un proyecto",
 
@@ -1004,9 +1004,9 @@
       aria_lang: "Idioma",
       alt_hero: "Manos escribiendo código en un portátil",
       alt_featured: "Captura del sitio en funcionamiento Arduino / ESP32 Firmware Studio, donde los clientes encargan el firmware de sus dispositivos",
-      alt_p1: "Sitio demo del taller AutoService: página de inicio con un botón para pedir cita y un cuentarrevoluciones",
-      alt_p2: "Sitio demo de la barbería Crown & Blade: página de inicio con el poste de barbero y un botón de reserva", alt_p3: "Sitio demo de electrónica VoltForge: página de inicio con el panel de una estación meteorológica ESP32 y un botón al configurador", alt_p4: "Sitio demo OrderFlow de gestión de pedidos: página de inicio con una lista de pedidos y sus estados", alt_p5: "Sitio demo de formularios ClearForm: página de inicio con un formulario comprobado — nombre, correo y teléfono con la bandera del país",
-      title_p5_demo: "Interfaz de demostración: no es un formulario de pedido real",
+      alt_p1: "Sitio de ejemplo del taller AutoService: página de inicio con un botón para pedir cita y un cuentarrevoluciones",
+      alt_p2: "Sitio de ejemplo de la barbería Crown & Blade: página de inicio con el poste de barbero y un botón de reserva", alt_p3: "Sitio de ejemplo de electrónica VoltForge: página de inicio con el panel de una estación meteorológica ESP32 y un botón al configurador", alt_p4: "Sitio de ejemplo OrderFlow de gestión de pedidos: página de inicio con una lista de pedidos y sus estados", alt_p5: "Sitio de ejemplo de formularios ClearForm: página de inicio con un formulario comprobado — nombre, correo y teléfono con la bandera del país",
+      title_p5_demo: "Interfaz de ejemplo: no es un formulario de pedido real",
       title_inquiry_submit: "Envía tu mensaje"
     },
 
@@ -1483,7 +1483,7 @@
     navLinkButtons[n].addEventListener("click", playNavClickSound);
   }
 
-  // Footer: © 2015–<current year>, so the year never goes stale
+  // Footer: © <current year> — taken from the visitor's clock, so it changes by itself every new year
   var footerYear = document.getElementById("footerYear");
   if (footerYear){ footerYear.textContent = String(new Date().getFullYear()); }
 
