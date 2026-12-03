@@ -1,0 +1,25 @@
+# GitHub Pages (Jekyll) settings — this file only controls WHAT is published; it changes no Pages setting.
+# The folders below are working files (the page generator, its source templates, the Apps Script source,
+# the old single-page version) and must not appear as public pages of the site.
+exclude:
+  - src
+  - tools
+  - google-apps-script
+  - index-legacy.html
+  - README.md
+  # Legal pages (Privacy Policy / Legal Notice) are DRAFTS with [REQUIRES OWNER INPUT] placeholders: not published
+  # until they are filled in. When tools/site.config.json "legal_pages_ready" is set to true, delete these 14 lines.
+  - en/privacy
+  - en/impressum
+  - pl/privacy
+  - pl/impressum
+  - de/privacy
+  - de/impressum
+  - fr/privacy
+  - fr/impressum
+  - it/privacy
+  - it/impressum
+  - es/privacy
+  - es/impressum
+  - ru/privacy
+  - ru/impressum

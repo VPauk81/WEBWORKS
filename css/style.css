@@ -39,6 +39,10 @@
     line-height:1.6;
     -webkit-font-smoothing:antialiased;
     overflow-x:hidden;
+    /* "hidden" on <body> makes <body> a scroll container, which breaks position:sticky of the header.
+       "clip" cuts the overflow the same way without that side effect (the line above stays as the fallback
+       for old browsers that do not know "clip"); <html> keeps overflow-x:hidden, so the page still never scrolls sideways. */
+    overflow-x:clip;
   }
   img,svg{ display:block; max-width:100%; }
   a{ color:inherit; text-decoration:none; }
@@ -193,7 +197,7 @@
     border:1px solid var(--line);
     border-radius:20px;
   }
-  .lang-switch button{
+  .lang-switch button, .lang-switch a{
     display:inline-flex;
     align-items:center;
     gap:6px;
@@ -213,9 +217,9 @@
     flex-shrink:0;
     box-shadow:0 0 0 1px rgba(0,0,0,.08);
   }
-  .lang-switch button:hover{ color:var(--ink); }
-  .lang-switch button:active{ transform:scale(0.9); }
-  .lang-switch button[aria-pressed="true"]{
+  .lang-switch button:hover, .lang-switch a:hover{ color:var(--ink); }
+  .lang-switch button:active, .lang-switch a:active{ transform:scale(0.9); }
+  .lang-switch button[aria-pressed="true"], .lang-switch a[aria-current="page"]{
     background:var(--accent);
     color:var(--white);
     box-shadow:0 3px 10px rgba(47,125,104,.35);
@@ -223,45 +227,11 @@
 
   .nav-right{ display:flex; align-items:center; gap:22px; }
 
-  .nav-toggle{
-    display:none;
-    flex-direction:column;
-    gap:5px;
-    padding:6px;
-  }
-  .nav-toggle span{
-    width:22px; height:2px; background:var(--ink);
-    transition:transform .2s ease, opacity .2s ease;
-  }
-
-  .mobile-panel{
-    display:none;
-    position:fixed;
-    inset:64px 0 0 0;
-    background:var(--paper);
-    z-index:99;
-    padding:32px var(--pad);
-    overflow-y:auto;
-  }
-  .mobile-panel.is-open{ display:block; }
-  .mobile-panel .nav-links{
-    flex-direction:column;
-    align-items:flex-start;
-    gap:22px;
-    margin-bottom:32px;
-  }
-  .mobile-panel .nav-links a{ font-size:22px; color:var(--ink); }
-  @media (hover:hover){ .mobile-panel .nav-links a:hover{ color:var(--accent); } }
-  .mobile-panel .lang-switch{ width:fit-content; }
-  .mobile-panel-cta{ display:flex; margin-top:28px; width:100%; }
-
   /* On phones/tablets, instead of hiding nav links + lang switch +
      CTA behind a hamburger menu, wrap the header onto multiple
      centered rows so everything stays directly visible: brand on
      its own line, nav links below it, language switch + CTA
-     button on a third line. The hamburger/mobile-panel markup is
-     left in place (harmless, just never shown) rather than
-     removed, to keep this change low-risk. */
+     button on a third line. There is only one set of these elements. */
   @media (max-width: 860px){
     .nav-row{
       flex-wrap:wrap;
@@ -284,7 +254,6 @@
       flex-wrap:wrap;
       gap:8px;
     }
-    .nav-toggle{ display:none; }
   }
 
   /* ==========================================================
@@ -333,6 +302,7 @@
   .hero-stat{ display:flex; flex-direction:column; gap:1px; }
   .hero-stat .num{ font-family:var(--font-head); font-size:17px; font-weight:600; color:var(--accent-on-dark); }
   .hero-stat .label{ font-size:13px; color:var(--muted-dark); }
+  .hero-stat .num-icon svg{ display:block; width:30px; height:21px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
 
   .hero-photo{
     position:relative;
@@ -370,28 +340,7 @@
   }
 
   /* ==========================================================
-     5. SERVICES (spec-sheet list)
-     ========================================================== */
-  .service-list{ border-top:1px solid var(--line); }
-  .service-row{
-    display:grid;
-    grid-template-columns:64px 1fr 1.4fr;
-    gap:20px;
-    padding:16px 0;
-    border-bottom:1px solid var(--line);
-    align-items:baseline;
-  }
-  .service-row .num{ font-family:var(--font-head); color:var(--accent); font-size:14px; }
-  .service-row h3{ font-size:19px; }
-  .service-row p{ color:var(--ink-soft); font-size:17px; }
-
-  @media (max-width: 700px){
-    .service-row{ grid-template-columns:36px 1fr; }
-    .service-row p{ grid-column:2; }
-  }
-
-  /* ==========================================================
-     6. WHAT I BUILD (grid)
+     5. SERVICES — four areas (grid of cells) + add-ons
      ========================================================== */
   .build-grid{
     display:grid;
@@ -428,6 +377,35 @@
 
   @media (max-width: 900px){ .build-grid{ grid-template-columns:repeat(2, minmax(0, 1fr)); } }
   @media (max-width: 500px){ .build-grid{ grid-template-columns:minmax(0, 1fr); } }
+
+  /* Add-ons: possibilities added to any of the four areas (not separate services) */
+  .addons{ margin-top:22px; padding:18px 22px; border:1px dashed var(--line); border-radius:14px; background:var(--paper-alt); }
+  .addons-title{ font-size:16px; font-family:var(--font-head); color:var(--fc, var(--accent)); margin-bottom:10px; }
+  .addons-list{ list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:10px 24px; }
+  .addons-list li{ position:relative; padding-left:22px; font-size:15.5px; line-height:1.45; color:var(--ink-soft); overflow-wrap:break-word; }
+  .addons-list li::before{ content:"+"; position:absolute; left:0; top:-1px; font:700 17px/1.4 var(--font-head); color:var(--fc, var(--accent)); }
+  .addon-name{ display:block; font-weight:600; color:var(--ink); }
+  @media (max-width: 900px){ .addons-list{ grid-template-columns:minmax(0, 1fr); } }
+
+  /* ==========================================================
+     6. PRICES — three starting-price cards (same look as the service cells)
+     ========================================================== */
+  .price-grid{ display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:18px; margin-top:20px; }
+  .price-card{
+    display:flex; flex-direction:column; gap:10px;
+    padding:22px; border:1px solid var(--line); border-radius:16px; background:var(--paper);
+    border-top:4px solid var(--fc, var(--accent)); overflow-wrap:break-word; hyphens:auto;
+  }
+  .price-card h3{ font-size:20px; line-height:1.25; }
+  .price-amount{ font-family:var(--font-head); font-size:15px; color:var(--ink-soft); }
+  .price-num{ font-size:28px; font-weight:700; color:var(--fc, var(--accent)); }
+  .price-desc{ font-size:16.5px; line-height:1.5; color:var(--ink-soft); }
+  .price-list{ list-style:none; margin:0 0 6px; padding:0; display:grid; gap:6px; }
+  .price-list li{ position:relative; padding-left:22px; font-size:15.5px; line-height:1.4; }
+  .price-list li::before{ content:"✓"; position:absolute; left:0; color:var(--fc, var(--accent)); font-weight:700; }
+  .price-card .btn{ margin-top:auto; align-self:flex-start; }
+  .price-note{ margin-top:16px; font-size:15px; color:var(--ink-soft); }
+  @media (max-width: 900px){ .price-grid{ grid-template-columns:minmax(0, 1fr); } .price-card .btn{ align-self:stretch; } }
 
   /* ==========================================================
      7. PROJECTS
@@ -1168,8 +1146,6 @@
     to{ transform:rotate(360deg); }
   }
   .inquiry-form .btn.error{ background:#c0392b; }
-  .inquiry-send-again-notice{ display:none; font-size:16px; color:var(--ink-soft); margin-top:10px; line-height:1.4; }
-  .inquiry-send-again-notice.visible{ display:block; }
   .inquiry-note{ font-size:16px; color:var(--ink-soft); margin-top:10px; line-height:1.4; }
   .inquiry-status{
     display:none;
@@ -1185,6 +1161,8 @@
     margin-top:12px;
   }
   .inquiry-status.is-shown{ display:flex; }
+  /* after a failed send: link that opens the visitor's e-mail app with the same text */
+  .inquiry-mail-link{ color:inherit; text-decoration:underline; text-underline-offset:2px; font-weight:700; white-space:nowrap; }
   .inquiry-status::before{ content:"✅"; font-size:16px; line-height:1; flex-shrink:0; }
 
   /* Validation errors — same visual language as the Arduino/ESP32
@@ -1244,7 +1222,7 @@
     display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:16px;
     font-size:14px;
   }
-  .footer-links{ display:flex; gap:24px; }
+  .footer-links{ display:flex; flex-wrap:wrap; gap:8px 24px; }   /* wraps: five links (incl. Privacy / Legal notice) must not run out of narrow screens */
   .footer-links a:hover{ color:var(--white); }
 
   /* ----------------------------------------------------------
@@ -1360,6 +1338,10 @@
   .fold-text .section-intro{ display:block; padding-top:0; max-width:480px; }
   .fold-cta{ display:flex; align-items:center; gap:12px; flex-shrink:0; }
   .fold-hint{ font-family:var(--font-head); font-size:14px; font-weight:600; color:var(--accent-text); }
+  /* the word is drawn from data-label: the button looks the same, but "Show"/"Hide" is not part of the page
+     text (copying, search engines and reader modes no longer see "ShowHide"); the <summary> itself is the
+     real button for screen readers, which announce it as expanded / collapsed */
+  .fold-hint::before{ content:attr(data-label); }
   .fold-hint--hide{ display:none; }
   .fold[open] .fold-hint--show{ display:none; }
   .fold[open] .fold-hint--hide{ display:inline; }
@@ -1389,7 +1371,7 @@
   /* ---- brighter fold bars: coloured cards like on the Firmware Studio site ---- */
   .fold-section{ padding:16px 0; border-top:none; }
   #services{ --fc:#2F7D68; --fc2:#3FB391; --fs:#E3F4EE; }
-  #what-i-build{ --fc:#C2772A; --fc2:#F2A444; --fs:#FCEEDB; }
+  #prices{ --fc:#C2772A; --fc2:#F2A444; --fs:#FCEEDB; }
   .fold-summary{ padding:6px 0; }
   .fold-summary:hover{ background:transparent; }
   .fold-card{
@@ -1640,7 +1622,7 @@
   #contact .channel dd a:hover{ color:#ffe9a8; }
   #contact .share-copy-btn, #contact .share-toggle-btn{ background:rgba(255,255,255,.18); border-color:rgba(255,255,255,.55); color:#fff; font-size:14px; }
   #contact .share-copy-btn:hover, #contact .share-toggle-btn:hover{ background:rgba(255,255,255,.3); }
-  #contact .inquiry-status, #contact .inquiry-send-again-notice{ color:#fff; }
+  #contact .inquiry-status{ color:#fff; }
   /* Lighthouse panel: rich blue-teal instead of near-black */
   .quality{ background:linear-gradient(135deg, #1b3f9a 0%, #0f7a78 100%); border-color:rgba(255,255,255,.35); box-shadow:0 22px 44px -26px rgba(20,60,140,.8); }
   .score-num{ background:#123f73; }
@@ -1819,7 +1801,6 @@
   .inquiry-form .inquiry-status{
     border:0; border-radius:12px; padding:11px 13px; font-size:16px; color:#0b6b52; background:#e3f8ee; box-shadow:none;
   }
-  .inquiry-form .inquiry-send-again-notice, #contact .inquiry-form .inquiry-send-again-notice{ color:var(--ink-soft); font-size:14.5px; }
   #contact .inquiry-form .inquiry-status{ color:#0b6b52; }
   .inquiry-form .inquiry-note{ text-align:center; font-size:13px; color:#8a83ad; margin-top:10px; }
   .inquiry-form .inquiry-form-error{ font-size:14.5px; margin:2px 2px 4px; border-radius:10px; }
@@ -1944,7 +1925,6 @@
     box-shadow:0 14px 26px -12px rgba(255,94,126,.9);
   }
   .inquiry-form .inquiry-note{ color:rgba(255,255,255,.85); }
-  .inquiry-form .inquiry-send-again-notice, #contact .inquiry-form .inquiry-send-again-notice{ color:#fff; }
   .inquiry-form .inquiry-status, #contact .inquiry-form .inquiry-status{ background:#ffffff; color:#0b6b52; }
   .inquiry-form .messenger-opt:has(input:checked){ border-color:rgba(255,255,255,.95); }
 
@@ -2106,7 +2086,7 @@
      - "perf-lite" (weak CPU / little memory / data saver): every infinite animation plays once and stops,
        heavy layers (blur, hero canvas, glows) are off
      ========================================================== */
-  #services, #what-i-build, #projects, #process, #why, #guarantees{
+  #services, #prices, #projects, #process, #why, #guarantees{
     content-visibility:auto; contain-intrinsic-size:auto 560px;
   }
   .perf-lite *, .perf-lite *::before, .perf-lite *::after{ animation-iteration-count:1 !important; }
@@ -2152,16 +2132,16 @@
     animation:arrowDown 1.4s ease-in-out infinite;
   }
   /* taps fire at once (no double-tap-zoom wait) on every button and link-button */
-  .btn, .featured-frame, .nav-links a, .lang-switch button{ touch-action:manipulation; -webkit-tap-highlight-color:transparent; }
+  .btn, .featured-frame, .nav-links a, .lang-switch button, .lang-switch a{ touch-action:manipulation; -webkit-tap-highlight-color:transparent; }
   /* seven language buttons, flags on every device: on phones and on narrower computer windows the flag sits
      above the code, so the row stays on one line (even on a 320 px phone) */
   @media (max-width: 520px){
-    .lang-switch button{ flex-direction:column; gap:3px; padding:5px 7px 4px; line-height:1.1; }
+    .lang-switch button, .lang-switch a{ flex-direction:column; gap:3px; padding:5px 7px 4px; line-height:1.1; }
     .lang-switch .lang-flag{ width:20px; height:15px; }
   }
-  @media (max-width: 360px){ .lang-switch button{ padding:5px 5px 4px; font-size:11px; } }
+  @media (max-width: 360px){ .lang-switch button, .lang-switch a{ padding:5px 5px 4px; font-size:11px; } }
   @media (min-width: 861px) and (max-width: 1439px){
-    .nav-row .lang-switch button{ flex-direction:column; gap:3px; padding:4px 7px 3px; line-height:1.1; font-size:11px; }
+    .nav-row .lang-switch button, .nav-row .lang-switch a{ flex-direction:column; gap:3px; padding:4px 7px 3px; line-height:1.1; font-size:11px; }
     .nav-row .nav-links{ gap:18px; }
     .nav-row .nav-right{ gap:12px; }
   }
@@ -2180,6 +2160,10 @@
   .perf-lite .video-frame:not(.is-playing)::after{ animation-iteration-count:infinite !important; }
   @media (prefers-reduced-motion: reduce){ .video-frame:not(.is-playing)::after{ animation:none; opacity:.8; } }
 
+  .video-sound-note{ flex-wrap:wrap; row-gap:4px; }
+  .video-sound-note .video-lang{ white-space:nowrap; }
+  .video-sound-note .video-lang::before{ content:"· "; font-weight:600; }
+  @media (max-width: 700px){ .video-sound-note .video-lang::before{ content:none; } }   /* on phones it sits on its own line */
   /* "the video has sound" notice above the player */
   .video-sound-note{
     display:flex; align-items:center; justify-content:center; gap:10px;

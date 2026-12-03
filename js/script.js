@@ -4,13 +4,32 @@
   /* Open the page from the top - but ONLY until the visitor starts to touch / scroll / type.
      (An earlier version also did this on the window "load" event; on a slow phone that event can
      arrive seconds later and yanked people back to the top while they were already watching the video.) */
+  /* Where the shared files live: the language pages (en/, pl/, …) load this script as ../js/script.js,
+     so images and videos are found relative to the script itself, not to the page. */
+  var ASSET_BASE = (function(){
+    try {
+      var s = document.currentScript || document.querySelector('script[src*="js/script.js"]');
+      if (s && s.src) return s.src.replace(/js\/script\.js(?:\?.*)?$/, "");
+    } catch (e) { /* ignore */ }
+    return "";
+  })();
+
+  /* Coming from the language switcher of another language page: the place the visitor was reading
+     (section + open sections) is handed over once through sessionStorage and restored below. */
+  var langSwitchRestore = null;
+  try {
+    langSwitchRestore = JSON.parse(sessionStorage.getItem("ww_lang_switch") || "null");
+    sessionStorage.removeItem("ww_lang_switch");
+    if (langSwitchRestore && (Date.now() - (langSwitchRestore.t || 0)) > 60000) langSwitchRestore = null;
+  } catch (e) { langSwitchRestore = null; }
+
   (function(){
     try { if ("scrollRestoration" in history){ history.scrollRestoration = "manual"; } } catch (e) { /* ignore */ }
     var touched = false;
     ["wheel", "touchstart", "touchmove", "mousedown", "keydown", "pointerdown"].forEach(function(evt){
       window.addEventListener(evt, function(){ touched = true; }, { once: true, passive: true });
     });
-    function toTop(){ if (!touched && !location.hash && window.pageYOffset > 0){ window.scrollTo(0, 0); } }
+    function toTop(){ if (!touched && !location.hash && !langSwitchRestore && window.pageYOffset > 0){ window.scrollTo(0, 0); } }
     toTop();
     document.addEventListener("DOMContentLoaded", toTop);
     window.addEventListener("pageshow", function(e){ if (e.persisted) toTop(); });
@@ -27,6 +46,7 @@
     en: {
       meta_title: "Web Development & Business Solutions | WEBWORKS",
       meta_description: "Websites, online calculators, product configurators and business tools for small and medium businesses across Europe.",
+      og_image_alt: "WEBWORKS — web development for small and medium businesses",
 
       nav_services: "Services", nav_projects: "Projects", nav_process: "Process", nav_contact: "Contact", nav_cta: "Start a Project",
 
@@ -34,34 +54,18 @@
       fold_show: "Show", fold_hide: "Hide",
       hero_sub: "Websites, calculators, configurators and order systems for businesses across Europe.",
       hero_cta_primary: "View Projects", hero_cta_secondary: "Start a Project", hero_cta_video: "Video guide",
-      video_title: "See it in two minutes", video_intro: "A short video about the services and the six demo websites — with a voice-over in your language.", video_aria: "Introduction video", video_play: "Play video", video_sound: "The video has sound: turn it on or put on headphones.", video_vol_group: "Volume", video_quieter: "Quieter", video_louder: "Louder", video_mute_toggle: "Sound on / off", video_playpause: "Play / pause", video_full: "Fullscreen", video_seek: "Position",
-      stat_languages: "languages supported", stat_services: "services offered", stat_mobile: "mobile-friendly",
+      video_title: "See it in two minutes", video_intro: "A short video about the services and the six demo websites — with a voice-over in your language.", video_aria: "Introduction video", video_play: "Play video", video_sound: "The video has sound: turn it on or put on headphones.", video_lang: "Voice-over: English", video_fallback: "Download the video (MP4)", video_vol_group: "Volume", video_quieter: "Quieter", video_louder: "Louder", video_mute_toggle: "Sound on / off", video_playpause: "Play / pause", video_full: "Fullscreen", video_seek: "Position",
+      stat_languages: "languages supported", stat_services: "areas of work", stat_mobile: "Adapted for phones, tablets and computers",
 
       services_title: "Services",
-      services_intro: "From a landing page to a full configurator.",
-      service_1_t: "Business Websites", service_1_d: "Clear, fast websites that explain what you do and make it easy to get in touch.",
-      service_2_t: "Landing Pages", service_2_d: "Focused single-page sites built around one offer and one clear action.",
-      service_3_t: "Online Calculators", service_3_d: "Interactive price or estimate calculators your customers can use themselves.",
-      service_4_t: "Product Configurators", service_4_d: "Step-by-step configurators for choosing components, options and add-ons.",
-      service_5_t: "Order Forms", service_5_d: "Structured forms that collect exactly the information you need, cleanly.",
-      service_6_t: "Google Sheets Integration", service_6_d: "Orders and form submissions saved automatically to a spreadsheet you already use.",
-      service_7_t: "Automatic Email Notifications", service_7_d: "You and your customer are both notified the moment an order comes in.",
-      service_8_t: "Custom Business Tools", service_8_d: "Small internal tools built around how your business actually works.",
-      service_9_t: "Mobile-friendly Websites", service_9_d: "Every project is built and tested to work properly on a phone first.",
+      services_intro: "Four areas of work, combined for each business.",
+      srv_1_t: "Business Websites", srv_1_d: "Business websites and landing pages: clear, fast sites that explain what you do and make it easy to get in touch.", srv_2_t: "Calculators & Configurators", srv_2_d: "Online price calculators and step-by-step product configurators that your customers use on their own.", srv_3_t: "Order Systems", srv_3_d: "Order and inquiry forms that collect exactly what you need and pass every request straight on to you.", srv_4_t: "Custom Web Applications", srv_4_d: "Small web tools built around how your business actually works.",
+      addons_title: "Added where it helps", addon_1_t: "Google Sheets integration", addon_1_d: "Orders and form submissions are saved to the spreadsheet you already use.", addon_2_t: "Email automation", addon_2_d: "You and your customer are notified the moment an order comes in.", addon_3_t: "Mobile-first design", addon_3_d: "Every project is built and tested on a phone first.",
+      prices_title: "Prices", prices_intro: "Starting prices for the three most common projects.", price_from: "from", price_1_t: "Business card website", price_1_d: "A one-page site that presents you, your services and how to contact you.", price_1_f1: "One page with your services and contacts", price_1_f2: "Contact form or messenger links", price_f_devices: "Adapted for phones, tablets and computers", price_2_t: "Business website", price_2_d: "A site with several pages for a company that wants to present its services in detail.", price_2_f1: "Several pages: services, prices, about, contacts", price_2_f2: "Inquiry or booking form", price_3_t: "Calculator / configurator", price_3_d: "An online calculator or step-by-step configurator that shows your customer the price right away.", price_3_f1: "Price calculator or step-by-step configurator", price_3_f2: "Orders saved to Google Sheets and sent by e-mail", price_3_f3: "Can be added to your existing site", prices_note: "The final price depends on the scope of the project; I confirm it after discussing your project with you.",
 
-      build_title: "What I Build",
-      build_intro: "Core pieces, combined for each business.",
-      build_1_t: "Business Websites", build_1_d: "A clear online presence for your business.",
-      build_2_t: "Online Calculators", build_2_d: "Instant estimates based on customer input.",
-      build_3_t: "Product Configurators", build_3_d: "Guided selection of components and options.",
-      build_4_t: "Order Systems", build_4_d: "Structured requests from customer to inbox.",
-      build_5_t: "Google Sheets Integrations", build_5_d: "Orders logged where you already work.",
-      build_6_t: "Email Automation", build_6_d: "Automatic notifications for every order.",
-      build_7_t: "Custom Web Applications", build_7_d: "Small tools shaped around your workflow.",
-      build_8_t: "Mobile-first Design", build_8_d: "Built for a phone screen, not just a desktop.",
 
       projects_title: "Selected Projects",
-      projects_intro: "Demo concepts built to show how the finished product could look and work — not live client projects.",
+      projects_intro: "One live, working project and six demo projects that show how a finished site can look and work.",
       project_demo_tag: "Demo concept",
 
       featured_badge: "Live project — not a demo",
@@ -112,18 +116,17 @@
       p6_feat_1: "7 languages: EN / PL / DE / FR / IT / ES / RU", p6_feat_2: "Try a nail shade and add it to your booking",
       p6_feat_3: "Pick a master, a day and a time, then confirm", p6_feat_4: "Works on phones, tablets and computers",
       p6_cta: "Open demo site →",
-      alt_p6: "Screenshot of the Bloom beauty studio demo website",
+      alt_p6: "Bloom beauty studio demo site: pink home page with 'Book a visit' and 'Try a nail shade' buttons",
       p5_mock_title: "New Order", p5_label_name: "Name", p5_ph_name: "John Smith",
       p5_label_email: "Email", p5_ph_email: "name@mail.com",
       p5_label_phone: "Phone", p5_ph_phone: "512 345 678",
       p5_submit: "Send Request",
       p5_demo_sent: "Demo only — this is where a real submission confirmation would appear.",
-      p5_email_latin_only: "⚠ Email can only be entered using Latin letters and digits (Cyrillic and special characters like * / are not allowed)",
 
       process_title: "How It Works", process_intro: "A short, clear process from first message to a live site.",
-      process_1_t: "Discuss", process_1_d: "We talk through what you need, who it's for, and what success looks like.",
+      process_1_t: "Discuss", process_1_d: "I talk with you about what you need, who it's for and what a good result looks like.",
       process_2_t: "Build", process_2_d: "I design and build the site or tool, keeping you updated as it takes shape.",
-      process_3_t: "Review", process_3_d: "You test everything, and we adjust the details so it fits how you work.",
+      process_3_t: "Review", process_3_d: "You test everything, and I adjust the details so it fits how you work.",
       process_4_t: "Launch", process_4_d: "The project goes live, and you get everything you need to keep running it.",
 
       why_title: "Why Work With Me", why_intro: "No agency overhead, no inflated promises — just a direct way of working.",
@@ -151,9 +154,9 @@
       case_fact_bp: "Lighthouse Best Practices",
 
       guar_title: "Guarantees",
-      guar_intro: "What you can count on when we work together.",
+      guar_intro: "What you can count on when you work with me.",
       guar_1_t: "Reply within 24 hours",
-      guar_1_d: "Every inquiry gets a personal reply — in your language — within a day.",
+      guar_1_d: "I reply personally to every inquiry — in your language — within 24 hours.",
       guar_2_t: "30 days of free fixes",
       guar_2_d: "After launch, I fix any bugs and make small text or image changes free of charge for 30 days.",
       guar_3_t: "The site is 100% yours",
@@ -162,40 +165,42 @@
       quality_note: "Google Lighthouse results for this very site — mobile test, 26.09.2026.",
       q_perf: "Performance", q_a11y: "Accessibility", q_bp: "Best Practices", q_seo: "SEO",
 
-      share_copy: "Copy Link", share_copied: "Copied!", share_button: "Share", share_channel_title: "Share the site",
+      share_copy: "Copy Link", mock_demo: "demo", share_email: "Email", share_copied: "Copied!", share_button: "Share", share_channel_title: "Share the site",
 
-      contact_line1: "Have a project?", contact_line2: "Let's build it.", contact_cta: "Contact Me",
+      contact_line1: "Have a project?", contact_line2: "Let's discuss it together.", contact_cta: "Start a Project",
 
-      inquiry_title: "Tell me about your project", inquiry_intro: "Write in whatever language is easiest for you — describe what you want, and I'll reply by email.",
+      inquiry_title: "Tell me about your project", inquiry_intro: "Write in whatever language is easiest for you — describe what you want, and I'll reply by email within 24 hours.",
       inquiry_label_name: "Your name", inquiry_ph_name: "John Smith",
       inquiry_label_email: "Your email", inquiry_ph_email: "name@mail.com",
       inquiry_label_phone: "Phone (optional)", inquiry_ph_phone: "512 345 678",
-      inquiry_messenger_question: "This number also has:",
+      inquiry_messenger_question: "Messaging apps on this number:",
       inquiry_messenger_none: "None",
       inquiry_label_message: "What do you want on your site?", inquiry_ph_message: "Describe your business, what the site should do, any examples you like...",
       inquiry_err_name: "Please enter your name.",
       inquiry_err_email_required: "Please enter your email.",
-      inquiry_err_email_invalid: "Please enter a valid email address.",
+      inquiry_err_email_latin: "Enter the address in Latin letters, e.g. name@mail.com",
       inquiry_err_phone_invalid: "Check the phone number for the selected country.",
+      inquiry_err_send: "The message was not sent — check your internet connection and try again.",
+      inquiry_send_by_email: "Or send it by e-mail",
       inquiry_err_message: "Please describe your project in more detail (at least 20 characters).",
       inquiry_msg_counter: "Characters entered: {len} (minimum {min})",
       inquiry_submit: "Send",
       inquiry_sending: "Sending...",
-      inquiry_send_again: "To send another one, change or add something to the project description.",
       inquiry_note: "Sent straight to me — write in your own language, no phone call needed.",
-      inquiry_sent: "Sent! I'll get back to you by email.",
+      inquiry_sent: "Sent! I'll reply by email within 24 hours.",
       inquiry_sent_btn: "Sent ✓",
       contact_whatsapp_link: "Message me",
       contact_github_link: "View on GitHub",
       footer_rights: "All rights reserved.",
+      footer_privacy: "Privacy Policy", footer_impressum: "Legal Notice",
 
       /* Attribute texts: screen-reader labels, image alt text, hover tooltips */
-      aria_nav_main: "Main menu", aria_nav_mobile: "Mobile menu", aria_nav_footer: "Footer menu",
-      aria_lang: "Language", aria_menu: "Menu",
-      alt_hero: "Writing code for a client project",
-      alt_featured: "Screenshot of the live Arduino / ESP32 Firmware Studio site",
-      alt_p1: "Screenshot of the AutoService demo website",
-      alt_p2: "Screenshot of the Crown & Blade barbershop demo website", alt_p3: "Screenshot of the VoltForge electronics demo website", alt_p4: "Screenshot of the OrderFlow business tools demo website", alt_p5: "Screenshot of the ClearForm contact forms demo website",
+      aria_nav_main: "Main menu", aria_nav_footer: "Footer menu",
+      aria_lang: "Language",
+      alt_hero: "Hands typing program code on a laptop",
+      alt_featured: "Screenshot of the live Arduino / ESP32 Firmware Studio site, where customers order device firmware online",
+      alt_p1: "AutoService car-repair demo site: home page with a 'Book a service' button and a tachometer graphic",
+      alt_p2: "Crown & Blade barbershop demo site: home page with a barber pole and a 'Book your chair' button", alt_p3: "VoltForge electronics demo site: home page with an ESP32 weather-station panel and a configurator button", alt_p4: "OrderFlow order-management demo site: home page with a list of orders and their statuses", alt_p5: "ClearForm contact-form demo site: home page with a checked form — name, e-mail and phone with a country flag",
       title_p5_demo: "Demo interface — not a live order form",
       title_inquiry_submit: "Sends your message"
     },
@@ -203,6 +208,7 @@
     pl: {
       meta_title: "Tworzenie stron i rozwiązania biznesowe | WEBWORKS",
       meta_description: "Strony internetowe, kalkulatory online, konfiguratory produktów i narzędzia biznesowe dla małych i średnich firm w Europie.",
+      og_image_alt: "WEBWORKS — tworzenie stron internetowych dla małych i średnich firm",
 
       nav_services: "Usługi", nav_projects: "Projekty", nav_process: "Proces", nav_contact: "Kontakt", nav_cta: "Rozpocznij projekt",
 
@@ -210,34 +216,18 @@
       fold_show: "Pokaż", fold_hide: "Ukryj",
       hero_sub: "Strony, kalkulatory, konfiguratory i systemy zamówień dla firm w całej Europie.",
       hero_cta_primary: "Zobacz projekty", hero_cta_secondary: "Rozpocznij projekt", hero_cta_video: "Wideo-instrukcja",
-      video_title: "Zobacz w dwie minuty", video_intro: "Krótki film o usługach i sześciu stronach demo — z lektorem w Twoim języku.", video_aria: "Film wprowadzający", video_play: "Odtwórz wideo", video_sound: "Wideo ma dźwięk: włącz go lub załóż słuchawki.", video_vol_group: "Głośność", video_quieter: "Ciszej", video_louder: "Głośniej", video_mute_toggle: "Dźwięk wł./wył.", video_playpause: "Odtwórz / pauza", video_full: "Pełny ekran", video_seek: "Pozycja",
-      stat_languages: "obsługiwanych języków", stat_services: "oferowanych usług", stat_mobile: "gotowe na telefony",
+      video_title: "Zobacz w dwie minuty", video_intro: "Krótki film o usługach i sześciu stronach demo — z lektorem w Twoim języku.", video_aria: "Film wprowadzający", video_play: "Odtwórz wideo", video_sound: "Wideo ma dźwięk: włącz go lub załóż słuchawki.", video_lang: "Lektor: polski", video_fallback: "Pobierz film (MP4)", video_vol_group: "Głośność", video_quieter: "Ciszej", video_louder: "Głośniej", video_mute_toggle: "Dźwięk wł./wył.", video_playpause: "Odtwórz / pauza", video_full: "Pełny ekran", video_seek: "Pozycja",
+      stat_languages: "obsługiwanych języków", stat_services: "obszary usług", stat_mobile: "Dostosowana do telefonów, tabletów i komputerów",
 
       services_title: "Usługi",
-      services_intro: "Od prostej strony po pełny konfigurator.",
-      service_1_t: "Strony firmowe", service_1_d: "Przejrzyste, szybkie strony, które jasno pokazują, czym się zajmujesz, i ułatwiają kontakt.",
-      service_2_t: "Strony docelowe (Landing Page)", service_2_d: "Jednostronicowe witryny skupione wokół jednej oferty i jednego jasnego działania.",
-      service_3_t: "Kalkulatory online", service_3_d: "Interaktywne kalkulatory cen lub wycen, z których klienci korzystają samodzielnie.",
-      service_4_t: "Konfiguratory produktów", service_4_d: "Konfiguratory krok po kroku do wyboru komponentów, opcji i dodatków.",
-      service_5_t: "Formularze zamówień", service_5_d: "Uporządkowane formularze zbierające dokładnie te informacje, których potrzebujesz.",
-      service_6_t: "Integracja z Google Sheets", service_6_d: "Zamówienia i zgłoszenia z formularzy zapisywane automatycznie w arkuszu, z którego już korzystasz.",
-      service_7_t: "Automatyczne powiadomienia e-mail", service_7_d: "Ty i Twój klient otrzymujecie powiadomienie w chwili złożenia zamówienia.",
-      service_8_t: "Narzędzia biznesowe na zamówienie", service_8_d: "Niewielkie narzędzia wewnętrzne dopasowane do sposobu działania Twojej firmy.",
-      service_9_t: "Strony przyjazne urządzeniom mobilnym", service_9_d: "Każdy projekt jest budowany i testowany tak, by dobrze działać na telefonie.",
+      services_intro: "Cztery obszary pracy, łączone pod potrzeby każdej firmy.",
+      srv_1_t: "Strony dla firm", srv_1_d: "Strony firmowe i landing page: przejrzyste, szybkie strony, które jasno pokazują, czym się zajmujesz, i ułatwiają kontakt.", srv_2_t: "Kalkulatory i konfiguratory", srv_2_d: "Kalkulatory cen online i konfiguratory produktów krok po kroku, z których klienci korzystają samodzielnie.", srv_3_t: "Systemy zamówień", srv_3_d: "Formularze zamówień i zapytań, które zbierają dokładnie to, czego potrzebujesz, i przekazują każde zgłoszenie prosto do Ciebie.", srv_4_t: "Aplikacje webowe na zamówienie", srv_4_d: "Małe narzędzia webowe dopasowane do tego, jak naprawdę działa Twoja firma.",
+      addons_title: "Dodawane tam, gdzie się przydają", addon_1_t: "Integracja z Google Sheets", addon_1_d: "Zamówienia i zgłoszenia z formularzy zapisują się w arkuszu, z którego już korzystasz.", addon_2_t: "Automatyczne e-maile", addon_2_d: "Ty i Twój klient dostajecie powiadomienie w chwili, gdy wpływa zamówienie.", addon_3_t: "Projekt mobile-first", addon_3_d: "Każdy projekt najpierw powstaje i jest testowany na telefonie.",
+      prices_title: "Cennik", prices_intro: "Ceny startowe trzech najczęstszych projektów.", price_from: "od", price_1_t: "Strona wizytówka", price_1_d: "Jednostronicowa strona, która przedstawia Ciebie, Twoje usługi i sposób kontaktu.", price_1_f1: "Jedna strona z usługami i kontaktem", price_1_f2: "Formularz kontaktowy lub linki do komunikatorów", price_f_devices: "Dostosowana do telefonów, tabletów i komputerów", price_2_t: "Strona dla firmy", price_2_d: "Strona z kilkoma podstronami dla firmy, która chce szczegółowo przedstawić swoje usługi.", price_2_f1: "Kilka podstron: usługi, cennik, o firmie, kontakt", price_2_f2: "Formularz zapytania lub rezerwacji", price_3_t: "Kalkulator / konfigurator", price_3_d: "Kalkulator online lub konfigurator krok po kroku, który od razu pokazuje klientowi cenę.", price_3_f1: "Kalkulator cen lub konfigurator krok po kroku", price_3_f2: "Zamówienia zapisywane w Google Sheets i wysyłane e-mailem", price_3_f3: "Można go dodać do istniejącej strony", prices_note: "Ostateczna cena zależy od zakresu projektu — potwierdzam ją po omówieniu Twojego projektu.",
 
-      build_title: "Co tworzę",
-      build_intro: "Te same elementy, dopasowane do każdej firmy.",
-      build_1_t: "Strony firmowe", build_1_d: "Przejrzysta obecność online dla Twojej firmy.",
-      build_2_t: "Kalkulatory online", build_2_d: "Natychmiastowe wyceny na podstawie danych klienta.",
-      build_3_t: "Konfiguratory produktów", build_3_d: "Prowadzony wybór komponentów i opcji.",
-      build_4_t: "Systemy zamówień", build_4_d: "Uporządkowane zgłoszenia od klienta aż do skrzynki mailowej.",
-      build_5_t: "Integracje z Google Sheets", build_5_d: "Zamówienia zapisywane tam, gdzie już pracujesz.",
-      build_6_t: "Automatyzacja e-mail", build_6_d: "Automatyczne powiadomienia o każdym zamówieniu.",
-      build_7_t: "Aplikacje webowe na zamówienie", build_7_d: "Niewielkie narzędzia dopasowane do Twojego procesu pracy.",
-      build_8_t: "Design mobile-first", build_8_d: "Zaprojektowane pod ekran telefonu, nie tylko pod komputer.",
 
       projects_title: "Wybrane projekty",
-      projects_intro: "Koncepcje demonstracyjne pokazujące, jak mógłby wyglądać i działać gotowy produkt — nie są to realizacje dla klientów.",
+      projects_intro: "Jeden działający projekt na żywo i sześć projektów demonstracyjnych, które pokazują, jak może wyglądać i działać gotowa strona.",
       project_demo_tag: "Koncepcja demo",
 
       featured_badge: "Prawdziwy projekt — to nie demo",
@@ -288,18 +278,17 @@
       p6_feat_1: "7 języków: EN / PL / DE / FR / IT / ES / RU", p6_feat_2: "Wypróbuj kolor paznokci i dodaj go do rezerwacji",
       p6_feat_3: "Wybierz mistrzynię, dzień i godzinę, a potem potwierdź", p6_feat_4: "Działa na telefonach, tabletach i komputerach",
       p6_cta: "Otwórz stronę demo →",
-      alt_p6: "Zrzut ekranu strony demo studia urody Bloom",
+      alt_p6: "Demo strony studia urody Bloom: różowa strona główna z przyciskami rezerwacji i wyboru koloru paznokci",
       p5_mock_title: "Nowe zamówienie", p5_label_name: "Imię", p5_ph_name: "Jan Kowalski",
       p5_label_email: "E-mail", p5_ph_email: "imie@mail.com",
       p5_label_phone: "Telefon", p5_ph_phone: "512 345 678",
       p5_submit: "Wyślij zapytanie",
       p5_demo_sent: "Tylko demo — tu pojawiłoby się potwierdzenie prawdziwego zgłoszenia.",
-      p5_email_latin_only: "⚠ Adres e-mail można wpisywać tylko literami łacińskimi i cyframi (cyrylica i znaki specjalne, takie jak * /, są niedozwolone)",
 
       process_title: "Jak wygląda współpraca", process_intro: "Krótki, jasny proces od pierwszej wiadomości do działającej strony.",
-      process_1_t: "Rozmowa", process_1_d: "Omawiamy, czego potrzebujesz, dla kogo jest strona i jak wygląda sukces projektu.",
+      process_1_t: "Rozmowa", process_1_d: "Rozmawiam z Tobą o tym, czego potrzebujesz, dla kogo jest strona i jak wygląda sukces projektu.",
       process_2_t: "Budowa", process_2_d: "Projektuję i buduję stronę lub narzędzie, informując Cię na bieżąco o postępach.",
-      process_3_t: "Weryfikacja", process_3_d: "Testujesz wszystko, a my dopracowujemy szczegóły, by pasowały do Twojej pracy.",
+      process_3_t: "Weryfikacja", process_3_d: "Testujesz wszystko, a ja dopracowuję szczegóły, by pasowały do Twojej pracy.",
       process_4_t: "Publikacja", process_4_d: "Projekt trafia online, a Ty otrzymujesz wszystko, czego potrzebujesz, by nim zarządzać.",
 
       why_title: "Dlaczego warto ze mną pracować", why_intro: "Bez kosztów agencji, bez wyolbrzymionych obietnic — po prostu bezpośrednia współpraca.",
@@ -321,7 +310,7 @@
       case_sol_4: "Zamówienia trafiają do arkusza z numerem i statusem; klient dostaje e-mail w swoim języku przy każdej zmianie statusu",
       case_result_t: "Efekt",
       case_result_d: "Klient sam składa zamówienie i widzi cenę — w swoim języku, na telefonie lub komputerze. Ja dostaję kompletne, uporządkowane zamówienie w arkuszu i na e-mail, a klient jest automatycznie informowany o postępach.",
-      case_fact_langs: "języków strony",
+      case_fact_langs: "języki strony",
       case_fact_countries: "krajów w wyborze numeru",
       case_fact_statuses: "statusów z automatycznym e-mailem",
       case_fact_bp: "Lighthouse: dobre praktyki",
@@ -329,7 +318,7 @@
       guar_title: "Gwarancje",
       guar_intro: "Na co możesz liczyć, współpracując ze mną.",
       guar_1_t: "Odpowiedź w ciągu 24 godzin",
-      guar_1_d: "Każde zapytanie dostaje osobistą odpowiedź — w Twoim języku — w ciągu doby.",
+      guar_1_d: "Na każde zapytanie odpowiadam osobiście — w Twoim języku — w ciągu 24 godzin.",
       guar_2_t: "30 dni bezpłatnych poprawek",
       guar_2_d: "Po starcie przez 30 dni bezpłatnie poprawiam błędy i wprowadzam drobne zmiany tekstów lub zdjęć.",
       guar_3_t: "Strona jest w 100% Twoja",
@@ -338,39 +327,41 @@
       quality_note: "Wyniki Google Lighthouse dla tej strony — test mobilny, 26.09.2026.",
       q_perf: "Wydajność", q_a11y: "Dostępność", q_bp: "Dobre praktyki", q_seo: "SEO",
 
-      share_copy: "Kopiuj link", share_copied: "Skopiowano!", share_button: "Udostępnij", share_channel_title: "Udostępnij stronę",
+      share_copy: "Kopiuj link", mock_demo: "demo", share_email: "E-mail", share_copied: "Skopiowano!", share_button: "Udostępnij", share_channel_title: "Udostępnij stronę",
 
-      contact_line1: "Masz projekt?", contact_line2: "Zbudujmy go.", contact_cta: "Napisz do mnie",
+      contact_line1: "Masz projekt?", contact_line2: "Omówmy to razem.", contact_cta: "Rozpocznij projekt",
 
-      inquiry_title: "Opowiedz mi o swoim projekcie", inquiry_intro: "Napisz w języku, w którym Ci najwygodniej — opisz, czego potrzebujesz, a odpowiem mailem.",
+      inquiry_title: "Opowiedz mi o swoim projekcie", inquiry_intro: "Pisz w języku, który jest dla Ciebie najwygodniejszy — opisz, czego potrzebujesz, a odpowiem e-mailem w ciągu 24 godzin.",
       inquiry_label_name: "Twoje imię", inquiry_ph_name: "Jan Kowalski",
       inquiry_label_email: "Twój e-mail", inquiry_ph_email: "imie@mail.com",
       inquiry_label_phone: "Telefon (opcjonalnie)", inquiry_ph_phone: "512 345 678",
-      inquiry_messenger_question: "Pod tym numerem dostępne są też:",
+      inquiry_messenger_question: "Komunikatory na tym numerze:",
       inquiry_messenger_none: "Brak",
       inquiry_label_message: "Co ma się znaleźć na Twojej stronie?", inquiry_ph_message: "Opisz swoją firmę, co strona powinna robić, przykłady, które Ci się podobają...",
       inquiry_err_name: "Podaj swoje imię.",
       inquiry_err_email_required: "Podaj swój e-mail.",
-      inquiry_err_email_invalid: "Podaj poprawny adres e-mail.",
+      inquiry_err_email_latin: "Wpisz adres literami łacińskimi, np. name@mail.com",
       inquiry_err_phone_invalid: "Sprawdź numer telefonu dla wybranego kraju.",
+      inquiry_err_send: "Wiadomość nie została wysłana — sprawdź połączenie z internetem i spróbuj ponownie.",
+      inquiry_send_by_email: "Albo wyślij e-mailem",
       inquiry_err_message: "Opisz swój projekt dokładniej (co najmniej 20 znaków).",
       inquiry_msg_counter: "Wpisano znaków: {len} (minimum {min})",
       inquiry_submit: "Wyślij",
       inquiry_sending: "Wysyłanie...",
-      inquiry_send_again: "Aby wysłać kolejne zgłoszenie, zmień lub dopisz coś w opisie projektu.",
       inquiry_note: "Trafia prosto do mnie — pisz w swoim języku, bez dzwonienia.",
-      inquiry_sent: "Wysłano! Odpowiem mailem.",
+      inquiry_sent: "Wysłano! Odpowiem e-mailem w ciągu 24 godzin.",
       inquiry_sent_btn: "Wysłano ✓",
       contact_whatsapp_link: "Napisz do mnie",
       contact_github_link: "Zobacz na GitHub",
       footer_rights: "Wszelkie prawa zastrzeżone.",
+      footer_privacy: "Polityka prywatności", footer_impressum: "Informacje prawne",
 
-      aria_nav_main: "Menu główne", aria_nav_mobile: "Menu mobilne", aria_nav_footer: "Menu w stopce",
-      aria_lang: "Język", aria_menu: "Menu",
-      alt_hero: "Pisanie kodu do projektu klienta",
-      alt_featured: "Zrzut ekranu działającej strony Arduino / ESP32 Firmware Studio",
-      alt_p1: "Zrzut ekranu strony demo AutoService",
-      alt_p2: "Zrzut ekranu strony demo barbershopu Crown & Blade", alt_p3: "Zrzut ekranu strony demo elektroniki VoltForge", alt_p4: "Zrzut ekranu strony demo narzędzi biznesowych OrderFlow", alt_p5: "Zrzut ekranu strony demo formularzy kontaktowych ClearForm",
+      aria_nav_main: "Menu główne", aria_nav_footer: "Menu w stopce",
+      aria_lang: "Język",
+      alt_hero: "Dłonie piszące kod programu na laptopie",
+      alt_featured: "Zrzut ekranu działającej strony Arduino / ESP32 Firmware Studio, na której klienci zamawiają oprogramowanie urządzeń online",
+      alt_p1: "Demo strony warsztatu AutoService: strona główna z przyciskiem rezerwacji wizyty i grafiką obrotomierza",
+      alt_p2: "Demo strony barbershopu Crown & Blade: strona główna ze słupkiem barberskim i przyciskiem rezerwacji", alt_p3: "Demo strony elektroniki VoltForge: strona główna z panelem stacji pogodowej ESP32 i przyciskiem konfiguratora", alt_p4: "Demo strony OrderFlow do obsługi zamówień: strona główna z listą zamówień i ich statusami", alt_p5: "Demo strony formularzy ClearForm: strona główna ze sprawdzonym formularzem — imię, e-mail i telefon z flagą kraju",
       title_p5_demo: "Interfejs demo — to nie jest prawdziwy formularz zamówienia",
       title_inquiry_submit: "Wysyła Twoją wiadomość"
     },
@@ -378,6 +369,7 @@
     de: {
       meta_title: "Webentwicklung & Business-Lösungen | WEBWORKS",
       meta_description: "Websites, Online-Rechner, Produktkonfiguratoren und Business-Tools für kleine und mittlere Unternehmen in Europa.",
+      og_image_alt: "WEBWORKS — Webentwicklung für kleine und mittlere Unternehmen",
 
       nav_services: "Leistungen", nav_projects: "Projekte", nav_process: "Ablauf", nav_contact: "Kontakt", nav_cta: "Projekt starten",
 
@@ -385,34 +377,18 @@
       fold_show: "Anzeigen", fold_hide: "Ausblenden",
       hero_sub: "Websites, Rechner, Konfiguratoren und Bestellsysteme für Unternehmen in ganz Europa.",
       hero_cta_primary: "Projekte ansehen", hero_cta_secondary: "Projekt starten", hero_cta_video: "Video-Anleitung",
-      video_title: "In zwei Minuten erklärt", video_intro: "Ein kurzes Video über die Leistungen und die sechs Demo-Websites — mit Sprecherin in Ihrer Sprache.", video_aria: "Einführungsvideo", video_play: "Video abspielen", video_sound: "Das Video hat Ton: schalten Sie ihn ein oder setzen Sie Kopfhörer auf.", video_vol_group: "Lautstärke", video_quieter: "Leiser", video_louder: "Lauter", video_mute_toggle: "Ton an/aus", video_playpause: "Wiedergabe / Pause", video_full: "Vollbild", video_seek: "Position",
-      stat_languages: "unterstützte Sprachen", stat_services: "angebotene Leistungen", stat_mobile: "mobilfreundlich",
+      video_title: "In zwei Minuten erklärt", video_intro: "Ein kurzes Video über die Leistungen und die sechs Demo-Websites — mit Sprecherin in Ihrer Sprache.", video_aria: "Einführungsvideo", video_play: "Video abspielen", video_sound: "Das Video hat Ton: schalten Sie ihn ein oder setzen Sie Kopfhörer auf.", video_lang: "Sprecher: Deutsch", video_fallback: "Video herunterladen (MP4)", video_vol_group: "Lautstärke", video_quieter: "Leiser", video_louder: "Lauter", video_mute_toggle: "Ton an/aus", video_playpause: "Wiedergabe / Pause", video_full: "Vollbild", video_seek: "Position",
+      stat_languages: "unterstützte Sprachen", stat_services: "Leistungsbereiche", stat_mobile: "Angepasst an Smartphones, Tablets und Computer",
 
       services_title: "Leistungen",
-      services_intro: "Von der Landingpage bis zum vollständigen Konfigurator.",
-      service_1_t: "Business-Websites", service_1_d: "Klare, schnelle Websites, die zeigen, was Sie tun, und die Kontaktaufnahme leicht machen.",
-      service_2_t: "Landingpages", service_2_d: "Fokussierte Einzelseiten, aufgebaut um ein Angebot und eine klare Handlung.",
-      service_3_t: "Online-Rechner", service_3_d: "Interaktive Preis- oder Kostenrechner, die Ihre Kunden selbst bedienen können.",
-      service_4_t: "Produktkonfiguratoren", service_4_d: "Schrittweise Konfiguratoren zur Auswahl von Komponenten, Optionen und Zusätzen.",
-      service_5_t: "Bestellformulare", service_5_d: "Strukturierte Formulare, die genau die Informationen erfassen, die Sie brauchen.",
-      service_6_t: "Google-Sheets-Integration", service_6_d: "Bestellungen und Formulareingaben werden automatisch in einer Tabelle gespeichert, die Sie bereits nutzen.",
-      service_7_t: "Automatische E-Mail-Benachrichtigungen", service_7_d: "Sie und Ihr Kunde werden benachrichtigt, sobald eine Bestellung eingeht.",
-      service_8_t: "Individuelle Business-Tools", service_8_d: "Kleine interne Tools, gebaut nach der Arbeitsweise Ihres Unternehmens.",
-      service_9_t: "Mobilfreundliche Websites", service_9_d: "Jedes Projekt wird zuerst für das Smartphone gebaut und getestet.",
+      services_intro: "Vier Leistungsbereiche, für jedes Unternehmen passend kombiniert.",
+      srv_1_t: "Websites für Unternehmen", srv_1_d: "Unternehmenswebsites und Landingpages: klare, schnelle Seiten, die zeigen, was Sie tun, und die Kontaktaufnahme leicht machen.", srv_2_t: "Rechner & Konfiguratoren", srv_2_d: "Online-Preisrechner und Produktkonfiguratoren Schritt für Schritt, die Ihre Kunden selbst nutzen.", srv_3_t: "Bestellsysteme", srv_3_d: "Bestell- und Anfrageformulare, die genau das erfassen, was Sie brauchen, und jede Anfrage direkt an Sie weiterleiten.", srv_4_t: "Individuelle Webanwendungen", srv_4_d: "Kleine Web-Tools, die genau zu den Abläufen Ihres Unternehmens passen.",
+      addons_title: "Dazu, wo es sinnvoll ist", addon_1_t: "Google-Sheets-Anbindung", addon_1_d: "Bestellungen und Formulareingaben landen in der Tabelle, die Sie schon nutzen.", addon_2_t: "E-Mail-Automatisierung", addon_2_d: "Sie und Ihr Kunde werden benachrichtigt, sobald eine Bestellung eingeht.", addon_3_t: "Mobile-first-Design", addon_3_d: "Jedes Projekt wird zuerst für das Smartphone gebaut und getestet.",
+      prices_title: "Preise", prices_intro: "Einstiegspreise für die drei häufigsten Projekte.", price_from: "ab", price_1_t: "Visitenkarten-Website", price_1_d: "Eine einseitige Website, die Sie, Ihre Leistungen und Ihre Kontaktdaten vorstellt.", price_1_f1: "Eine Seite mit Leistungen und Kontakt", price_1_f2: "Kontaktformular oder Messenger-Links", price_f_devices: "Angepasst an Smartphones, Tablets und Computer", price_2_t: "Unternehmenswebsite", price_2_d: "Eine Website mit mehreren Seiten für Unternehmen, die ihre Leistungen ausführlich vorstellen möchten.", price_2_f1: "Mehrere Seiten: Leistungen, Preise, Unternehmen, Kontakt", price_2_f2: "Anfrage- oder Buchungsformular", price_3_t: "Rechner / Konfigurator", price_3_d: "Ein Online-Rechner oder Schritt-für-Schritt-Konfigurator, der Ihren Kunden den Preis sofort zeigt.", price_3_f1: "Preisrechner oder Schritt-für-Schritt-Konfigurator", price_3_f2: "Bestellungen werden in Google Sheets gespeichert und per E-Mail gesendet", price_3_f3: "Lässt sich in Ihre bestehende Website einbauen", prices_note: "Der endgültige Preis hängt vom Umfang ab — ich bestätige ihn nach einem Gespräch über Ihr Projekt.",
 
-      build_title: "Was ich baue",
-      build_intro: "Bausteine, passend kombiniert für jedes Unternehmen.",
-      build_1_t: "Business-Websites", build_1_d: "Eine klare Online-Präsenz für Ihr Unternehmen.",
-      build_2_t: "Online-Rechner", build_2_d: "Sofortige Kostenvoranschläge auf Basis von Kundeneingaben.",
-      build_3_t: "Produktkonfiguratoren", build_3_d: "Geführte Auswahl von Komponenten und Optionen.",
-      build_4_t: "Bestellsysteme", build_4_d: "Strukturierte Anfragen vom Kunden bis ins Postfach.",
-      build_5_t: "Google-Sheets-Integrationen", build_5_d: "Bestellungen werden dort erfasst, wo Sie bereits arbeiten.",
-      build_6_t: "E-Mail-Automatisierung", build_6_d: "Automatische Benachrichtigung bei jeder Bestellung.",
-      build_7_t: "Individuelle Web-Anwendungen", build_7_d: "Kleine Tools, zugeschnitten auf Ihren Arbeitsablauf.",
-      build_8_t: "Mobile-First-Design", build_8_d: "Gebaut für den Smartphone-Bildschirm, nicht nur für den Desktop.",
 
       projects_title: "Ausgewählte Projekte",
-      projects_intro: "Demo-Konzepte, die zeigen, wie das fertige Produkt aussehen und funktionieren könnte — keine echten Kundenprojekte.",
+      projects_intro: "Ein echtes, laufendes Projekt und sechs Demo-Projekte, die zeigen, wie eine fertige Website aussehen und funktionieren kann.",
       project_demo_tag: "Demo-Konzept",
 
       featured_badge: "Live-Projekt — keine Demo",
@@ -463,18 +439,17 @@
       p6_feat_1: "7 Sprachen: EN / PL / DE / FR / IT / ES / RU", p6_feat_2: "Nagelfarbe ausprobieren und zur Buchung hinzufügen",
       p6_feat_3: "Meisterin, Tag und Uhrzeit wählen und bestätigen", p6_feat_4: "Funktioniert auf Smartphones, Tablets und Computern",
       p6_cta: "Demo-Website öffnen →",
-      alt_p6: "Screenshot der Bloom-Beautystudio-Demo-Website",
+      alt_p6: "Demo-Website des Beautystudios Bloom: rosa Startseite mit Buttons zur Terminbuchung und zum Testen einer Nagelfarbe",
       p5_mock_title: "Neue Bestellung", p5_label_name: "Name", p5_ph_name: "Max Mustermann",
       p5_label_email: "E-Mail", p5_ph_email: "name@mail.com",
       p5_label_phone: "Telefon", p5_ph_phone: "123 4567890",
       p5_submit: "Anfrage senden",
       p5_demo_sent: "Nur Demo — hier würde die Bestätigung einer echten Anfrage erscheinen.",
-      p5_email_latin_only: "⚠ E-Mail darf nur mit lateinischen Buchstaben und Ziffern eingegeben werden (Kyrillisch und Sonderzeichen wie * / sind nicht erlaubt)",
 
       process_title: "So läuft es ab", process_intro: "Ein kurzer, klarer Ablauf von der ersten Nachricht bis zur Live-Website.",
-      process_1_t: "Besprechen", process_1_d: "Wir klären, was Sie brauchen, für wen es ist und wie Erfolg für Sie aussieht.",
+      process_1_t: "Besprechen", process_1_d: "Ich kläre mit Ihnen, was Sie brauchen, für wen es ist und wie Erfolg für Sie aussieht.",
       process_2_t: "Umsetzen", process_2_d: "Ich entwerfe und baue die Website oder das Tool und halte Sie dabei auf dem Laufenden.",
-      process_3_t: "Prüfen", process_3_d: "Sie testen alles, und wir passen Details an, damit es zu Ihrer Arbeitsweise passt.",
+      process_3_t: "Prüfen", process_3_d: "Sie testen alles, und ich passe die Details an Ihre Arbeitsweise an.",
       process_4_t: "Live gehen", process_4_d: "Das Projekt geht online, und Sie erhalten alles, was Sie zur Verwaltung brauchen.",
 
       why_title: "Warum mit mir arbeiten", why_intro: "Kein Agentur-Overhead, keine übertriebenen Versprechen — einfach direkte Zusammenarbeit.",
@@ -504,7 +479,7 @@
       guar_title: "Garantien",
       guar_intro: "Worauf Sie sich bei der Zusammenarbeit verlassen können.",
       guar_1_t: "Antwort innerhalb von 24 Stunden",
-      guar_1_d: "Jede Anfrage bekommt innerhalb eines Tages eine persönliche Antwort — in Ihrer Sprache.",
+      guar_1_d: "Ich beantworte jede Anfrage persönlich — in Ihrer Sprache — innerhalb von 24 Stunden.",
       guar_2_t: "30 Tage kostenlose Korrekturen",
       guar_2_d: "Nach dem Start behebe ich 30 Tage lang kostenlos Fehler und ändere kleinere Texte oder Bilder.",
       guar_3_t: "Die Website gehört zu 100 % Ihnen",
@@ -513,46 +488,49 @@
       quality_note: "Google-Lighthouse-Ergebnisse für genau diese Website — Mobil-Test, 26.09.2026.",
       q_perf: "Leistung", q_a11y: "Barrierefreiheit", q_bp: "Best Practices", q_seo: "SEO",
 
-      share_copy: "Link kopieren", share_copied: "Kopiert!", share_button: "Teilen", share_channel_title: "Seite teilen",
+      share_copy: "Link kopieren", mock_demo: "Demo", share_email: "E-Mail", share_copied: "Kopiert!", share_button: "Teilen", share_channel_title: "Seite teilen",
 
-      contact_line1: "Haben Sie ein Projekt?", contact_line2: "Lassen Sie es uns umsetzen.", contact_cta: "Kontaktieren Sie mich",
+      contact_line1: "Haben Sie ein Projekt?", contact_line2: "Besprechen wir es gemeinsam.", contact_cta: "Projekt starten",
 
-      inquiry_title: "Erzählen Sie mir von Ihrem Projekt", inquiry_intro: "Schreiben Sie in der Sprache, die Ihnen am leichtesten fällt — beschreiben Sie, was Sie möchten, und ich antworte per E-Mail.",
+      inquiry_title: "Erzählen Sie mir von Ihrem Projekt", inquiry_intro: "Schreiben Sie in der Sprache, die Ihnen am leichtesten fällt — beschreiben Sie, was Sie brauchen, und ich antworte per E-Mail innerhalb von 24 Stunden.",
       inquiry_label_name: "Ihr Name", inquiry_ph_name: "Max Mustermann",
       inquiry_label_email: "Ihre E-Mail", inquiry_ph_email: "name@mail.com",
       inquiry_label_phone: "Telefon (optional)", inquiry_ph_phone: "512 345 678",
-      inquiry_messenger_question: "Unter dieser Nummer erreichbar auch über:",
+      inquiry_messenger_question: "Messenger auf dieser Nummer:",
       inquiry_messenger_none: "Keine",
       inquiry_label_message: "Was soll auf Ihrer Website stehen?", inquiry_ph_message: "Beschreiben Sie Ihr Unternehmen, was die Website tun soll, Beispiele, die Ihnen gefallen ...",
       inquiry_err_name: "Bitte geben Sie Ihren Namen ein.",
       inquiry_err_email_required: "Bitte geben Sie Ihre E-Mail-Adresse ein.",
-      inquiry_err_email_invalid: "Bitte geben Sie eine gültige E-Mail-Adresse ein.",
+      inquiry_err_email_latin: "Geben Sie die Adresse in lateinischen Buchstaben ein, z. B. name@mail.com",
       inquiry_err_phone_invalid: "Überprüfen Sie die Telefonnummer für das ausgewählte Land.",
+      inquiry_err_send: "Die Nachricht wurde nicht gesendet — prüfen Sie Ihre Internetverbindung und versuchen Sie es erneut.",
+      inquiry_send_by_email: "Oder per E-Mail senden",
       inquiry_err_message: "Bitte beschreiben Sie Ihr Projekt genauer (mindestens 20 Zeichen).",
       inquiry_msg_counter: "Eingegebene Zeichen: {len} (mindestens {min})",
       inquiry_submit: "Senden",
       inquiry_sending: "Wird gesendet...",
-      inquiry_send_again: "Um eine weitere Anfrage zu senden, ändern oder ergänzen Sie etwas in der Projektbeschreibung.",
       inquiry_note: "Geht direkt an mich — schreiben Sie in Ihrer eigenen Sprache, kein Anruf nötig.",
-      inquiry_sent: "Gesendet! Ich melde mich per E-Mail.",
+      inquiry_sent: "Gesendet! Ich antworte Ihnen per E-Mail innerhalb von 24 Stunden.",
       inquiry_sent_btn: "Gesendet ✓",
       contact_whatsapp_link: "Schreiben Sie mir",
       contact_github_link: "Auf GitHub ansehen",
       footer_rights: "Alle Rechte vorbehalten.",
+      footer_privacy: "Datenschutzerklärung", footer_impressum: "Impressum",
 
-      aria_nav_main: "Hauptmenü", aria_nav_mobile: "Mobiles Menü", aria_nav_footer: "Fußzeilenmenü",
-      aria_lang: "Sprache", aria_menu: "Menü",
-      alt_hero: "Code für ein Kundenprojekt schreiben",
-      alt_featured: "Screenshot der Live-Website Arduino / ESP32 Firmware Studio",
-      alt_p1: "Screenshot der AutoService-Demo-Website",
-      alt_p2: "Screenshot der Crown & Blade Barbershop-Demo-Website", alt_p3: "Screenshot der VoltForge Elektronik-Demo-Website", alt_p4: "Screenshot der OrderFlow Business-Tools-Demo-Website", alt_p5: "Screenshot der ClearForm Kontaktformular-Demo-Website",
+      aria_nav_main: "Hauptmenü", aria_nav_footer: "Fußzeilenmenü",
+      aria_lang: "Sprache",
+      alt_hero: "Hände tippen Programmcode auf einem Laptop",
+      alt_featured: "Screenshot der Live-Website Arduino / ESP32 Firmware Studio, auf der Kunden Gerätefirmware online bestellen",
+      alt_p1: "Demo-Website der Autowerkstatt AutoService: Startseite mit Button zur Terminbuchung und Drehzahlmesser-Grafik",
+      alt_p2: "Demo-Website des Barbershops Crown & Blade: Startseite mit Barber-Pole und Buchungs-Button", alt_p3: "Demo-Website für Elektronik VoltForge: Startseite mit ESP32-Wetterstation und Button zum Konfigurator", alt_p4: "Demo-Website OrderFlow für Bestellverwaltung: Startseite mit einer Liste von Bestellungen und ihrem Status", alt_p5: "Demo-Website für Kontaktformulare ClearForm: Startseite mit geprüftem Formular — Name, E-Mail und Telefon mit Länderflagge",
       title_p5_demo: "Demo-Oberfläche — kein echtes Bestellformular",
       title_inquiry_submit: "Sendet Ihre Nachricht"
     },
 
     fr: {
-      meta_title: "Création de sites web et solutions pour les entreprises | WEBWORKS",
+      meta_title: "Création de sites web et solutions métier | WEBWORKS",
       meta_description: "Sites web, calculateurs en ligne, configurateurs de produits et outils métier pour les petites et moyennes entreprises en Europe.",
+      og_image_alt: "WEBWORKS — développement web pour les petites et moyennes entreprises",
 
       nav_services: "Services", nav_projects: "Projets", nav_process: "Méthode", nav_contact: "Contact", nav_cta: "Lancer un projet",
 
@@ -560,34 +538,18 @@
       fold_show: "Afficher", fold_hide: "Masquer",
       hero_sub: "Sites web, calculateurs, configurateurs et systèmes de commande pour les entreprises en Europe.",
       hero_cta_primary: "Voir les projets", hero_cta_secondary: "Lancer un projet", hero_cta_video: "Guide vidéo",
-      video_title: "Découvrez en deux minutes", video_intro: "Une courte vidéo sur les services et les six sites de démonstration — avec une voix off dans votre langue.", video_aria: "Vidéo de présentation", video_play: "Lire la vidéo", video_sound: "La vidéo a du son : activez-le ou mettez vos écouteurs.", video_vol_group: "Volume", video_quieter: "Baisser le son", video_louder: "Monter le son", video_mute_toggle: "Son activé / coupé", video_playpause: "Lecture / pause", video_full: "Plein écran", video_seek: "Position",
-      stat_languages: "langues disponibles", stat_services: "services proposés", stat_mobile: "adapté aux mobiles",
+      video_title: "Découvrez en deux minutes", video_intro: "Une courte vidéo sur les services et les six sites de démonstration — avec une voix off dans votre langue.", video_aria: "Vidéo de présentation", video_play: "Lire la vidéo", video_sound: "La vidéo a du son : activez-le ou mettez vos écouteurs.", video_lang: "Voix off : français", video_fallback: "Télécharger la vidéo (MP4)", video_vol_group: "Volume", video_quieter: "Baisser le son", video_louder: "Monter le son", video_mute_toggle: "Son activé / coupé", video_playpause: "Lecture / pause", video_full: "Plein écran", video_seek: "Position",
+      stat_languages: "langues disponibles", stat_services: "domaines d'activité", stat_mobile: "Adapté aux téléphones, tablettes et ordinateurs",
 
       services_title: "Services",
-      services_intro: "De la page d'accueil unique au configurateur complet.",
-      service_1_t: "Sites d'entreprise", service_1_d: "Des sites clairs et rapides qui expliquent votre activité et facilitent la prise de contact.",
-      service_2_t: "Pages d'atterrissage", service_2_d: "Des sites d'une page, centrés sur une offre et une action claire.",
-      service_3_t: "Calculateurs en ligne", service_3_d: "Des calculateurs de prix ou de devis que vos clients utilisent eux-mêmes.",
-      service_4_t: "Configurateurs de produits", service_4_d: "Des configurateurs étape par étape pour choisir composants, options et suppléments.",
-      service_5_t: "Formulaires de commande", service_5_d: "Des formulaires structurés qui recueillent exactement les informations nécessaires.",
-      service_6_t: "Intégration Google Sheets", service_6_d: "Commandes et formulaires enregistrés automatiquement dans le tableur que vous utilisez déjà.",
-      service_7_t: "Notifications e-mail automatiques", service_7_d: "Vous et votre client êtes prévenus dès qu'une commande arrive.",
-      service_8_t: "Outils métier sur mesure", service_8_d: "De petits outils internes adaptés à la façon dont votre entreprise travaille.",
-      service_9_t: "Sites adaptés aux mobiles", service_9_d: "Chaque projet est conçu et testé d'abord sur téléphone.",
+      services_intro: "Quatre domaines d'activité, combinés selon chaque entreprise.",
+      srv_1_t: "Sites d'entreprise", srv_1_d: "Sites d'entreprise et pages d'atterrissage : des sites clairs et rapides qui expliquent votre activité et facilitent la prise de contact.", srv_2_t: "Calculateurs et configurateurs", srv_2_d: "Des calculateurs de prix en ligne et des configurateurs de produits étape par étape que vos clients utilisent eux-mêmes.", srv_3_t: "Systèmes de commande", srv_3_d: "Des formulaires de commande et de demande qui recueillent exactement ce qu'il vous faut et vous transmettent chaque demande.", srv_4_t: "Applications web sur mesure", srv_4_d: "De petits outils web adaptés à la façon dont votre entreprise fonctionne vraiment.",
+      addons_title: "Ajouté là où c'est utile", addon_1_t: "Intégration Google Sheets", addon_1_d: "Les commandes et les formulaires sont enregistrés dans le tableur que vous utilisez déjà.", addon_2_t: "E-mails automatiques", addon_2_d: "Vous et votre client êtes prévenus dès qu'une commande arrive.", addon_3_t: "Conception mobile d'abord", addon_3_d: "Chaque projet est conçu et testé d'abord sur téléphone.",
+      prices_title: "Tarifs", prices_intro: "Prix de départ des trois projets les plus courants.", price_from: "à partir de", price_1_t: "Site vitrine d'une page", price_1_d: "Un site d'une page qui vous présente, avec vos services et vos coordonnées.", price_1_f1: "Une page avec vos services et vos coordonnées", price_1_f2: "Formulaire de contact ou liens vers les messageries", price_f_devices: "Adapté aux téléphones, tablettes et ordinateurs", price_2_t: "Site d'entreprise", price_2_d: "Un site de plusieurs pages pour une entreprise qui veut présenter ses services en détail.", price_2_f1: "Plusieurs pages : services, tarifs, l'entreprise, contact", price_2_f2: "Formulaire de demande ou de réservation", price_3_t: "Calculateur / configurateur", price_3_d: "Un calculateur en ligne ou un configurateur étape par étape qui affiche aussitôt le prix à votre client.", price_3_f1: "Calculateur de prix ou configurateur étape par étape", price_3_f2: "Commandes enregistrées dans Google Sheets et envoyées par e-mail", price_3_f3: "Peut s'ajouter à votre site existant", prices_note: "Le prix final dépend de l'ampleur du projet ; je le confirme après avoir discuté de votre projet avec vous.",
 
-      build_title: "Ce que je crée",
-      build_intro: "Des briques essentielles, combinées pour chaque entreprise.",
-      build_1_t: "Sites d'entreprise", build_1_d: "Une présence en ligne claire pour votre activité.",
-      build_2_t: "Calculateurs en ligne", build_2_d: "Des estimations immédiates à partir des données du client.",
-      build_3_t: "Configurateurs de produits", build_3_d: "Un choix guidé des composants et des options.",
-      build_4_t: "Systèmes de commande", build_4_d: "Des demandes structurées, du client à votre boîte mail.",
-      build_5_t: "Intégrations Google Sheets", build_5_d: "Les commandes notées là où vous travaillez déjà.",
-      build_6_t: "Automatisation des e-mails", build_6_d: "Une notification automatique pour chaque commande.",
-      build_7_t: "Applications web sur mesure", build_7_d: "De petits outils taillés pour votre façon de travailler.",
-      build_8_t: "Conception mobile d'abord", build_8_d: "Pensé pour l'écran d'un téléphone, pas seulement pour l'ordinateur.",
 
       projects_title: "Projets choisis",
-      projects_intro: "Des concepts de démonstration qui montrent à quoi le produit fini pourrait ressembler et comment il fonctionnerait — ce ne sont pas des projets clients en ligne.",
+      projects_intro: "Un projet réel en ligne et six projets de démonstration qui montrent à quoi peut ressembler un site terminé et comment il fonctionne.",
       project_demo_tag: "Concept de démo",
 
       featured_badge: "Projet en ligne — pas une démo",
@@ -638,18 +600,17 @@
       p6_feat_1: "7 langues : EN / PL / DE / FR / IT / ES / RU", p6_feat_2: "Essayez une teinte et ajoutez-la à votre réservation",
       p6_feat_3: "Choisissez la praticienne, le jour et l'heure, puis confirmez", p6_feat_4: "Fonctionne sur téléphone, tablette et ordinateur",
       p6_cta: "Ouvrir le site de démo →",
-      alt_p6: "Capture d'écran du site de démo du studio de beauté Bloom",
+      alt_p6: "Site de démo du studio de beauté Bloom : page d'accueil rose avec des boutons de réservation et d'essai de teinte de vernis",
       p5_mock_title: "Nouvelle commande", p5_label_name: "Nom", p5_ph_name: "Jean Dupont",
       p5_label_email: "E-mail", p5_ph_email: "nom@mail.com",
       p5_label_phone: "Téléphone", p5_ph_phone: "512 345 678",
       p5_submit: "Envoyer la demande",
       p5_demo_sent: "Démo uniquement — la confirmation d'un vrai envoi apparaîtrait ici.",
-      p5_email_latin_only: "⚠ L'e-mail ne peut contenir que des lettres latines et des chiffres (le cyrillique et les caractères spéciaux comme * / ne sont pas autorisés)",
 
       process_title: "Comment ça se passe", process_intro: "Un processus court et clair, du premier message au site en ligne.",
-      process_1_t: "Échange", process_1_d: "Nous parlons de votre besoin, du public visé et du résultat attendu.",
+      process_1_t: "Échange", process_1_d: "Je fais le point avec vous sur votre besoin, le public visé et le résultat attendu.",
       process_2_t: "Création", process_2_d: "Je conçois et développe le site ou l'outil en vous tenant informé de l'avancement.",
-      process_3_t: "Vérification", process_3_d: "Vous testez tout et nous ajustons les détails selon votre façon de travailler.",
+      process_3_t: "Vérification", process_3_d: "Vous testez tout et j'ajuste les détails selon votre façon de travailler.",
       process_4_t: "Mise en ligne", process_4_d: "Le projet est publié et vous recevez tout ce qu'il faut pour le faire fonctionner.",
 
       why_title: "Pourquoi travailler avec moi", why_intro: "Pas de frais d'agence, pas de promesses gonflées — une collaboration directe.",
@@ -679,7 +640,7 @@
       guar_title: "Garanties",
       guar_intro: "Ce sur quoi vous pouvez compter en travaillant avec moi.",
       guar_1_t: "Réponse sous 24 heures",
-      guar_1_d: "Chaque demande reçoit une réponse personnelle — dans votre langue — en moins d'un jour.",
+      guar_1_d: "Je réponds personnellement à chaque demande — dans votre langue — sous 24 heures.",
       guar_2_t: "30 jours de corrections offertes",
       guar_2_d: "Après la mise en ligne, je corrige les erreurs et fais de petites retouches de texte ou d'images gratuitement pendant 30 jours.",
       guar_3_t: "Le site est à vous à 100 %",
@@ -688,39 +649,41 @@
       quality_note: "Résultats Google Lighthouse pour ce site — test mobile, 26.09.2026.",
       q_perf: "Performance", q_a11y: "Accessibilité", q_bp: "Bonnes pratiques", q_seo: "SEO",
 
-      share_copy: "Copier le lien", share_copied: "Copié !", share_button: "Partager", share_channel_title: "Partager le site",
+      share_copy: "Copier le lien", mock_demo: "démo", share_email: "E-mail", share_copied: "Copié !", share_button: "Partager", share_channel_title: "Partager le site",
 
-      contact_line1: "Vous avez un projet ?", contact_line2: "Réalisons-le.", contact_cta: "Me contacter",
+      contact_line1: "Vous avez un projet ?", contact_line2: "Discutons-en ensemble.", contact_cta: "Lancer un projet",
 
-      inquiry_title: "Parlez-moi de votre projet", inquiry_intro: "Écrivez dans la langue qui vous convient — décrivez ce que vous voulez et je vous réponds par e-mail.",
+      inquiry_title: "Parlez-moi de votre projet", inquiry_intro: "Écrivez dans la langue qui vous convient — décrivez ce que vous voulez et je vous réponds par e-mail sous 24 heures.",
       inquiry_label_name: "Votre nom", inquiry_ph_name: "Jean Dupont",
       inquiry_label_email: "Votre e-mail", inquiry_ph_email: "nom@mail.com",
       inquiry_label_phone: "Téléphone (facultatif)", inquiry_ph_phone: "512 345 678",
-      inquiry_messenger_question: "Ce numéro dispose aussi de :",
+      inquiry_messenger_question: "Messageries sur ce numéro :",
       inquiry_messenger_none: "Aucun",
       inquiry_label_message: "Que voulez-vous sur votre site ?", inquiry_ph_message: "Décrivez votre activité, ce que le site doit faire, les exemples qui vous plaisent...",
       inquiry_err_name: "Veuillez saisir votre nom.",
       inquiry_err_email_required: "Veuillez saisir votre e-mail.",
-      inquiry_err_email_invalid: "Veuillez saisir une adresse e-mail valide.",
+      inquiry_err_email_latin: "Saisissez l'adresse en caractères latins, par exemple name@mail.com",
       inquiry_err_phone_invalid: "Vérifiez le numéro pour le pays sélectionné.",
+      inquiry_err_send: "Le message n'a pas été envoyé — vérifiez votre connexion internet et réessayez.",
+      inquiry_send_by_email: "Ou l'envoyer par e-mail",
       inquiry_err_message: "Décrivez votre projet plus en détail (au moins 20 caractères).",
       inquiry_msg_counter: "Caractères saisis : {len} (minimum {min})",
       inquiry_submit: "Envoyer",
       inquiry_sending: "Envoi...",
-      inquiry_send_again: "Pour en envoyer un autre, modifiez ou complétez la description du projet.",
       inquiry_note: "Votre message m'arrive directement — écrivez dans votre langue, aucun appel nécessaire.",
-      inquiry_sent: "Envoyé ! Je vous réponds par e-mail.",
+      inquiry_sent: "Envoyé ! Je vous réponds par e-mail sous 24 heures.",
       inquiry_sent_btn: "Envoyé ✓",
       contact_whatsapp_link: "Écrivez-moi",
       contact_github_link: "Voir sur GitHub",
       footer_rights: "Tous droits réservés.",
+      footer_privacy: "Politique de confidentialité", footer_impressum: "Mentions légales",
 
-      aria_nav_main: "Menu principal", aria_nav_mobile: "Menu mobile", aria_nav_footer: "Menu de bas de page",
-      aria_lang: "Langue", aria_menu: "Menu",
-      alt_hero: "Écriture de code pour un projet client",
-      alt_featured: "Capture d'écran du site en ligne Arduino / ESP32 Firmware Studio",
-      alt_p1: "Capture d'écran du site de démo AutoService",
-      alt_p2: "Capture d'écran du site de démo du barbier Crown & Blade", alt_p3: "Capture d'écran du site de démo d'électronique VoltForge", alt_p4: "Capture d'écran du site de démo d'outils métier OrderFlow", alt_p5: "Capture d'écran du site de démo de formulaires ClearForm",
+      aria_nav_main: "Menu principal", aria_nav_footer: "Menu de bas de page",
+      aria_lang: "Langue",
+      alt_hero: "Mains tapant du code sur un ordinateur portable",
+      alt_featured: "Capture d'écran du site en ligne Arduino / ESP32 Firmware Studio, où les clients commandent le firmware de leurs appareils",
+      alt_p1: "Site de démo du garage AutoService : page d'accueil avec un bouton de prise de rendez-vous et un compte-tours",
+      alt_p2: "Site de démo du barbier Crown & Blade : page d'accueil avec une enseigne de barbier et un bouton de réservation", alt_p3: "Site de démo d'électronique VoltForge : page d'accueil avec le tableau d'une station météo ESP32 et un bouton vers le configurateur", alt_p4: "Site de démo OrderFlow de gestion des commandes : page d'accueil avec une liste de commandes et leurs statuts", alt_p5: "Site de démo de formulaires ClearForm : page d'accueil avec un formulaire vérifié — nom, e-mail et téléphone avec drapeau du pays",
       title_p5_demo: "Interface de démonstration — pas un vrai formulaire de commande",
       title_inquiry_submit: "Envoie votre message"
     },
@@ -728,6 +691,7 @@
     it: {
       meta_title: "Siti web e soluzioni per le imprese | WEBWORKS",
       meta_description: "Siti web, calcolatori online, configuratori di prodotto e strumenti aziendali per piccole e medie imprese in tutta Europa.",
+      og_image_alt: "WEBWORKS — sviluppo web per piccole e medie imprese",
 
       nav_services: "Servizi", nav_projects: "Progetti", nav_process: "Metodo", nav_contact: "Contatti", nav_cta: "Avvia un progetto",
 
@@ -735,34 +699,18 @@
       fold_show: "Mostra", fold_hide: "Nascondi",
       hero_sub: "Siti web, calcolatori, configuratori e sistemi di ordini per imprese in tutta Europa.",
       hero_cta_primary: "Guarda i progetti", hero_cta_secondary: "Avvia un progetto", hero_cta_video: "Guida video",
-      video_title: "Scoprilo in due minuti", video_intro: "Un breve video sui servizi e sui sei siti dimostrativi — con voce narrante nella tua lingua.", video_aria: "Video di presentazione", video_play: "Riproduci il video", video_sound: "Il video ha l'audio: attivalo o indossa le cuffie.", video_vol_group: "Volume", video_quieter: "Abbassa il volume", video_louder: "Alza il volume", video_mute_toggle: "Audio sì / no", video_playpause: "Riproduci / pausa", video_full: "Schermo intero", video_seek: "Posizione",
-      stat_languages: "lingue disponibili", stat_services: "servizi offerti", stat_mobile: "ottimizzato per mobile",
+      video_title: "Scoprilo in due minuti", video_intro: "Un breve video sui servizi e sui sei siti dimostrativi — con voce narrante nella tua lingua.", video_aria: "Video di presentazione", video_play: "Riproduci il video", video_sound: "Il video ha l'audio: attivalo o indossa le cuffie.", video_lang: "Voce: italiano", video_fallback: "Scarica il video (MP4)", video_vol_group: "Volume", video_quieter: "Abbassa il volume", video_louder: "Alza il volume", video_mute_toggle: "Audio sì / no", video_playpause: "Riproduci / pausa", video_full: "Schermo intero", video_seek: "Posizione",
+      stat_languages: "lingue disponibili", stat_services: "aree di lavoro", stat_mobile: "Adattato a smartphone, tablet e computer",
 
       services_title: "Servizi",
-      services_intro: "Dalla landing page al configuratore completo.",
-      service_1_t: "Siti aziendali", service_1_d: "Siti chiari e veloci che spiegano cosa fai e rendono facile contattarti.",
-      service_2_t: "Landing page", service_2_d: "Siti a pagina singola costruiti attorno a un'offerta e a un'azione chiara.",
-      service_3_t: "Calcolatori online", service_3_d: "Calcolatori di prezzi o preventivi che i clienti usano da soli.",
-      service_4_t: "Configuratori di prodotto", service_4_d: "Configuratori passo dopo passo per scegliere componenti, opzioni ed extra.",
-      service_5_t: "Moduli d'ordine", service_5_d: "Moduli strutturati che raccolgono esattamente le informazioni che ti servono.",
-      service_6_t: "Integrazione con Google Sheets", service_6_d: "Ordini e moduli salvati automaticamente nel foglio di calcolo che già usi.",
-      service_7_t: "Notifiche e-mail automatiche", service_7_d: "Tu e il tuo cliente venite avvisati appena arriva un ordine.",
-      service_8_t: "Strumenti aziendali su misura", service_8_d: "Piccoli strumenti interni costruiti sul modo in cui lavora davvero la tua impresa.",
-      service_9_t: "Siti ottimizzati per mobile", service_9_d: "Ogni progetto è realizzato e provato prima di tutto sul telefono.",
+      services_intro: "Quattro aree di lavoro, combinate per ogni impresa.",
+      srv_1_t: "Siti per le imprese", srv_1_d: "Siti aziendali e landing page: siti chiari e veloci che spiegano cosa fai e rendono facile contattarti.", srv_2_t: "Calcolatori e configuratori", srv_2_d: "Calcolatori di prezzo online e configuratori di prodotto passo dopo passo che i tuoi clienti usano da soli.", srv_3_t: "Sistemi di ordini", srv_3_d: "Moduli d'ordine e di richiesta che raccolgono esattamente ciò che ti serve e ti inoltrano ogni richiesta.", srv_4_t: "Applicazioni web su misura", srv_4_d: "Piccoli strumenti web costruiti sul modo in cui lavora davvero la tua impresa.",
+      addons_title: "Aggiunti dove servono", addon_1_t: "Integrazione con Google Sheets", addon_1_d: "Ordini e moduli vengono salvati nel foglio di calcolo che usi già.", addon_2_t: "E-mail automatiche", addon_2_d: "Tu e il tuo cliente venite avvisati appena arriva un ordine.", addon_3_t: "Design mobile-first", addon_3_d: "Ogni progetto è realizzato e provato prima di tutto sul telefono.",
+      prices_title: "Prezzi", prices_intro: "Prezzi di partenza per i tre progetti più richiesti.", price_from: "da", price_1_t: "Sito vetrina", price_1_d: "Un sito di una pagina che presenta te, i tuoi servizi e come contattarti.", price_1_f1: "Una pagina con servizi e contatti", price_1_f2: "Modulo di contatto o link alle app di messaggistica", price_f_devices: "Adattato a smartphone, tablet e computer", price_2_t: "Sito aziendale", price_2_d: "Un sito di più pagine per un'impresa che vuole presentare i suoi servizi nel dettaglio.", price_2_f1: "Più pagine: servizi, prezzi, l'azienda, contatti", price_2_f2: "Modulo di richiesta o di prenotazione", price_3_t: "Calcolatore / configuratore", price_3_d: "Un calcolatore online o un configuratore passo dopo passo che mostra subito il prezzo al tuo cliente.", price_3_f1: "Calcolatore di prezzo o configuratore passo dopo passo", price_3_f2: "Ordini salvati in Google Sheets e inviati via e-mail", price_3_f3: "Si può aggiungere al tuo sito esistente", prices_note: "Il prezzo finale dipende dalla portata del progetto: lo confermo dopo averne parlato con te.",
 
-      build_title: "Cosa realizzo",
-      build_intro: "Elementi di base, combinati per ogni impresa.",
-      build_1_t: "Siti aziendali", build_1_d: "Una presenza online chiara per la tua attività.",
-      build_2_t: "Calcolatori online", build_2_d: "Stime immediate in base ai dati del cliente.",
-      build_3_t: "Configuratori di prodotto", build_3_d: "Scelta guidata di componenti e opzioni.",
-      build_4_t: "Sistemi di ordini", build_4_d: "Richieste ordinate, dal cliente alla tua casella.",
-      build_5_t: "Integrazioni Google Sheets", build_5_d: "Ordini registrati dove già lavori.",
-      build_6_t: "Automazione e-mail", build_6_d: "Notifiche automatiche per ogni ordine.",
-      build_7_t: "Applicazioni web su misura", build_7_d: "Piccoli strumenti modellati sul tuo flusso di lavoro.",
-      build_8_t: "Design mobile-first", build_8_d: "Pensato per lo schermo del telefono, non solo per il computer.",
 
       projects_title: "Progetti selezionati",
-      projects_intro: "Concept dimostrativi che mostrano come potrebbe apparire e funzionare il prodotto finito — non sono progetti reali di clienti.",
+      projects_intro: "Un progetto reale e funzionante e sei progetti dimostrativi che mostrano come può apparire e funzionare un sito finito.",
       project_demo_tag: "Concept demo",
 
       featured_badge: "Progetto reale — non è una demo",
@@ -813,18 +761,17 @@
       p6_feat_1: "7 lingue: EN / PL / DE / FR / IT / ES / RU", p6_feat_2: "Prova un colore e aggiungilo alla prenotazione",
       p6_feat_3: "Scegli la specialista, il giorno e l'ora, poi conferma", p6_feat_4: "Funziona su telefono, tablet e computer",
       p6_cta: "Apri il sito demo →",
-      alt_p6: "Schermata del sito demo dello studio di bellezza Bloom",
+      alt_p6: "Sito demo dello studio di bellezza Bloom: pagina iniziale rosa con i pulsanti di prenotazione e di prova del colore unghie",
       p5_mock_title: "Nuovo ordine", p5_label_name: "Nome", p5_ph_name: "Mario Rossi",
       p5_label_email: "E-mail", p5_ph_email: "nome@mail.com",
       p5_label_phone: "Telefono", p5_ph_phone: "512 345 678",
       p5_submit: "Invia richiesta",
       p5_demo_sent: "Solo demo — qui comparirebbe la conferma di un invio reale.",
-      p5_email_latin_only: "⚠ L'e-mail può contenere solo lettere latine e cifre (non sono ammessi cirillico e caratteri speciali come * /)",
 
       process_title: "Come funziona", process_intro: "Un percorso breve e chiaro, dal primo messaggio al sito online.",
-      process_1_t: "Confronto", process_1_d: "Parliamo di cosa ti serve, per chi è e quale risultato ti aspetti.",
+      process_1_t: "Confronto", process_1_d: "Parlo con te di cosa ti serve, per chi è e quale risultato ti aspetti.",
       process_2_t: "Realizzazione", process_2_d: "Progetto e sviluppo il sito o lo strumento, tenendoti aggiornato.",
-      process_3_t: "Verifica", process_3_d: "Provi tutto e sistemiamo i dettagli secondo il tuo modo di lavorare.",
+      process_3_t: "Verifica", process_3_d: "Provi tutto e io sistemo i dettagli secondo il tuo modo di lavorare.",
       process_4_t: "Pubblicazione", process_4_d: "Il progetto va online e ricevi tutto il necessario per gestirlo.",
 
       why_title: "Perché lavorare con me", why_intro: "Niente costi d'agenzia né promesse gonfiate — un rapporto diretto.",
@@ -854,7 +801,7 @@
       guar_title: "Garanzie",
       guar_intro: "Su cosa puoi contare lavorando con me.",
       guar_1_t: "Risposta entro 24 ore",
-      guar_1_d: "Ogni richiesta riceve una risposta personale — nella tua lingua — entro un giorno.",
+      guar_1_d: "Rispondo personalmente a ogni richiesta — nella tua lingua — entro 24 ore.",
       guar_2_t: "30 giorni di correzioni gratuite",
       guar_2_d: "Dopo la pubblicazione correggo gli errori e faccio piccole modifiche a testi e immagini gratis per 30 giorni.",
       guar_3_t: "Il sito è tuo al 100%",
@@ -863,39 +810,41 @@
       quality_note: "Risultati Google Lighthouse di questo stesso sito — test mobile, 26.09.2026.",
       q_perf: "Prestazioni", q_a11y: "Accessibilità", q_bp: "Buone pratiche", q_seo: "SEO",
 
-      share_copy: "Copia link", share_copied: "Copiato!", share_button: "Condividi", share_channel_title: "Condividi il sito",
+      share_copy: "Copia link", mock_demo: "demo", share_email: "E-mail", share_copied: "Copiato!", share_button: "Condividi", share_channel_title: "Condividi il sito",
 
-      contact_line1: "Hai un progetto?", contact_line2: "Realizziamolo.", contact_cta: "Contattami",
+      contact_line1: "Hai un progetto?", contact_line2: "Parliamone insieme.", contact_cta: "Avvia un progetto",
 
-      inquiry_title: "Parlami del tuo progetto", inquiry_intro: "Scrivi nella lingua che preferisci — descrivi cosa ti serve e ti rispondo via e-mail.",
+      inquiry_title: "Parlami del tuo progetto", inquiry_intro: "Scrivi nella lingua che preferisci — descrivi cosa ti serve e ti rispondo via e-mail entro 24 ore.",
       inquiry_label_name: "Il tuo nome", inquiry_ph_name: "Mario Rossi",
       inquiry_label_email: "La tua e-mail", inquiry_ph_email: "nome@mail.com",
       inquiry_label_phone: "Telefono (facoltativo)", inquiry_ph_phone: "512 345 678",
-      inquiry_messenger_question: "Questo numero ha anche:",
+      inquiry_messenger_question: "App di messaggistica su questo numero:",
       inquiry_messenger_none: "Nessuno",
       inquiry_label_message: "Cosa vuoi nel tuo sito?", inquiry_ph_message: "Descrivi la tua attività, cosa deve fare il sito, gli esempi che ti piacciono...",
       inquiry_err_name: "Inserisci il tuo nome.",
       inquiry_err_email_required: "Inserisci la tua e-mail.",
-      inquiry_err_email_invalid: "Inserisci un indirizzo e-mail valido.",
+      inquiry_err_email_latin: "Inserisci l'indirizzo in caratteri latini, ad esempio name@mail.com",
       inquiry_err_phone_invalid: "Controlla il numero per il paese selezionato.",
+      inquiry_err_send: "Il messaggio non è stato inviato — controlla la connessione a internet e riprova.",
+      inquiry_send_by_email: "Oppure invialo via e-mail",
       inquiry_err_message: "Descrivi il progetto più in dettaglio (almeno 20 caratteri).",
       inquiry_msg_counter: "Caratteri inseriti: {len} (minimo {min})",
       inquiry_submit: "Invia",
       inquiry_sending: "Invio...",
-      inquiry_send_again: "Per inviarne un altro, modifica o completa la descrizione del progetto.",
       inquiry_note: "Arriva direttamente a me — scrivi nella tua lingua, non serve telefonare.",
-      inquiry_sent: "Inviato! Ti rispondo via e-mail.",
+      inquiry_sent: "Inviato! Ti rispondo via e-mail entro 24 ore.",
       inquiry_sent_btn: "Inviato ✓",
       contact_whatsapp_link: "Scrivimi",
       contact_github_link: "Guarda su GitHub",
       footer_rights: "Tutti i diritti riservati.",
+      footer_privacy: "Informativa sulla privacy", footer_impressum: "Note legali",
 
-      aria_nav_main: "Menu principale", aria_nav_mobile: "Menu mobile", aria_nav_footer: "Menu a piè di pagina",
-      aria_lang: "Lingua", aria_menu: "Menu",
-      alt_hero: "Scrittura di codice per il progetto di un cliente",
-      alt_featured: "Schermata del sito online Arduino / ESP32 Firmware Studio",
-      alt_p1: "Schermata del sito demo AutoService",
-      alt_p2: "Schermata del sito demo del barbiere Crown & Blade", alt_p3: "Schermata del sito demo di elettronica VoltForge", alt_p4: "Schermata del sito demo di strumenti aziendali OrderFlow", alt_p5: "Schermata del sito demo di moduli di contatto ClearForm",
+      aria_nav_main: "Menu principale", aria_nav_footer: "Menu a piè di pagina",
+      aria_lang: "Lingua",
+      alt_hero: "Mani che scrivono codice su un portatile",
+      alt_featured: "Schermata del sito online Arduino / ESP32 Firmware Studio, dove i clienti ordinano il firmware dei dispositivi",
+      alt_p1: "Sito demo dell'officina AutoService: pagina iniziale con il pulsante di prenotazione e un contagiri",
+      alt_p2: "Sito demo del barbiere Crown & Blade: pagina iniziale con l'insegna da barbiere e il pulsante di prenotazione", alt_p3: "Sito demo di elettronica VoltForge: pagina iniziale con il pannello di una stazione meteo ESP32 e il pulsante del configuratore", alt_p4: "Sito demo OrderFlow per la gestione degli ordini: pagina iniziale con un elenco di ordini e i loro stati", alt_p5: "Sito demo di moduli di contatto ClearForm: pagina iniziale con un modulo verificato — nome, e-mail e telefono con la bandiera del paese",
       title_p5_demo: "Interfaccia dimostrativa — non è un vero modulo d'ordine",
       title_inquiry_submit: "Invia il tuo messaggio"
     },
@@ -903,6 +852,7 @@
     es: {
       meta_title: "Desarrollo web y soluciones para empresas | WEBWORKS",
       meta_description: "Sitios web, calculadoras en línea, configuradores de productos y herramientas de empresa para pequeñas y medianas empresas en toda Europa.",
+      og_image_alt: "WEBWORKS — desarrollo web para pequeñas y medianas empresas",
 
       nav_services: "Servicios", nav_projects: "Proyectos", nav_process: "Proceso", nav_contact: "Contacto", nav_cta: "Iniciar un proyecto",
 
@@ -910,34 +860,18 @@
       fold_show: "Mostrar", fold_hide: "Ocultar",
       hero_sub: "Sitios web, calculadoras, configuradores y sistemas de pedidos para empresas de toda Europa.",
       hero_cta_primary: "Ver proyectos", hero_cta_secondary: "Iniciar un proyecto", hero_cta_video: "Videoguía",
-      video_title: "Míralo en dos minutos", video_intro: "Un vídeo corto sobre los servicios y los seis sitios de demostración, con voz en off en tu idioma.", video_aria: "Vídeo de presentación", video_play: "Reproducir vídeo", video_sound: "El vídeo tiene sonido: actívalo o ponte auriculares.", video_vol_group: "Volumen", video_quieter: "Bajar volumen", video_louder: "Subir volumen", video_mute_toggle: "Sonido sí / no", video_playpause: "Reproducir / pausa", video_full: "Pantalla completa", video_seek: "Posición",
-      stat_languages: "idiomas disponibles", stat_services: "servicios ofrecidos", stat_mobile: "adaptado a móviles",
+      video_title: "Míralo en dos minutos", video_intro: "Un vídeo corto sobre los servicios y los seis sitios de demostración, con voz en off en tu idioma.", video_aria: "Vídeo de presentación", video_play: "Reproducir vídeo", video_sound: "El vídeo tiene sonido: actívalo o ponte auriculares.", video_lang: "Voz en off: español", video_fallback: "Descargar el vídeo (MP4)", video_vol_group: "Volumen", video_quieter: "Bajar volumen", video_louder: "Subir volumen", video_mute_toggle: "Sonido sí / no", video_playpause: "Reproducir / pausa", video_full: "Pantalla completa", video_seek: "Posición",
+      stat_languages: "idiomas disponibles", stat_services: "áreas de trabajo", stat_mobile: "Adaptado a móviles, tabletas y ordenadores",
 
       services_title: "Servicios",
-      services_intro: "Desde una página de aterrizaje hasta un configurador completo.",
-      service_1_t: "Sitios para empresas", service_1_d: "Sitios claros y rápidos que explican lo que haces y facilitan el contacto.",
-      service_2_t: "Páginas de aterrizaje", service_2_d: "Sitios de una sola página centrados en una oferta y una acción clara.",
-      service_3_t: "Calculadoras en línea", service_3_d: "Calculadoras de precios o presupuestos que tus clientes usan por sí mismos.",
-      service_4_t: "Configuradores de productos", service_4_d: "Configuradores paso a paso para elegir componentes, opciones y extras.",
-      service_5_t: "Formularios de pedido", service_5_d: "Formularios ordenados que recogen exactamente la información que necesitas.",
-      service_6_t: "Integración con Google Sheets", service_6_d: "Pedidos y formularios guardados automáticamente en la hoja de cálculo que ya usas.",
-      service_7_t: "Avisos automáticos por correo", service_7_d: "Tú y tu cliente recibís un aviso en cuanto llega un pedido.",
-      service_8_t: "Herramientas de empresa a medida", service_8_d: "Pequeñas herramientas internas hechas según cómo trabaja de verdad tu empresa.",
-      service_9_t: "Sitios adaptados a móviles", service_9_d: "Cada proyecto se crea y se prueba primero en el teléfono.",
+      services_intro: "Cuatro áreas de trabajo, combinadas para cada empresa.",
+      srv_1_t: "Sitios web para empresas", srv_1_d: "Webs corporativas y páginas de aterrizaje: sitios claros y rápidos que explican lo que haces y facilitan el contacto.", srv_2_t: "Calculadoras y configuradores", srv_2_d: "Calculadoras de precios en línea y configuradores de productos paso a paso que tus clientes usan por sí mismos.", srv_3_t: "Sistemas de pedidos", srv_3_d: "Formularios de pedido y de consulta que recogen justo lo que necesitas y te hacen llegar cada solicitud.", srv_4_t: "Aplicaciones web a medida", srv_4_d: "Pequeñas herramientas web hechas según cómo trabaja de verdad tu empresa.",
+      addons_title: "Añadidos donde aportan valor", addon_1_t: "Integración con Google Sheets", addon_1_d: "Los pedidos y formularios se guardan en la hoja de cálculo que ya usas.", addon_2_t: "Correos automáticos", addon_2_d: "Tú y tu cliente recibís un aviso en cuanto llega un pedido.", addon_3_t: "Diseño primero para móvil", addon_3_d: "Cada proyecto se crea y se prueba primero en el teléfono.",
+      prices_title: "Precios", prices_intro: "Precios de partida de los tres proyectos más habituales.", price_from: "desde", price_1_t: "Web de presentación", price_1_d: "Un sitio de una sola página que te presenta a ti, tus servicios y cómo contactarte.", price_1_f1: "Una página con tus servicios y contacto", price_1_f2: "Formulario de contacto o enlaces a mensajería", price_f_devices: "Adaptado a móviles, tabletas y ordenadores", price_2_t: "Web para empresa", price_2_d: "Un sitio de varias páginas para una empresa que quiere presentar sus servicios en detalle.", price_2_f1: "Varias páginas: servicios, precios, empresa, contacto", price_2_f2: "Formulario de consulta o de reserva", price_3_t: "Calculadora / configurador", price_3_d: "Una calculadora en línea o un configurador paso a paso que muestra el precio a tu cliente al instante.", price_3_f1: "Calculadora de precios o configurador paso a paso", price_3_f2: "Pedidos guardados en Google Sheets y enviados por correo", price_3_f3: "Se puede añadir a tu web actual", prices_note: "El precio final depende del alcance del proyecto; te lo confirmo después de hablar de tu proyecto.",
 
-      build_title: "Qué creo",
-      build_intro: "Piezas básicas, combinadas para cada empresa.",
-      build_1_t: "Sitios para empresas", build_1_d: "Una presencia en línea clara para tu negocio.",
-      build_2_t: "Calculadoras en línea", build_2_d: "Presupuestos al instante a partir de los datos del cliente.",
-      build_3_t: "Configuradores de productos", build_3_d: "Elección guiada de componentes y opciones.",
-      build_4_t: "Sistemas de pedidos", build_4_d: "Solicitudes ordenadas, del cliente a tu correo.",
-      build_5_t: "Integraciones con Google Sheets", build_5_d: "Pedidos registrados donde ya trabajas.",
-      build_6_t: "Automatización del correo", build_6_d: "Avisos automáticos por cada pedido.",
-      build_7_t: "Aplicaciones web a medida", build_7_d: "Pequeñas herramientas adaptadas a tu forma de trabajar.",
-      build_8_t: "Diseño primero para móvil", build_8_d: "Pensado para la pantalla del teléfono, no solo para el ordenador.",
 
       projects_title: "Proyectos destacados",
-      projects_intro: "Conceptos de demostración que muestran cómo podría verse y funcionar el producto terminado; no son proyectos reales de clientes.",
+      projects_intro: "Un proyecto real en funcionamiento y seis proyectos de demostración que muestran cómo puede verse y funcionar un sitio terminado.",
       project_demo_tag: "Concepto de demo",
 
       featured_badge: "Proyecto real — no es una demo",
@@ -988,18 +922,17 @@
       p6_feat_1: "7 idiomas: EN / PL / DE / FR / IT / ES / RU", p6_feat_2: "Prueba un color de uñas y añádelo a tu reserva",
       p6_feat_3: "Elige profesional, día y hora, y confirma", p6_feat_4: "Funciona en móviles, tabletas y ordenadores",
       p6_cta: "Abrir el sitio demo →",
-      alt_p6: "Captura del sitio demo del estudio de belleza Bloom",
+      alt_p6: "Sitio demo del estudio de belleza Bloom: página de inicio rosa con botones para reservar y probar un color de uñas",
       p5_mock_title: "Nuevo pedido", p5_label_name: "Nombre", p5_ph_name: "Juan García",
       p5_label_email: "Correo", p5_ph_email: "nombre@mail.com",
       p5_label_phone: "Teléfono", p5_ph_phone: "512 345 678",
       p5_submit: "Enviar solicitud",
       p5_demo_sent: "Solo demo: aquí aparecería la confirmación de un envío real.",
-      p5_email_latin_only: "⚠ El correo solo puede escribirse con letras latinas y cifras (no se admiten el cirílico ni caracteres especiales como * /)",
 
       process_title: "Cómo funciona", process_intro: "Un proceso corto y claro, desde el primer mensaje hasta el sitio publicado.",
-      process_1_t: "Hablamos", process_1_d: "Vemos qué necesitas, para quién es y qué resultado esperas.",
+      process_1_t: "Consulta", process_1_d: "Hablo contigo de lo que necesitas, para quién es y qué resultado esperas.",
       process_2_t: "Creación", process_2_d: "Diseño y desarrollo el sitio o la herramienta y te mantengo al tanto.",
-      process_3_t: "Revisión", process_3_d: "Lo pruebas todo y ajustamos los detalles a tu forma de trabajar.",
+      process_3_t: "Revisión", process_3_d: "Lo pruebas todo y yo ajusto los detalles a tu forma de trabajar.",
       process_4_t: "Publicación", process_4_d: "El proyecto se publica y recibes todo lo necesario para mantenerlo en marcha.",
 
       why_title: "Por qué trabajar conmigo", why_intro: "Sin sobrecostes de agencia ni promesas infladas: trato directo.",
@@ -1027,9 +960,9 @@
       case_fact_bp: "Lighthouse: buenas prácticas",
 
       guar_title: "Garantías",
-      guar_intro: "Con lo que puedes contar cuando trabajamos juntos.",
+      guar_intro: "Con lo que puedes contar al trabajar conmigo.",
       guar_1_t: "Respuesta en 24 horas",
-      guar_1_d: "Cada consulta recibe una respuesta personal, en tu idioma, en menos de un día.",
+      guar_1_d: "Respondo personalmente a cada consulta, en tu idioma, en 24 horas.",
       guar_2_t: "30 días de arreglos gratis",
       guar_2_d: "Tras la publicación, corrijo errores y hago pequeños cambios de texto o imágenes gratis durante 30 días.",
       guar_3_t: "El sitio es 100% tuyo",
@@ -1038,39 +971,41 @@
       quality_note: "Resultados de Google Lighthouse para este mismo sitio — prueba móvil, 26.09.2026.",
       q_perf: "Rendimiento", q_a11y: "Accesibilidad", q_bp: "Buenas prácticas", q_seo: "SEO",
 
-      share_copy: "Copiar enlace", share_copied: "¡Copiado!", share_button: "Compartir", share_channel_title: "Compartir el sitio",
+      share_copy: "Copiar enlace", mock_demo: "demo", share_email: "Correo", share_copied: "¡Copiado!", share_button: "Compartir", share_channel_title: "Compartir el sitio",
 
-      contact_line1: "¿Tienes un proyecto?", contact_line2: "Hagámoslo realidad.", contact_cta: "Escríbeme",
+      contact_line1: "¿Tienes un proyecto?", contact_line2: "Hablémoslo juntos.", contact_cta: "Iniciar un proyecto",
 
-      inquiry_title: "Cuéntame tu proyecto", inquiry_intro: "Escribe en el idioma que te resulte más cómodo: describe lo que quieres y te respondo por correo.",
+      inquiry_title: "Cuéntame tu proyecto", inquiry_intro: "Escribe en el idioma que te resulte más cómodo: describe lo que quieres y te responderé por correo en 24 horas.",
       inquiry_label_name: "Tu nombre", inquiry_ph_name: "Juan García",
       inquiry_label_email: "Tu correo", inquiry_ph_email: "nombre@mail.com",
       inquiry_label_phone: "Teléfono (opcional)", inquiry_ph_phone: "512 345 678",
-      inquiry_messenger_question: "Este número también tiene:",
+      inquiry_messenger_question: "Apps de mensajería en este número:",
       inquiry_messenger_none: "Ninguno",
       inquiry_label_message: "¿Qué quieres en tu sitio?", inquiry_ph_message: "Describe tu negocio, qué debe hacer el sitio, ejemplos que te gusten...",
       inquiry_err_name: "Escribe tu nombre.",
       inquiry_err_email_required: "Escribe tu correo.",
-      inquiry_err_email_invalid: "Escribe una dirección de correo válida.",
+      inquiry_err_email_latin: "Escribe la dirección con letras latinas, por ejemplo name@mail.com",
       inquiry_err_phone_invalid: "Revisa el número para el país seleccionado.",
+      inquiry_err_send: "El mensaje no se ha enviado: comprueba tu conexión a internet y vuelve a intentarlo.",
+      inquiry_send_by_email: "O envíalo por correo",
       inquiry_err_message: "Describe tu proyecto con más detalle (al menos 20 caracteres).",
       inquiry_msg_counter: "Caracteres escritos: {len} (mínimo {min})",
       inquiry_submit: "Enviar",
       inquiry_sending: "Enviando...",
-      inquiry_send_again: "Para enviar otro, cambia o añade algo en la descripción del proyecto.",
       inquiry_note: "Me llega directamente: escribe en tu idioma, no hace falta llamar.",
-      inquiry_sent: "¡Enviado! Te responderé por correo.",
+      inquiry_sent: "¡Enviado! Te responderé por correo en 24 horas.",
       inquiry_sent_btn: "Enviado ✓",
       contact_whatsapp_link: "Escríbeme",
       contact_github_link: "Ver en GitHub",
       footer_rights: "Todos los derechos reservados.",
+      footer_privacy: "Política de privacidad", footer_impressum: "Aviso legal",
 
-      aria_nav_main: "Menú principal", aria_nav_mobile: "Menú móvil", aria_nav_footer: "Menú del pie",
-      aria_lang: "Idioma", aria_menu: "Menú",
-      alt_hero: "Programando un proyecto para un cliente",
-      alt_featured: "Captura del sitio en vivo Arduino / ESP32 Firmware Studio",
-      alt_p1: "Captura del sitio demo AutoService",
-      alt_p2: "Captura del sitio demo de la barbería Crown & Blade", alt_p3: "Captura del sitio demo de electrónica VoltForge", alt_p4: "Captura del sitio demo de herramientas de empresa OrderFlow", alt_p5: "Captura del sitio demo de formularios de contacto ClearForm",
+      aria_nav_main: "Menú principal", aria_nav_footer: "Menú del pie",
+      aria_lang: "Idioma",
+      alt_hero: "Manos escribiendo código en un portátil",
+      alt_featured: "Captura del sitio en funcionamiento Arduino / ESP32 Firmware Studio, donde los clientes encargan el firmware de sus dispositivos",
+      alt_p1: "Sitio demo del taller AutoService: página de inicio con un botón para pedir cita y un cuentarrevoluciones",
+      alt_p2: "Sitio demo de la barbería Crown & Blade: página de inicio con el poste de barbero y un botón de reserva", alt_p3: "Sitio demo de electrónica VoltForge: página de inicio con el panel de una estación meteorológica ESP32 y un botón al configurador", alt_p4: "Sitio demo OrderFlow de gestión de pedidos: página de inicio con una lista de pedidos y sus estados", alt_p5: "Sitio demo de formularios ClearForm: página de inicio con un formulario comprobado — nombre, correo y teléfono con la bandera del país",
       title_p5_demo: "Interfaz de demostración: no es un formulario de pedido real",
       title_inquiry_submit: "Envía tu mensaje"
     },
@@ -1078,6 +1013,7 @@
     ru: {
       meta_title: "Разработка сайтов и бизнес-решения | WEBWORKS",
       meta_description: "Сайты, онлайн-калькуляторы, конфигураторы продукции и бизнес-инструменты для малого и среднего бизнеса в Европе.",
+      og_image_alt: "WEBWORKS — разработка сайтов для малого и среднего бизнеса",
 
       nav_services: "Услуги", nav_projects: "Проекты", nav_process: "Процесс", nav_contact: "Контакты", nav_cta: "Начать проект",
 
@@ -1085,34 +1021,18 @@
       fold_show: "Показать", fold_hide: "Скрыть",
       hero_sub: "Сайты, калькуляторы, конфигураторы и системы заказов для бизнеса в Европе.",
       hero_cta_primary: "Смотреть проекты", hero_cta_secondary: "Начать проект", hero_cta_video: "Видео-инструкция",
-      video_title: "Посмотрите за две минуты", video_intro: "Короткий ролик об услугах и шести демо-сайтах — с озвучкой на вашем языке.", video_aria: "Видео-презентация", video_play: "Воспроизвести видео", video_sound: "В видео есть звук: включите его или наденьте наушники.", video_vol_group: "Громкость", video_quieter: "Тише", video_louder: "Громче", video_mute_toggle: "Звук вкл./выкл.", video_playpause: "Пуск / пауза", video_full: "На весь экран", video_seek: "Перемотка",
-      stat_languages: "поддерживаемых языков", stat_services: "видов услуг", stat_mobile: "адаптация под мобильные",
+      video_title: "Посмотрите за две минуты", video_intro: "Короткий ролик об услугах и шести демо-сайтах — с озвучкой на вашем языке.", video_aria: "Видео-презентация", video_play: "Воспроизвести видео", video_sound: "В видео есть звук: включите его или наденьте наушники.", video_lang: "Озвучка: русский", video_fallback: "Скачать видео (MP4)", video_vol_group: "Громкость", video_quieter: "Тише", video_louder: "Громче", video_mute_toggle: "Звук вкл./выкл.", video_playpause: "Пуск / пауза", video_full: "На весь экран", video_seek: "Перемотка",
+      stat_languages: "поддерживаемых языков", stat_services: "направления работы", stat_mobile: "Адаптирован под телефоны, планшеты и компьютеры",
 
       services_title: "Услуги",
-      services_intro: "От лендинга до полноценного конфигуратора.",
-      service_1_t: "Сайты для бизнеса", service_1_d: "Понятные и быстрые сайты, которые ясно объясняют, чем вы занимаетесь, и облегчают связь с вами.",
-      service_2_t: "Лендинги", service_2_d: "Одностраничные сайты, построенные вокруг одного предложения и одного чёткого действия.",
-      service_3_t: "Онлайн-калькуляторы", service_3_d: "Интерактивные калькуляторы цены или стоимости, которыми клиенты пользуются самостоятельно.",
-      service_4_t: "Конфигураторы продукции", service_4_d: "Пошаговые конфигураторы для выбора комплектующих, опций и дополнений.",
-      service_5_t: "Формы заказа", service_5_d: "Структурированные формы, которые собирают именно ту информацию, что вам нужна.",
-      service_6_t: "Интеграция с Google Sheets", service_6_d: "Заказы и заявки из форм автоматически сохраняются в таблице, которой вы уже пользуетесь.",
-      service_7_t: "Автоматические email-уведомления", service_7_d: "Вы и ваш клиент получаете уведомление в момент оформления заказа.",
-      service_8_t: "Индивидуальные бизнес-инструменты", service_8_d: "Небольшие внутренние инструменты, созданные под реальные процессы вашего бизнеса.",
-      service_9_t: "Сайты для мобильных устройств", service_9_d: "Каждый проект создаётся и тестируется в первую очередь для телефона.",
+      services_intro: "Четыре направления работы — в нужном сочетании для каждого бизнеса.",
+      srv_1_t: "Сайты для бизнеса", srv_1_d: "Сайты компаний и лендинги: понятные и быстрые страницы, которые ясно объясняют, чем вы занимаетесь, и облегчают связь с вами.", srv_2_t: "Калькуляторы и конфигураторы", srv_2_d: "Онлайн-калькуляторы цены и пошаговые конфигураторы продукции, которыми клиенты пользуются самостоятельно.", srv_3_t: "Системы заказов", srv_3_d: "Формы заказов и заявок, которые собирают именно то, что вам нужно, и передают каждую заявку прямо вам.", srv_4_t: "Веб-приложения на заказ", srv_4_d: "Небольшие веб-инструменты, созданные под реальные процессы вашего бизнеса.",
+      addons_title: "Добавляется там, где это полезно", addon_1_t: "Интеграция с Google Sheets", addon_1_d: "Заказы и заявки из форм сохраняются в таблицу, которой вы уже пользуетесь.", addon_2_t: "Автоматические email-уведомления", addon_2_d: "Вы и ваш клиент получаете уведомление в момент оформления заказа.", addon_3_t: "Mobile-first дизайн", addon_3_d: "Каждый проект создаётся и тестируется в первую очередь на телефоне.",
+      prices_title: "Цены", prices_intro: "Стартовые цены на три самых частых проекта.", price_from: "от", price_1_t: "Сайт-визитка", price_1_d: "Одностраничный сайт, который представляет вас, ваши услуги и способы связи.", price_1_f1: "Одна страница с услугами и контактами", price_1_f2: "Форма связи или ссылки на мессенджеры", price_f_devices: "Адаптирован под телефоны, планшеты и компьютеры", price_2_t: "Сайт для бизнеса", price_2_d: "Сайт из нескольких страниц для компании, которая хочет подробно рассказать о своих услугах.", price_2_f1: "Несколько страниц: услуги, цены, о компании, контакты", price_2_f2: "Форма заявки или записи", price_3_t: "Калькулятор / конфигуратор", price_3_d: "Онлайн-калькулятор или пошаговый конфигуратор, который сразу показывает клиенту цену.", price_3_f1: "Калькулятор цены или пошаговый конфигуратор", price_3_f2: "Заказы сохраняются в Google Sheets и приходят на email", price_3_f3: "Можно встроить в ваш существующий сайт", prices_note: "Окончательная цена зависит от объёма проекта — я подтверждаю её после обсуждения вашего проекта.",
 
-      build_title: "Что я создаю",
-      build_intro: "Одни блоки — под любой бизнес.",
-      build_1_t: "Сайты для бизнеса", build_1_d: "Понятное присутствие вашего бизнеса в интернете.",
-      build_2_t: "Онлайн-калькуляторы", build_2_d: "Мгновенный расчёт стоимости по данным клиента.",
-      build_3_t: "Конфигураторы продукции", build_3_d: "Пошаговый выбор комплектующих и опций.",
-      build_4_t: "Системы заказов", build_4_d: "Структурированные заявки от клиента до вашей почты.",
-      build_5_t: "Интеграции с Google Sheets", build_5_d: "Заказы фиксируются там, где вы уже работаете.",
-      build_6_t: "Автоматизация email", build_6_d: "Автоматические уведомления по каждому заказу.",
-      build_7_t: "Индивидуальные веб-приложения", build_7_d: "Небольшие инструменты под ваш рабочий процесс.",
-      build_8_t: "Mobile-first дизайн", build_8_d: "Спроектировано под экран телефона, а не только под компьютер.",
 
       projects_title: "Избранные проекты",
-      projects_intro: "Демонстрационные концепты, показывающие, как мог бы выглядеть и работать готовый продукт — это не реальные проекты клиентов.",
+      projects_intro: "Один реальный работающий проект и шесть демонстрационных проектов, которые показывают, как может выглядеть и работать готовый сайт.",
       project_demo_tag: "Демо-концепт",
 
       featured_badge: "Реальный проект — не демо",
@@ -1163,18 +1083,17 @@
       p6_feat_1: "7 языков: EN / PL / DE / FR / IT / ES / RU", p6_feat_2: "Примерьте оттенок ногтей и добавьте его в запись",
       p6_feat_3: "Выберите мастера, день и время и подтвердите запись", p6_feat_4: "Работает на телефонах, планшетах и компьютерах",
       p6_cta: "Открыть демо-сайт →",
-      alt_p6: "Скриншот демо-сайта студии красоты Bloom",
+      alt_p6: "Демо-сайт студии красоты Bloom: розовая главная страница с кнопками записи и подбора оттенка ногтей",
       p5_mock_title: "Новый заказ", p5_label_name: "Имя", p5_ph_name: "Иван Иванов",
       p5_label_email: "Email", p5_ph_email: "name@mail.com",
       p5_label_phone: "Телефон", p5_ph_phone: "512 345 678",
       p5_submit: "Отправить заявку",
       p5_demo_sent: "Только демо — здесь появилось бы подтверждение реальной заявки.",
-      p5_email_latin_only: "⚠ Email можно вводить только латинскими буквами и цифрами (кириллица и спецсимволы вроде * / не допускаются)",
 
       process_title: "Как проходит работа", process_intro: "Короткий и понятный процесс — от первого сообщения до работающего сайта.",
-      process_1_t: "Обсуждение", process_1_d: "Обсуждаем, что вам нужно, для кого это и каким должен быть результат.",
+      process_1_t: "Обсуждение", process_1_d: "Обсуждаю с вами, что вам нужно, для кого это и каким должен быть результат.",
       process_2_t: "Разработка", process_2_d: "Проектирую и создаю сайт или инструмент, держу вас в курсе по ходу работы.",
-      process_3_t: "Проверка", process_3_d: "Вы тестируете всё, а мы дорабатываем детали под ваш рабочий процесс.",
+      process_3_t: "Проверка", process_3_d: "Вы тестируете всё, а я дорабатываю детали под ваш рабочий процесс.",
       process_4_t: "Запуск", process_4_d: "Проект публикуется, и вы получаете всё необходимое для дальнейшей работы с ним.",
 
       why_title: "Почему стоит работать со мной", why_intro: "Без наценки агентства, без завышенных обещаний — просто работа напрямую.",
@@ -1196,7 +1115,7 @@
       case_sol_4: "Заказы попадают в таблицу с номером и статусом; клиент получает письмо на своём языке при каждой смене статуса",
       case_result_t: "Результат",
       case_result_d: "Клиент сам собирает заказ и видит цену — на своём языке, с телефона или компьютера. Я получаю полный, структурированный заказ в таблицу и на почту, а клиент автоматически в курсе, на каком этапе его заказ.",
-      case_fact_langs: "языков сайта",
+      case_fact_langs: "языка сайта",
       case_fact_countries: "стран в выборе номера",
       case_fact_statuses: "статусов с автописьмом клиенту",
       case_fact_bp: "Lighthouse: лучшие практики",
@@ -1204,7 +1123,7 @@
       guar_title: "Гарантии",
       guar_intro: "На что вы можете рассчитывать, работая со мной.",
       guar_1_t: "Ответ в течение 24 часов",
-      guar_1_d: "На каждую заявку — личный ответ на вашем языке в течение суток.",
+      guar_1_d: "Я лично отвечаю на каждую заявку — на вашем языке — в течение 24 часов.",
       guar_2_t: "30 дней бесплатных правок",
       guar_2_d: "После запуска 30 дней бесплатно исправляю ошибки и вношу небольшие правки в тексты и фото.",
       guar_3_t: "Сайт на 100% ваш",
@@ -1213,39 +1132,41 @@
       quality_note: "Результаты Google Lighthouse для этого сайта — мобильный тест, 26.09.2026.",
       q_perf: "Скорость", q_a11y: "Доступность", q_bp: "Лучшие практики", q_seo: "SEO",
 
-      share_copy: "Копировать ссылку", share_copied: "Скопировано!", share_button: "Поделиться", share_channel_title: "Поделиться сайтом",
+      share_copy: "Копировать ссылку", mock_demo: "демо", share_email: "Эл. почта", share_copied: "Скопировано!", share_button: "Поделиться", share_channel_title: "Поделиться сайтом",
 
-      contact_line1: "Есть проект?", contact_line2: "Давайте его реализуем.", contact_cta: "Написать мне",
+      contact_line1: "Есть проект?", contact_line2: "Обсудим его вместе.", contact_cta: "Начать проект",
 
-      inquiry_title: "Расскажите о своём проекте", inquiry_intro: "Пишите на любом удобном вам языке — опишите, что вам нужно, и я отвечу по email.",
+      inquiry_title: "Расскажите о своём проекте", inquiry_intro: "Пишите на любом удобном вам языке — опишите, что вам нужно, и я отвечу по email в течение 24 часов.",
       inquiry_label_name: "Ваше имя", inquiry_ph_name: "Иван Иванов",
       inquiry_label_email: "Ваш email", inquiry_ph_email: "name@mail.com",
       inquiry_label_phone: "Телефон (необязательно)", inquiry_ph_phone: "512 345 678",
-      inquiry_messenger_question: "На этом номере также есть:",
+      inquiry_messenger_question: "Мессенджеры на этом номере:",
       inquiry_messenger_none: "Нет",
       inquiry_label_message: "Что вы хотите видеть на сайте?", inquiry_ph_message: "Опишите свой бизнес, что должен уметь сайт, примеры, которые вам нравятся...",
       inquiry_err_name: "Пожалуйста, введите ваше имя.",
       inquiry_err_email_required: "Пожалуйста, введите ваш email.",
-      inquiry_err_email_invalid: "Введите корректный адрес email.",
+      inquiry_err_email_latin: "Введите адрес латиницей, например name@mail.com",
       inquiry_err_phone_invalid: "Проверьте номер телефона для выбранной страны.",
+      inquiry_err_send: "Сообщение не отправлено — проверьте подключение к интернету и попробуйте ещё раз.",
+      inquiry_send_by_email: "Или отправьте по email",
       inquiry_err_message: "Опишите проект подробнее (минимум 20 символов).",
       inquiry_msg_counter: "Введено символов: {len} (минимум {min})",
       inquiry_submit: "Отправить",
       inquiry_sending: "Отправка...",
-      inquiry_send_again: "Чтобы отправить ещё раз — измените или допишите что-то в описании проекта.",
       inquiry_note: "Придёт прямо мне — пишите на своём языке, звонить не нужно.",
-      inquiry_sent: "Отправлено! Я отвечу вам по email.",
+      inquiry_sent: "Отправлено! Я отвечу вам по email в течение 24 часов.",
       inquiry_sent_btn: "Отправлено ✓",
       contact_whatsapp_link: "Написать мне",
       contact_github_link: "Смотреть на GitHub",
       footer_rights: "Все права защищены.",
+      footer_privacy: "Политика конфиденциальности", footer_impressum: "Правовая информация",
 
-      aria_nav_main: "Главное меню", aria_nav_mobile: "Мобильное меню", aria_nav_footer: "Меню в подвале",
-      aria_lang: "Язык", aria_menu: "Меню",
-      alt_hero: "Написание кода для клиентского проекта",
-      alt_featured: "Скриншот работающего сайта Arduino / ESP32 Firmware Studio",
-      alt_p1: "Скриншот демо-сайта AutoService",
-      alt_p2: "Скриншот демо-сайта барбершопа Crown & Blade", alt_p3: "Скриншот демо-сайта электроники VoltForge", alt_p4: "Скриншот демо-сайта бизнес-инструментов OrderFlow", alt_p5: "Скриншот демо-сайта контактных форм ClearForm",
+      aria_nav_main: "Главное меню", aria_nav_footer: "Меню в подвале",
+      aria_lang: "Язык",
+      alt_hero: "Руки набирают программный код на ноутбуке",
+      alt_featured: "Скриншот работающего сайта Arduino / ESP32 Firmware Studio, где клиенты заказывают прошивку для устройств",
+      alt_p1: "Демо-сайт автосервиса AutoService: главная страница с кнопкой записи на сервис и тахометром",
+      alt_p2: "Демо-сайт барбершопа Crown & Blade: главная страница с барберским столбом и кнопкой записи", alt_p3: "Демо-сайт электроники VoltForge: главная страница с панелью метеостанции на ESP32 и кнопкой конфигуратора", alt_p4: "Демо-сайт OrderFlow для управления заказами: главная страница со списком заказов и их статусами", alt_p5: "Демо-сайт контактных форм ClearForm: главная страница с проверенной формой — имя, email и телефон с флагом страны",
       title_p5_demo: "Демо-интерфейс — не настоящая форма заказа",
       title_inquiry_submit: "Отправляет ваше сообщение"
     }
@@ -1271,9 +1192,13 @@
     v.pause();
     var frame = v.parentNode;
     if (frame && frame.classList){ frame.classList.toggle("is-portrait", portrait); }
-    v.setAttribute("data-poster", "images/video-poster-" + key + ".jpg?v=4");
+    v.setAttribute("data-poster", ASSET_BASE + "images/video-poster-" + key + ".jpg?v=4");
     if (v.getAttribute("data-near")){ v.setAttribute("poster", v.getAttribute("data-poster")); }
-    v.setAttribute("src", "videos/webworks-" + key + ".mp4?v=7");
+    var file = ASSET_BASE + "videos/webworks-" + key + ".mp4?v=7";
+    var source = document.getElementById("introVideoSrc");
+    var fallback = document.getElementById("introVideoFallback");
+    if (source){ source.setAttribute("src", file); } else { v.setAttribute("src", file); }
+    if (fallback){ fallback.setAttribute("href", file); }
     try { v.load(); } catch (e) { /* ignore */ }
   }
   if (portraitQuery){
@@ -1320,7 +1245,8 @@
     var ATTR_MAP = [
       ["data-i18n-alt", "alt"],
       ["data-i18n-title", "title"],
-      ["data-i18n-aria", "aria-label"]
+      ["data-i18n-aria", "aria-label"],
+      ["data-i18n-label", "data-label"]          // Show / Hide on the fold buttons (drawn by CSS)
     ];
     for (var ai = 0; ai < ATTR_MAP.length; ai++){
       var attrNodes = document.querySelectorAll("[" + ATTR_MAP[ai][0] + "]");
@@ -1506,12 +1432,42 @@
     } catch (e) { /* Web Audio unavailable — silently skip the sound */ }
   }
 
-  var langButtons = document.querySelectorAll(".lang-switch button");
+  /* Language switcher. On the language pages (en/, pl/, …) the flags are ordinary links to the other
+     page: the click only remembers which section the visitor is reading, so the new page opens there.
+     (index-legacy.html still has the old buttons that swap the text in place.) */
+  function rememberPlaceForLangSwitch(){
+    var place = { t: Date.now(), open: [], sec: null, ratio: 0 };
+    var folds = document.querySelectorAll("section[id] details[open], details[id][open]");
+    for (var f = 0; f < folds.length; f++){
+      var owner = folds[f].id ? folds[f] : folds[f].closest("section[id]");
+      if (owner && place.open.indexOf(owner.id) === -1) place.open.push(owner.id);
+    }
+    var line = headerOffset();
+    var secs = document.querySelectorAll("section[id], footer");
+    for (var s = 0; s < secs.length; s++){
+      var r = secs[s].getBoundingClientRect();
+      if (r.top <= line + 1 && r.bottom > line){
+        place.sec = secs[s].id || "__footer";
+        place.ratio = r.height ? (line - r.top) / r.height : 0;
+      }
+    }
+    try { sessionStorage.setItem("ww_lang_switch", JSON.stringify(place)); } catch (e) { /* ignore */ }
+  }
+
+  var langButtons = document.querySelectorAll(".lang-switch button, .lang-switch a");
   for (var k = 0; k < langButtons.length; k++){
-    langButtons[k].addEventListener("click", function(){
+    langButtons[k].addEventListener("click", function(e){
+      if (this.tagName === "A"){
+        if (e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;   // new tab / window: plain link
+        if (this.getAttribute("aria-current") === "page"){ e.preventDefault(); return; }
+        playLangClickSound();
+        rememberPlaceForLangSwitch();
+        switchingLanguagePage = true;
+        setTimeout(function(){ switchingLanguagePage = false; }, 4000);   // navigation cancelled / very slow
+        return;                                                                   // the browser follows the link
+      }
       playLangClickSound();
       applyLanguage(this.getAttribute("data-lang"));
-      closeMobilePanel();
       sendVisitBeacon("language_view");
     });
   }
@@ -1527,31 +1483,14 @@
     navLinkButtons[n].addEventListener("click", playNavClickSound);
   }
 
-  // The site is for all of Europe: every visit — direct, shared link or
-  // copied link — starts in English, and each visitor picks their own
-  // language with the switcher. The choice is deliberately not saved.
-  applyLanguage("en");
+  // Footer: © 2015–<current year>, so the year never goes stale
+  var footerYear = document.getElementById("footerYear");
+  if (footerYear){ footerYear.textContent = String(new Date().getFullYear()); }
 
-  /* ========================================================
-     MOBILE NAV
-     ======================================================== */
-  var navToggle = document.getElementById("navToggle");
-  var mobilePanel = document.getElementById("mobilePanel");
-
-  function closeMobilePanel(){
-    mobilePanel.classList.remove("is-open");
-    navToggle.setAttribute("aria-expanded", "false");
-  }
-
-  navToggle.addEventListener("click", function(){
-    var isOpen = mobilePanel.classList.toggle("is-open");
-    navToggle.setAttribute("aria-expanded", isOpen ? "true" : "false");
-  });
-
-  var mobileLinks = mobilePanel.querySelectorAll("a");
-  for (var m = 0; m < mobileLinks.length; m++){
-    mobileLinks[m].addEventListener("click", closeMobilePanel);
-  }
+  // Each language has its own page (en/, pl/, …) with the text already in the HTML; its language is the
+  // <html lang> of that page. The root address always opens en/. Nothing is detected or saved.
+  var PAGE_LANG = document.documentElement.getAttribute("lang") || "en";
+  applyLanguage(PAGE_LANG);
 
   /* ========================================================
      DEMO CONFIGURATOR — Electronics / Arduino / ESP32
@@ -1600,14 +1539,14 @@
   // "digits" = expected phone digits AFTER the dial code.
   var COUNTRY_CODES = [
     { name:"Poland",          code:"+48",  iso2:"pl", digits:9  },
-    { name:"Germany",         code:"+49",  iso2:"de", digits:10 },
+    { name:"Germany",         code:"+49",  iso2:"de", digits:10, min:7, max:11 },   // numbers have different lengths
     { name:"United Kingdom",  code:"+44",  iso2:"gb", digits:10 },
     { name:"France",          code:"+33",  iso2:"fr", digits:9  },
-    { name:"Italy",           code:"+39",  iso2:"it", digits:10 },
+    { name:"Italy",           code:"+39",  iso2:"it", digits:10, min:6, max:11 },
     { name:"Spain",           code:"+34",  iso2:"es", digits:9  },
     { name:"Netherlands",     code:"+31",  iso2:"nl", digits:9  },
     { name:"Belgium",         code:"+32",  iso2:"be", digits:9  },
-    { name:"Austria",         code:"+43",  iso2:"at", digits:10 },
+    { name:"Austria",         code:"+43",  iso2:"at", digits:10, min:7, max:13 },
     { name:"Switzerland",     code:"+41",  iso2:"ch", digits:9  },
     { name:"Czechia",         code:"+420", iso2:"cz", digits:9  },
     { name:"Slovakia",        code:"+421", iso2:"sk", digits:9  },
@@ -1823,11 +1762,11 @@
 
   /* ========================================================
      PROJECT INQUIRY FORM — Contact section
-     Real, working submission — no backend. Lets a client describe
-     what they want in their own language, in writing, instead of
-     a phone call. Building a mailto: from the filled-in fields and
-     opening it sends everything straight to my inbox via the
-     visitor's own email client.
+     Lets a client describe what they want in their own language, in
+     writing, instead of a phone call. The inquiry goes to the Apps
+     Script below; "Sent" is shown only after it answers {status:"ok"}.
+     If sending fails, the visitor gets an error and an optional
+     "send by e-mail" link (mailto:) — never a false success.
      ======================================================== */
   // Same backend approach as the Arduino/ESP32 Firmware Studio site:
   // POST a "data" field (JSON string) to a Google Apps Script Web App,
@@ -1870,7 +1809,12 @@
   // Only count real visitors: the live GitHub Pages address, not a local
   // copy (file://, VS Code Live Server on 127.0.0.1) and not automated
   // browsers (tests, Lighthouse) — those were inflating the statistics.
+  // Visit statistics are switched OFF for now (no beacons are sent at all: page views, language changes,
+  // form funnel, leaving the page, video progress). Inquiries are NOT affected — they use their own fetch.
+  // To switch the statistics back on, set STATS_ENABLED = true (e.g. once a consent solution is decided).
+  var STATS_ENABLED = false;
   function isRealVisit(){
+    if (!STATS_ENABLED) return false;
     // the live site counts as a visitor; the owner's local copy is sent too, but only as the single "ДИАГНОСТИКА" row
     if (location.hostname !== "vpauk81.github.io" && !isLocalTest()) return false;
     if (navigator.webdriver) return false;
@@ -1925,7 +1869,9 @@
   // "Left the site": tab closed / page left / browser minimised. Not de-duplicated per visit (the visitor
   // may come back and act again), only against the pagehide + visibilitychange pair firing together.
   var lastLeftSent = 0;
+  var switchingLanguagePage = false;   // going to another language page of this site is not "leaving the site"
   function sendLeftBeacon(){
+    if (switchingLanguagePage) return;
     if (WEBWORKS_SCRIPT_URL.indexOf("REPLACE_WITH") !== -1 || !isRealVisit()) return;
     var now = Date.now();
     if (now - lastLeftSent < 2000) return;
@@ -1948,6 +1894,7 @@
   }
 
   sendVisitBeacon("pageview");
+  if (langSwitchRestore){ sendVisitBeacon("language_view"); }   // came here with the language switcher
 
   var inquiryNameInput = document.getElementById("inquiryName");
   var inquiryEmailInput = document.getElementById("inquiryEmail");
@@ -1978,7 +1925,28 @@
   var inquiryEmailField = document.getElementById("inquiryEmailField");
   var inquiryPhoneField = document.getElementById("inquiryPhoneField");
   var inquiryMessageField = document.getElementById("inquiryMessageField");
-  var inquirySendAgainNotice = document.getElementById("inquirySendAgainNotice");
+
+  // Name: at least 2 characters (letters, spaces, hyphens…) — the green check appears only for a real name.
+  function isInquiryNameValid(){ return inquiryNameInput.value.trim().length >= 2; }
+
+  // Email: the browser's own type="email" check, plus "the domain has a dot" (name@mail.com) and Latin
+  // characters only. No list of allowed endings and no extra rules — ordinary addresses are never rejected.
+  function hasNonLatinEmailChars(value){ return /[^\x21-\x7E]/.test(value); }
+  function isInquiryEmailValid(){
+    var value = inquiryEmailInput.value.trim();
+    if (!value || hasNonLatinEmailChars(value)) return false;
+    if (inquiryEmailInput.validity && !inquiryEmailInput.validity.valid) return false;
+    var at = value.lastIndexOf("@");
+    return at > 0 && value.slice(at + 1).indexOf(".") > 0 && !/\.$/.test(value);
+  }
+
+  // Phone: some countries have numbers of different lengths (Germany, Austria, Italy…), so a country may give
+  // a range "min"–"max" of digits after the dial code; the others have one exact length ("digits").
+  function inquiryPhoneDigitsOk(count, country){
+    var min = country ? (country.min || country.digits) : 6;
+    var max = country ? (country.max || country.digits) : 6;
+    return count >= min && count <= max;
+  }
 
   // "Нет" исключает выбор мессенджеров, и наоборот — тот же приём,
   // что в Arduino/ESP32 order form.
@@ -2009,21 +1977,39 @@
   });
 
   var inquiryAlreadySent = false;
+  var inquirySendFailed = false;     // the last attempt did not reach the server (error line + e-mail link shown)
 
-  // Same rule as the Arduino/ESP32 order form: once sent, the button
-  // stays locked (no accidental double-send) — it only unlocks again
-  // once the visitor changes or adds something to the project
-  // description, which is also what the notice under the button tells
-  // them to do.
+  var inquiryMailtoHref = "";
+
+  // Error line after a failed send: "Could not send…" + a link that opens the visitor's e-mail app.
+  function showInquirySendError(){
+    if (!inquiryFormError) return;
+    inquiryFormError.textContent = inquiryErrorText("inquiry_err_send") + " ";
+    if (inquiryMailtoHref){
+      var link = document.createElement("a");
+      link.href = inquiryMailtoHref;
+      link.className = "inquiry-mail-link";
+      link.textContent = inquiryErrorText("inquiry_send_by_email");
+      inquiryFormError.appendChild(link);
+    }
+  }
+
+  function showInquirySuccess(show){
+    if (!inquiryStatus) return;
+    inquiryStatus.textContent = show ? inquiryErrorText("inquiry_sent") : "";
+    inquiryStatus.hidden = !show;
+    inquiryStatus.classList.toggle("is-shown", show);
+  }
+
+  // Once an inquiry has been saved the button stays locked (no accidental double-send). Changing any
+  // field unlocks it again, so a corrected or second inquiry can be sent.
   function resetInquirySubmitLock(){
     if (!inquiryAlreadySent) return;
     inquiryAlreadySent = false;
     inquirySubmitBtn.disabled = false;
     inquirySubmitBtn.classList.remove("sending", "loading", "error");
-    var langReset = document.documentElement.getAttribute("lang") || "en";
-    inquirySubmitBtn.textContent = (TRANSLATIONS[langReset] && TRANSLATIONS[langReset].inquiry_submit) || "Send";
-    if (inquiryStatus){ inquiryStatus.classList.remove("is-shown"); }
-    if (inquirySendAgainNotice){ inquirySendAgainNotice.classList.remove("visible"); }
+    inquirySubmitBtn.textContent = inquiryErrorText("inquiry_submit") || "Send";
+    showInquirySuccess(false);
     if (typeof syncInquirySubmitReady === "function"){ syncInquirySubmitReady(); }
   }
 
@@ -2125,15 +2111,9 @@
     var name = inquiryNameInput.value.trim();
     var email = inquiryEmailInput.value.trim();
     var message = inquiryMessageInput.value.trim();
-    var phoneRaw = inquiryPhoneNumberInput ? inquiryPhoneNumberInput.value.trim() : "";
-    if (!name || message.length < INQUIRY_MESSAGE_MIN) return false;
-    if (inquiryEmailHadInvalidChars || !email || !isRealisticEmail(email)) return false;
-    if (phoneRaw){
-      var digits = phoneRaw.replace(/\D/g, "").length;
-      var country = inquiryCountrySelect.getSelectedCountry();
-      if (digits !== (country ? country.digits : 6)) return false;
-    }
-    return true;
+    if (!name || !isInquiryNameValid() || message.length < INQUIRY_MESSAGE_MIN) return false;
+    if (!email || !isInquiryEmailValid()) return false;
+    return isInquiryPhoneValid();
   }
 
   // The Send button looks (and behaves) inactive until every field is filled in correctly.
@@ -2152,27 +2132,20 @@
 
     var errors = [];
 
-    if (!name){
+    if (!isInquiryNameValid()){
       errors.push({ key: "inquiry_err_name", el: inquiryNameField });
     }
 
-    if (inquiryEmailHadInvalidChars){
-      errors.push({ key: "p5_email_latin_only", el: inquiryEmailField, playSound: true });
-    } else if (!email){
+    if (!email){
       errors.push({ key: "inquiry_err_email_required", el: inquiryEmailField });
-    } else if (!isRealisticEmail(email)){
-      errors.push({ key: "inquiry_err_email_invalid", el: inquiryEmailField, playSound: true });
+    } else if (!isInquiryEmailValid()){
+      errors.push({ key: "inquiry_err_email_latin", el: inquiryEmailField, playSound: true });
     }
 
     // Phone is optional — only validated once the visitor actually
     // starts typing a number.
-    if (phoneDigitsRaw){
-      var digitCount = phoneDigitsRaw.replace(/\D/g, "").length;
-      var country = inquiryCountrySelect.getSelectedCountry();
-      var expectedDigits = country ? country.digits : 6;
-      if (digitCount !== expectedDigits){
-        errors.push({ key: "inquiry_err_phone_invalid", el: inquiryPhoneField, playSound: true });
-      }
+    if (phoneDigitsRaw && !isInquiryPhoneValid()){
+      errors.push({ key: "inquiry_err_phone_invalid", el: inquiryPhoneField, playSound: true });
     }
 
     if (message.length < INQUIRY_MESSAGE_MIN){
@@ -2182,6 +2155,7 @@
     for (var mi2 = 0; mi2 < errors.length; mi2++){ errors[mi2].msg = inquiryErrorText(errors[mi2].key); }
 
     clearInquiryErrorMarks();
+    inquirySendFailed = false;
 
     if (errors.length > 0){
       currentInquiryErrorKey = errors[0].key;
@@ -2222,11 +2196,14 @@
   // are assigned, hence the guards.
   function refreshInquiryTextsForLanguage(){
     updateInquiryMessageCounter();
-    if (inquiryFormError && currentInquiryErrorKey){
+    if (inquiryFormError && inquirySendFailed){
+      showInquirySendError();
+    } else if (inquiryFormError && currentInquiryErrorKey){
       inquiryFormError.textContent = inquiryErrorText(currentInquiryErrorKey);
       // Same message, just translated — don't buzz again for it.
       lastShownInquiryError = inquiryFormError.textContent;
     }
+    if (inquiryStatus && !inquiryStatus.hidden){ inquiryStatus.textContent = inquiryErrorText("inquiry_sent"); }
     if (inquirySubmitBtn){
       if (inquirySubmitBtn.classList.contains("sending")){
         inquirySubmitBtn.textContent = inquiryErrorText("inquiry_sending");
@@ -2236,23 +2213,16 @@
     }
   }
 
-  // Same rule as everywhere else on the site: only Latin letters,
-  // digits and standard email symbols (. _ % + - @) are allowed —
-  // Cyrillic and stray characters are stripped as you type/paste,
-  // with a warning shown right under the field.
+  // The hint under the email field: shown right away for non-Latin characters (e.g. a Cyrillic keyboard
+  // layout), and for a wrong format once the visitor leaves the field. What they typed is never changed.
   var inquiryEmailInlineError = document.getElementById("inquiryEmailInlineError");
-  var inquiryEmailHadInvalidChars = false;
 
-  function updateInquiryEmailInlineError(){
+  function updateInquiryEmailInlineError(afterBlur){
     if (!inquiryEmailInlineError) return;
-    inquiryEmailInlineError.classList.toggle("visible", inquiryEmailHadInvalidChars);
-  }
-
-  function sanitizeInquiryEmail(){
-    var cleaned = inquiryEmailInput.value.replace(/[^a-zA-Z0-9._%+\-@]/g, "");
-    inquiryEmailHadInvalidChars = cleaned !== inquiryEmailInput.value;
-    if (inquiryEmailHadInvalidChars){ inquiryEmailInput.value = cleaned; }
-    updateInquiryEmailInlineError();
+    var value = inquiryEmailInput.value.trim();
+    var show = hasNonLatinEmailChars(value) || (!!afterBlur && !!value && !isInquiryEmailValid());
+    inquiryEmailInlineError.classList.toggle("visible", show);
+    inquiryEmailInput.setAttribute("aria-invalid", show ? "true" : "false");
   }
 
   function isInquiryPhoneValid(){
@@ -2260,8 +2230,7 @@
     var digits = inquiryPhoneNumberInput.value.replace(/\D/g, "").length;
     if (!digits) return true; // optional field — empty counts as "fine"
     var country = inquiryCountrySelect ? inquiryCountrySelect.getSelectedCountry() : null;
-    var expected = country ? country.digits : 6;
-    return digits === expected;
+    return inquiryPhoneDigitsOk(digits, country);
   }
 
   // Placeholder like "_ _ _  _ _ _  _ _ _" — groups of 3, shorter last
@@ -2307,10 +2276,7 @@
   // "invisibly" checked.
   function updateInquiryMessengerVisibility(){
     if (!inquiryMessengerField || !inquiryPhoneNumberInput) return;
-    var digits = inquiryPhoneNumberInput.value.replace(/\D/g, "").length;
-    var country = inquiryCountrySelect ? inquiryCountrySelect.getSelectedCountry() : null;
-    var expected = country ? country.digits : 6;
-    var phoneIsValid = digits === expected;
+    var phoneIsValid = isInquiryPhoneFilledAndValid();
 
     inquiryMessengerField.classList.toggle("visible", phoneIsValid);
 
@@ -2326,25 +2292,21 @@
     inquiryNameInput.addEventListener("input", function(){
       validateInquiryForm(false);
       hideInquiryCheck(inquiryNameInput);
+      resetInquirySubmitLock();
     });
     inquiryNameInput.addEventListener("blur", function(){
-      checkInquiryField(inquiryNameInput, !!inquiryNameInput.value.trim());
+      checkInquiryField(inquiryNameInput, isInquiryNameValid());
     });
 
     inquiryEmailInput.addEventListener("input", function(){
-      sanitizeInquiryEmail();
+      updateInquiryEmailInlineError(false);
       validateInquiryForm(false);
       hideInquiryCheck(inquiryEmailInput);
-    });
-    inquiryEmailInput.addEventListener("paste", function(){
-      setTimeout(function(){
-        sanitizeInquiryEmail();
-        validateInquiryForm(false);
-      }, 0);
+      resetInquirySubmitLock();
     });
     inquiryEmailInput.addEventListener("blur", function(){
-      var email = inquiryEmailInput.value.trim();
-      checkInquiryField(inquiryEmailInput, !inquiryEmailHadInvalidChars && !!email && isRealisticEmail(email));
+      updateInquiryEmailInlineError(true);
+      checkInquiryField(inquiryEmailInput, isInquiryEmailValid());
     });
 
     if (inquiryPhoneNumberInput){
@@ -2357,7 +2319,7 @@
           .replace(/\D/g, "").length;
 
         // Auto-format in groups of 3 with a space: "789 946 055"
-        var digitsOnly = cleaned.replace(/\D/g, "").slice(0, 12);
+        var digitsOnly = cleaned.replace(/\D/g, "").slice(0, 13);
         var formatted = digitsOnly.replace(/(\d{3})(?=\d)/g, "$1 ");
 
         inquiryPhoneNumberInput.value = formatted;
@@ -2374,6 +2336,7 @@
         validateInquiryForm(false);
         hideInquiryCheck(inquiryPhoneNumberInput);
         updateInquiryMessengerVisibility();
+        resetInquirySubmitLock();
       });
       inquiryPhoneNumberInput.addEventListener("blur", function(){
         checkInquiryField(inquiryPhoneNumberInput, isInquiryPhoneFilledAndValid());
@@ -2412,40 +2375,46 @@
       var viber = !!(inquiryViberCheck && inquiryViberCheck.checked);
       var telegram = !!(inquiryTelegramCheck && inquiryTelegramCheck.checked);
 
+      // Only called once the server has answered {status:"ok"} — the inquiry is really in the sheet.
       function markAsSent(){
         inquiryAlreadySent = true;
         inquirySubmitBtn.disabled = true;
         inquirySubmitBtn.classList.remove("sending", "loading", "error");
-        var lang2 = document.documentElement.getAttribute("lang") || "en";
-        inquirySubmitBtn.textContent = (TRANSLATIONS[lang2] && TRANSLATIONS[lang2].inquiry_sent_btn) || "Sent ✓";
-        if (inquiryStatus){ inquiryStatus.classList.add("is-shown"); }
-        if (inquirySendAgainNotice){ inquirySendAgainNotice.classList.add("visible"); }
+        inquirySubmitBtn.textContent = inquiryErrorText("inquiry_sent_btn") || "Sent ✓";
+        showInquirySuccess(true);
         playInquirySendSuccessSound();
         sendVisitBeacon("inquiry_sent");
       }
 
-      function sendByEmailInstead(){
-        var subject = "New project inquiry from " + name;
-        var body =
+      // Not saved (no connection, server error, no answer): no success message — the button comes back,
+      // and the error line offers to send the same text by e-mail instead (only if the visitor clicks it).
+      inquiryMailtoHref =
+        "mailto:s.i.pauchak@gmail.com" +
+        "?subject=" + encodeURIComponent("New project inquiry from " + name) +
+        "&body=" + encodeURIComponent(
           "Name: " + name + "\n" +
           "Email: " + email + "\n" +
           (phone ? "Phone: " + phone + "\n" : "") +
           (whatsapp ? "WhatsApp: yes\n" : "") +
           (viber ? "Viber: yes\n" : "") +
           (telegram ? "Telegram: yes\n" : "") +
-          "\n" + message;
-        window.location.href =
-          "mailto:s.i.pauchak@gmail.com" +
-          "?subject=" + encodeURIComponent(subject) +
-          "&body=" + encodeURIComponent(body);
-        markAsSent();
+          "\n" + message);
+
+      function markAsFailed(){
+        inquirySubmitBtn.classList.remove("sending", "loading");
+        inquirySubmitBtn.disabled = false;
+        inquirySubmitBtn.textContent = inquiryErrorText("inquiry_submit");
+        inquirySendFailed = true;
+        showInquirySendError();
+        playInquiryErrorSound();
       }
 
       playCtaClickSound();
+      showInquirySuccess(false);
 
       if (WEBWORKS_SCRIPT_URL.indexOf("REPLACE_WITH") !== -1){
-        // Script not deployed yet — mailto still works right now.
-        sendByEmailInstead();
+        // Backend not configured: say so honestly and offer the e-mail link.
+        markAsFailed();
         return;
       }
 
@@ -2464,19 +2433,23 @@
       inquirySubmitBtn.classList.add("sending", "loading");
       inquirySubmitBtn.textContent = inquiryErrorText("inquiry_sending") || "Sending...";
 
-      fetch(WEBWORKS_SCRIPT_URL, { method: "POST", body: formData })
-        .then(function(){
-          markAsSent();
+      // No answer within 25 s counts as a failure (a slow first start of Apps Script takes a few seconds).
+      var aborter = window.AbortController ? new AbortController() : null;
+      var timer = setTimeout(function(){ if (aborter) aborter.abort(); }, 25000);
+
+      fetch(WEBWORKS_SCRIPT_URL, { method: "POST", body: formData, signal: aborter ? aborter.signal : undefined })
+        .then(function(res){
+          if (!res.ok) throw new Error("HTTP " + res.status);
+          return res.json();
+        })
+        .then(function(answer){
+          clearTimeout(timer);
+          if (answer && answer.status === "ok"){ markAsSent(); }
+          else { markAsFailed(); }
         })
         .catch(function(){
-          inquirySubmitBtn.classList.remove("sending", "loading");
-          inquirySubmitBtn.classList.add("error");
-          setTimeout(function(){
-            inquirySubmitBtn.classList.remove("error");
-            inquirySubmitBtn.disabled = false;
-            inquirySubmitBtn.textContent = inquiryErrorText("inquiry_submit");
-            sendByEmailInstead();
-          }, 1200);
+          clearTimeout(timer);
+          markAsFailed();
         });
     });
   }
@@ -2544,7 +2517,7 @@
   // items, the country picker and its options, the case-study / demo
   // fold-out buttons, contact links, the demo form button, footer links…
   // Capture phase, so handlers that stopPropagation() (Share) still count.
-  var OWN_SOUND = ".lang-switch button, .cta-btn, .nav-links a, #copyLinkBtn";
+  var OWN_SOUND = ".lang-switch button, .lang-switch a, .cta-btn, .nav-links a, #copyLinkBtn";
   document.addEventListener("click", function(e){
     var el = e.target && e.target.closest ? e.target.closest("button, a, summary, .country-option, [role='button']") : null;
     if (!el || el.matches(OWN_SOUND)) return;
@@ -2559,6 +2532,8 @@
     else if (t.tagName === "SELECT"){ playNavClickSound(); }
   }, true);
 
+  // "Share" / "Copy link" always give the root address, which opens the English page (owner's rule:
+  // a shared link opens in English, the recipient picks their own language).
   var SITE_URL = "https://vpauk81.github.io/WEBWORKS/";
 
   var copyLinkBtn = document.getElementById("copyLinkBtn");
@@ -2674,12 +2649,7 @@
     var card = document.getElementById(id);
     if (!card || card.tagName !== "DETAILS") return;
     card.open = true;
-    var offset = 12;
-    var header = document.querySelector("header");
-    if (header){
-      var pos = window.getComputedStyle(header).position;
-      if (pos === "fixed" || pos === "sticky"){ offset += header.offsetHeight; }
-    }
+    var offset = 12 + stuckHeaderHeight();
     var top = card.getBoundingClientRect().top + window.pageYOffset - offset;
     window.scrollTo(0, Math.max(0, top));
   }
@@ -2695,13 +2665,21 @@
     window.addEventListener(evt, function(){ scrollToken++; }, { passive: true });   // the visitor took over
   });
   function headerOffset(){
-    var offset = 8;
+    return 8 + stuckHeaderHeight();
+  }
+  /* Height of the header that really stays on screen while scrolling (0 if it scrolls away with the page).
+     position:sticky does nothing when <body> is itself an overflow container (it has overflow-x:hidden),
+     so "sticky" in the CSS alone is not proof: scrolling to a section must not leave a blank gap the size
+     of a header that is not there. */
+  function stuckHeaderHeight(){
     var header = document.querySelector("header");
-    if (header){
-      var pos = window.getComputedStyle(header).position;
-      if (pos === "fixed" || pos === "sticky"){ offset += header.offsetHeight; }
-    }
-    return offset;
+    if (!header) return 0;
+    var pos = window.getComputedStyle(header).position;
+    if (pos === "fixed") return header.offsetHeight;
+    if (pos !== "sticky") return 0;
+    var cs = window.getComputedStyle(document.body);
+    var free = function(v){ return v === "visible" || v === "clip"; };
+    return (free(cs.overflowX) && free(cs.overflowY)) ? header.offsetHeight : 0;
   }
   function scrollGoal(target){
     return target ? Math.max(0, target.getBoundingClientRect().top + window.pageYOffset - headerOffset()) : 0;
@@ -2751,6 +2729,36 @@
     window.addEventListener(evt, function(){ userScrolled = true; }, { once: true, passive: true });
   });
   window.addEventListener("load", function(){ if (!userScrolled){ openCardFromHash(); } });
+
+  /* Arrived from the language switcher: open the same sections and return to the same place
+     (the same section, the same share of its height — texts differ in length between languages). */
+  if (langSwitchRestore && !location.hash){
+    (function(place){
+      (place.open || []).forEach(function(id){
+        var el = document.getElementById(id);
+        if (!el) return;
+        if (el.tagName === "DETAILS"){ el.open = true; } else { openFoldFor(id); }
+      });
+      function goal(){
+        if (!place.sec) return 0;
+        var t = place.sec === "__footer" ? document.querySelector("footer") : document.getElementById(place.sec);
+        if (!t) return 0;
+        var r = t.getBoundingClientRect();
+        return Math.max(0, r.top + window.pageYOffset - headerOffset() + (place.ratio || 0) * r.height);
+      }
+      // instant jump: the page has scroll-behavior:smooth, which would visibly sweep through all sections
+      function jump(y){ try { window.scrollTo({ top: y, left: 0, behavior: "instant" }); } catch (e) { window.scrollTo(0, y); } }
+      var token = ++scrollToken;
+      jump(goal());
+      [150, 500, 1100, 2000].forEach(function(ms){
+        setTimeout(function(){
+          if (token !== scrollToken) return;                 // the visitor already scrolled on their own
+          var g = goal();
+          if (Math.abs(g - window.pageYOffset) > 3){ jump(g); }
+        }, ms);
+      });
+    })(langSwitchRestore);
+  }
 
 
   /* ========================================================
@@ -2997,7 +3005,7 @@
     if (!v) return;
     function attach(){
       v.setAttribute("data-near", "1");
-      var p = v.getAttribute("data-poster") || ("images/video-poster-" + (v.getAttribute("data-key") || "en") + ".jpg?v=4");
+      var p = v.getAttribute("data-poster") || (ASSET_BASE + "images/video-poster-" + (v.getAttribute("data-key") || "en") + ".jpg?v=4");
       v.setAttribute("poster", p);
     }
     if (!("IntersectionObserver" in window)){ attach(); return; }
@@ -3068,8 +3076,11 @@
       var m = Math.floor(t / 60), s = Math.floor(t % 60);
       return m + ":" + (s < 10 ? "0" : "") + s;
     }
+    var timeBox = document.getElementById("vbTime");
     function paint(){
       var d = v.duration;
+      // the time is shown only once the video's length is known (no "0:00 / --:--" placeholder)
+      if (timeBox){ timeBox.hidden = !(isFinite(d) && d > 0); }
       cur.textContent = fmt(v.currentTime);
       dur.textContent = fmt(d);
       if (!dragging && isFinite(d) && d > 0){ seek.value = Math.round(v.currentTime / d * 1000); }

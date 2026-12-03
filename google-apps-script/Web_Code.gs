@@ -11,7 +11,11 @@
 // https://docs.google.com/spreadsheets/d/ЭТОТ_ID/edit)
 const SPREADSHEET_ID = "1bF083S-JgnAWPtx_3f3_PAqDJgmBEAv5nFoEAeXHHhI";
 const SHEET_NAME = "Заявки";
-const OWNER_EMAIL = "s.i.pauchak@gmail.com";
+// Адрес владельца теперь берётся функцией getOwnerEmail_() (см. ниже): сначала из Свойства скрипта
+// OWNER_EMAIL, затем из этой константы, затем из аккаунта, от имени которого работает скрипт.
+// ПОСЛЕ того как вы добавите OWNER_EMAIL в Свойства скрипта и убедитесь, что уведомления приходят,
+// можно заменить значение справа на "" — и адрес исчезнет из файла.
+const LEGACY_OWNER_EMAIL ="s.i.pauchak@gmail.com";
 
 // Имя отправителя, которое видит клиент в почте, вместо голого
 // адреса s.i.pauchak@gmail.com — сам адрес не меняется (письма всё
@@ -44,15 +48,11 @@ function doGet(e) {
 
   const action = e.parameter.action;
 
-  if (action === "stats") {
-    return getStats(e);
-  }
-
-  // Открыть <адрес веб-приложения>?action=setup — сразу создаст/обновит
-  // столбцы листа Visits (в т.ч. "Просмотр видео"), не дожидаясь визита
-  if (action === "setup") {
-    setupVisitsSheet();
-    return ContentService.createTextOutput("Visits: столбцы обновлены · код Web_Code от 12.11.2026 (Дата/время, Вход / выход, ДИАГНОСТИКА)");
+  // Публичных служебных действий нет. Статистику владелец смотрит на закрытом листе "Дашборд"
+  // (он обновляется сам), а столбцы листа Visits при необходимости обновляются вручную из редактора:
+  // выбрать функцию setupVisitsSheet → ▶ Выполнить. Прежние ?action=stats и ?action=setup отключены.
+  if (action === "stats" || action === "setup") {
+    return jsonResponse_({ status: "error", message: "unavailable" });
   }
 
   return ContentService.createTextOutput("OK");
@@ -62,20 +62,35 @@ function doGet(e) {
 function doPost(e) {
   try {
 
-    const data = JSON.parse(e.parameter.data);
+    // Тело запроса: поле "data" (JSON-строка) — как отправляет js/script.js
+    const raw = e && e.parameter ? e.parameter.data : undefined;
+    if (typeof raw !== "string" || raw.length === 0) return jsonResponse_({ status: "error", code: "bad_request" });
+    if (raw.length > MAX_REQUEST_CHARS) return jsonResponse_({ status: "error", code: "too_large" });
+
+    let data;
+    try {
+      data = JSON.parse(raw);
+    } catch (parseErr) {
+      return jsonResponse_({ status: "error", code: "bad_request" });
+    }
+    if (!data || typeof data !== "object" || Array.isArray(data)) {
+      return jsonResponse_({ status: "error", code: "bad_request" });
+    }
 
     // "Маячок" визита — отдельная, гораздо более лёгкая ветка.
     // Не трогает счётчик заявок, не шлёт письма, просто
     // дописывает строку на лист "Visits" и обновляет Дашборд.
     if (data.type === "visit") {
 
+      // Грубая защита от наводнения лист Visits: больше MAX_VISIT_BEACONS_PER_HOUR в час не записываем
+      // (обычный трафик — единицы в час). Ответ тот же "ok", чтобы сайт ничего не заметил.
+      if (visitFloodExceeded_()) return jsonResponse_({ status: "ok" });
+
       // Заход с компьютера владельца (127.0.0.1 / localhost) — не тест-мусор, а строка "ДИАГНОСТИКА"
       data.diagnostic = isLocalDiagnostic_(data);
       if (data.diagnostic || !isTestVisit(data.pageUrl, data.userAgent)) logVisit(data);
 
-      return ContentService
-        .createTextOutput(JSON.stringify({ status: "ok" }))
-        .setMimeType(ContentService.MimeType.JSON);
+      return jsonResponse_({ status: "ok" });
 
     }
 
@@ -83,11 +98,46 @@ function doPost(e) {
 
   } catch (err) {
 
-    return ContentService
-      .createTextOutput(JSON.stringify({ status: "error", message: err.toString() }))
-      .setMimeType(ContentService.MimeType.JSON);
+    // Подробности — только в журнал скрипта (видит владелец), посетителю — общий ответ
+    console.error("doPost: " + err);
+    return jsonResponse_({ status: "error", code: "server_error" });
 
   }
+}
+
+// ==========================================================
+// ОБЩИЕ ПОМОЩНИКИ: ответы, ключ статистики, адрес владельца, защита ячеек
+// ==========================================================
+
+function jsonResponse_(obj) {
+  return ContentService
+    .createTextOutput(JSON.stringify(obj))
+    .setMimeType(ContentService.MimeType.JSON);
+}
+
+// Адрес владельца: 1) Свойство скрипта OWNER_EMAIL (основной источник); 2) LEGACY_OWNER_EMAIL (временный резерв,
+// пока он есть в файле); 3) аккаунт, от имени которого выполняется скрипт (работает при "Выполнять от моего имени").
+// Адрес для писем клиентам и уведомлений всегда берётся ЗДЕСЬ, а не из данных формы.
+// Не нашли ни одного корректного адреса — пишем это в журнал скрипта и возвращаем "".
+function getOwnerEmail_() {
+  const candidates = [
+    PropertiesService.getScriptProperties().getProperty("OWNER_EMAIL"),
+    LEGACY_OWNER_EMAIL,
+    (function(){ try { return Session.getEffectiveUser().getEmail(); } catch (e) { return ""; } })()
+  ];
+  for (let i = 0; i < candidates.length; i++) {
+    const c = String(candidates[i] || "").trim();
+    if (c && isValidEmail_(c)) return c;
+  }
+  console.error("getOwnerEmail_: не удалось определить адрес владельца — задайте OWNER_EMAIL в Свойствах скрипта");
+  return "";
+}
+
+// Значение, начинающееся с = + - @ (или табуляции / переноса), Google Таблицы считают формулой.
+// Ведущий апостроф делает его обычным текстом (сам апостроф в ячейке не виден).
+function safeCell_(value) {
+  const s = String(value === undefined || value === null ? "" : value);
+  return /^[=+\-@\t\r]/.test(s) ? "'" + s : s;
 }
 
 // ==========================================================
@@ -248,81 +298,384 @@ function safeSendEmail(mailOptions, sheet, row, context) {
 
 }
 
-function handleInquiry(data) {
+// ----------------------------------------------------------
+// ПРОВЕРКА ЗАЯВКИ (то, что сайт проверяет у посетителя, сервер проверяет ещё раз —
+// запрос можно отправить и в обход формы)
+// Правила формы на сайте: имя ≥ 2 символов, корректный e-mail, сообщение ≥ 20 символов,
+// телефон необязателен. Сервер мягче по минимуму (сообщение ≥ 10), чтобы не отклонить
+// заявку, которую форма сочла правильной, и жёстко по максимумам.
+// ----------------------------------------------------------
+const MAX_REQUEST_CHARS = 40000;   // с запасом: сообщение 10000 символов в JSON может занять до ~20000 (переносы строк, кавычки)
+const LIMITS = { nameMin: 2, nameMax: 100, emailMax: 254, phoneMax: 30, messageMin: 10, messageMax: 10000 };
+const ALLOWED_LANGS = ["en", "pl", "de", "fr", "it", "es", "ru"];
 
-  const sheet = SpreadsheetApp
-    .openById(SPREADSHEET_ID)
-    .getSheetByName(SHEET_NAME);
+// Ограничение частоты (см. reserveInquiry_). Подберите под свой поток заявок.
+const RATE = {
+  perEmailPerHour: 3,        // с одного e-mail
+  globalPerHour: 15,         // всего заявок в час
+  globalPerDay: 40,          // всего заявок в сутки (суточный лимит Gmail для обычного аккаунта ≈ 100 писем, а на заявку уходит 2)
+  dupTtlSeconds: 21600,      // одинаковая заявка в течение 6 часов — повтор (не создаётся заново)
+  pendingTtlSeconds: 120     // пока заявка ещё записывается: отметка "в обработке" живёт столько (потом её заменяет номер заявки)
+};
+const MAX_VISIT_BEACONS_PER_HOUR = 3000;
 
-  ensureHeaderRow(sheet);
-  setupStatusDropdown(sheet);
+const EMAIL_RE = /^[A-Za-z0-9_][A-Za-z0-9._%+\-'!#$&*\/=?^`{|}~]{0,63}@(?:[A-Za-z0-9](?:[A-Za-z0-9\-]{0,61}[A-Za-z0-9])?\.)+[A-Za-z]{2,63}$/;
 
-  const orderID = nextOrderId();
+function isValidEmail_(value) {
+  const s = String(value || "");
+  if (s.length > LIMITS.emailMax || s.indexOf("..") !== -1) return false;
+  const local = s.split("@")[0];
+  if (/\.$/.test(local)) return false;
+  return EMAIL_RE.test(s);
+}
 
-  const createdLabel = Utilities.formatDate(new Date(), APP_TIMEZONE, "dd.MM.yyyy HH:mm");
+// Строка без управляющих символов; в однострочных полях переносы и серии пробелов -> один пробел
+function cleanLine_(value) {
+  return String(value === undefined || value === null ? "" : value)
+    .replace(new RegExp("[\\u0000-\\u001F\\u007F" + String.fromCharCode(8232, 8233) + "]+", "g"), " ").replace(/\s+/g, " ").trim();
+}
+function cleanText_(value) {
+  return String(value === undefined || value === null ? "" : value)
+    .replace(/\r\n?/g, "\n").replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g, "").trim();
+}
 
-  sheet.appendRow([
-    orderID,
-    STATUS_LANG.ru.new,
-    "…",
-    createdLabel,
-    data.language || "",
-    data.name || "",
-    data.email || "",
-    forceText(data.phone),
-    data.whatsapp ? "✔" : "",
-    data.viber ? "✔" : "",
-    data.telegram ? "✔" : "",
-    previewText(data.message),
-    "" // Ссылка для клиента — пустая, заполняю сам вручную при желании
-  ]);
+// -> { ok: true, v: {name,email,phone,whatsapp,viber,telegram,message,language} } | { ok: false, code }
+function validateInquiry_(data) {
 
-  const row = sheet.getLastRow();
-
-  attachDescriptionNote(sheet, row, data.message);
-  colorRow(sheet, row);
-
-  // Письмо клиенту — "спасибо, получил заявку". safeSendEmail сама
-  // пишет в столбец C метку времени + ✅ или причину ошибки.
-  if (data.email) {
-    // на языке, на котором клиент смотрел сайт
-    const T = STATUS_LANG[data.language] || STATUS_LANG.ru;
-    safeSendEmail({
-      to: data.email,
-      replyTo: OWNER_EMAIL,
-      subject: T.thanksSubject + " — WEBWORKS",
-      body:
-        T.greeting + (data.name ? ", " + data.name : "") + (T.greetingEnd || "!") + "\n\n" +
-        T.thanksBody.replace("{id}", orderID) + "\n\n" +
-        T.regards + "\nWEBWORKS"
-    }, sheet, row, "письмо клиенту");
-  } else {
-    sheet.getRange(row, COL_CLIENT_EMAIL).setValue("—");
+  // значения должны быть строками (или булевыми для галочек) — объекты/массивы/числа отклоняем
+  const textFields = ["name", "email", "phone", "message", "language"];
+  for (let i = 0; i < textFields.length; i++) {
+    const f = data[textFields[i]];
+    if (f !== undefined && f !== null && typeof f !== "string") return { ok: false, code: "bad_field_" + textFields[i] };
   }
 
-  // Письмо владельцу — уведомление о новой заявке (не критично, если
-  // не дойдёт: строка в таблице уже сохранена как основная запись).
-  safeSendEmail({
-    to: OWNER_EMAIL,
-    subject: "WEBWORKS — новая заявка " + orderID + " от " + (data.name || "без имени"),
-    body:
-      "Заявка: " + orderID + "\n" +
-      "Имя: " + (data.name || "") + "\n" +
-      "Email: " + (data.email || "") + "\n" +
-      "Телефон: " + (data.phone || "—") + "\n" +
-      "WhatsApp: " + (data.whatsapp ? "да" : "нет") + "\n" +
-      "Viber: " + (data.viber ? "да" : "нет") + "\n" +
-      "Telegram: " + (data.telegram ? "да" : "нет") + "\n" +
-      "Язык сайта: " + (data.language || "") + "\n\n" +
-      (data.message || "")
-  }, null, null);
+  const name = cleanLine_(data.name);
+  const email = cleanLine_(data.email);
+  const phone = cleanLine_(data.phone);
+  const message = cleanText_(data.message);
 
-  updateDashboard();
+  if (name.length < LIMITS.nameMin) return { ok: false, code: "name_required" };
+  if (name.length > LIMITS.nameMax) return { ok: false, code: "name_too_long" };
 
-  return ContentService
-    .createTextOutput(JSON.stringify({ status: "ok", orderID: orderID }))
-    .setMimeType(ContentService.MimeType.JSON);
+  if (!email) return { ok: false, code: "email_required" };
+  if (email.length > LIMITS.emailMax) return { ok: false, code: "email_too_long" };
+  if (!isValidEmail_(email)) return { ok: false, code: "email_invalid" };
 
+  if (phone) {
+    const digits = phone.replace(/\D/g, "").length;
+    if (phone.length > LIMITS.phoneMax) return { ok: false, code: "phone_too_long" };
+    if (!/^[+0-9 ()\-.]+$/.test(phone) || digits < 5 || digits > 20) return { ok: false, code: "phone_invalid" };
+  }
+
+  if (message.length < LIMITS.messageMin) return { ok: false, code: "message_required" };
+  if (message.length > LIMITS.messageMax) return { ok: false, code: "message_too_long" };
+
+  const lang = cleanLine_(data.language).toLowerCase();
+
+  return {
+    ok: true,
+    v: {
+      name: name, email: email, phone: phone, message: message,
+      whatsapp: data.whatsapp === true, viber: data.viber === true, telegram: data.telegram === true,
+      language: ALLOWED_LANGS.indexOf(lang) !== -1 ? lang : "en"
+    }
+  };
+}
+
+function phoneDigits_(phone) {
+  return String(phone || "").replace(/\D/g, "");
+}
+
+function sha256Hex_(text) {
+  return Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, String(text), Utilities.Charset.UTF_8)
+    .map(function(b){ return ("0" + ((b < 0 ? b + 256 : b)).toString(16)).slice(-2); }).join("");
+}
+
+// Кэш и свойства нужны только для лимитов и защиты от повторов. Их временный сбой НЕ должен лишать посетителя
+// возможности отправить заявку: ошибка пишется в журнал, а соответствующая защита на этот раз пропускается.
+function cacheGet_(cache, key) {
+  try { return cache ? cache.get(key) : null; } catch (e) { console.error("CacheService.get: " + e); return null; }
+}
+function cachePut_(cache, key, value, ttl) {
+  try { if (!cache) return false; cache.put(key, value, ttl); return true; } catch (e) { console.error("CacheService.put: " + e); return false; }
+}
+function cacheRemove_(cache, key) {
+  try { if (cache) cache.remove(key); } catch (e) { console.error("CacheService.remove: " + e); }
+}
+function getCacheSafe_() {
+  try { return CacheService.getScriptCache(); } catch (e) { console.error("CacheService: " + e); return null; }
+}
+function getPropsSafe_() {
+  try { return PropertiesService.getScriptProperties(); } catch (e) { console.error("PropertiesService: " + e); return null; }
+}
+
+// Ограничение частоты и защита от повторов. Всё внутри блокировки скрипта (две заявки одновременно не обойдут счётчики).
+// Возвращает:
+//   { ok:true, dupKey, ... }                    — заявку можно обрабатывать (в slot запомнено, что именно было засчитано);
+//   { ok:false, code:"duplicate", orderID }     — такая же заявка уже принята (есть её номер);
+//   { ok:false, code:"in_progress" }            — такая же заявка прямо сейчас ещё записывается (не "успех": результат пока неизвестен);
+//   { ok:false, code:"rate_limited" | "busy" }  — превышен лимит / не дождались блокировки.
+// Ограничения: у Apps Script нет IP-адреса посетителя, поэтому считаются e-mail и общий поток; CacheService —
+// «лучшее из возможного» (кэш может быть очищен Google раньше срока, тогда счётчик начнётся заново).
+function reserveInquiry_(v) {
+
+  const cache = getCacheSafe_();
+  const props = getPropsSafe_();
+
+  let lock;
+  try {
+    lock = LockService.getScriptLock();
+    lock.waitLock(15000);
+  } catch (e) {
+    return { ok: false, code: "busy" };
+  }
+
+  try {
+
+    // Отпечаток повторной заявки: e-mail + телефон (только цифры) + текст — одним хэшем, сами данные в кэш не попадают.
+    // Изменился телефон — это уже другая заявка. Один и тот же способ при создании и при проверке.
+    const dupKey = "dup_" + sha256Hex_(v.email.toLowerCase() + "|" + phoneDigits_(v.phone) + "|" + v.message);
+    const seen = cacheGet_(cache, dupKey);
+    if (seen === "pending") return { ok: false, code: "in_progress" };
+    if (seen) return { ok: false, code: "duplicate", orderID: seen };
+
+    const emailKey = "em_" + sha256Hex_(v.email.toLowerCase());
+    const hourKey = "gl_h_" + Utilities.formatDate(new Date(), "UTC", "yyyyMMddHH");
+    const dayStamp = Utilities.formatDate(new Date(), "UTC", "yyyyMMdd");
+
+    const emailCount = Number(cacheGet_(cache, emailKey) || 0);
+    const hourCount = Number(cacheGet_(cache, hourKey) || 0);
+
+    let dayCount = 0;
+    try {
+      const dayRaw = String((props && props.getProperty("RL_DAY")) || "");   // "yyyyMMdd:счётчик"
+      const dayParts = dayRaw.split(":");
+      dayCount = dayParts[0] === dayStamp ? Number(dayParts[1] || 0) : 0;
+    } catch (e) {
+      console.error("PropertiesService.getProperty(RL_DAY): " + e);
+    }
+
+    if (emailCount >= RATE.perEmailPerHour || hourCount >= RATE.globalPerHour || dayCount >= RATE.globalPerDay) {
+      return { ok: false, code: "rate_limited" };
+    }
+
+    // Запоминаем, что именно удалось засчитать — именно это вернётся назад, если заявку сохранить не получится
+    const slot = { ok: true, dupKey: dupKey, emailKey: emailKey, hourKey: hourKey, dayStamp: dayStamp,
+                   countedEmail: false, countedHour: false, countedDay: false };
+
+    slot.countedEmail = cachePut_(cache, emailKey, String(emailCount + 1), 3600);
+    slot.countedHour = cachePut_(cache, hourKey, String(hourCount + 1), 3600);
+    try {
+      if (props) { props.setProperty("RL_DAY", dayStamp + ":" + (dayCount + 1)); slot.countedDay = true; }
+    } catch (e) {
+      console.error("PropertiesService.setProperty(RL_DAY): " + e);
+    }
+
+    // "Записывается": всего пара минут. Полный срок (6 часов) ставится только после того, как строка сохранена
+    // (в handleInquiry, вместе с номером заявки) — зависшая или оборванная обработка не блокирует повтор надолго.
+    cachePut_(cache, dupKey, "pending", RATE.pendingTtlSeconds);
+
+    return slot;
+
+  } finally {
+    try { lock.releaseLock(); } catch (e) { console.error("releaseLock: " + e); }
+  }
+}
+
+// Заявку сохранить НЕ удалось (ошибка до записи строки): возвращаем засчитанные лимиты и снимаем отметку повтора,
+// чтобы временный сбой Google не расходовал лимиты клиента (3 в час / 15 в час / 40 в сутки).
+// Вызывается только если строка не записана; в этом случае ни одно письмо не отправлялось, поэтому злоупотребить возвратом нельзя.
+function releaseInquiry_(slot) {
+
+  let lock = null;
+  let locked = false;
+  try {
+    lock = LockService.getScriptLock();
+    lock.waitLock(10000);
+    locked = true;
+  } catch (e) {
+    // без блокировки — всё равно возвращаем (лучше небольшая неточность, чем потерянный клиент)
+  }
+
+  try {
+
+    const cache = getCacheSafe_();
+    const props = getPropsSafe_();
+
+    if (slot.countedEmail) {
+      const n = Number(cacheGet_(cache, slot.emailKey) || 0);
+      if (n > 0) cachePut_(cache, slot.emailKey, String(n - 1), 3600);
+    }
+    if (slot.countedHour) {
+      const n = Number(cacheGet_(cache, slot.hourKey) || 0);
+      if (n > 0) cachePut_(cache, slot.hourKey, String(n - 1), 3600);
+    }
+    if (slot.countedDay && props) {
+      try {
+        const parts = String(props.getProperty("RL_DAY") || "").split(":");
+        const n = Number(parts[1] || 0);
+        if (parts[0] === slot.dayStamp && n > 0) props.setProperty("RL_DAY", slot.dayStamp + ":" + (n - 1));
+      } catch (e) {
+        console.error("releaseInquiry_ RL_DAY: " + e);
+      }
+    }
+
+    cacheRemove_(cache, slot.dupKey);
+
+  } finally {
+    if (locked) { try { lock.releaseLock(); } catch (e) { console.error("releaseLock: " + e); } }
+  }
+}
+
+// Грубое ограничение потока "маячков" визитов (без блокировки: точность тут не нужна)
+function visitFloodExceeded_() {
+  try {
+    const cache = CacheService.getScriptCache();
+    const key = "vb_" + Utilities.formatDate(new Date(), "UTC", "yyyyMMddHH");
+    const n = Number(cache.get(key) || 0) + 1;
+    cache.put(key, String(n), 3600);
+    return n > MAX_VISIT_BEACONS_PER_HOUR;
+  } catch (e) {
+    return false;
+  }
+}
+
+function handleInquiry(data) {
+
+  // 1. Проверка данных
+  const checked = validateInquiry_(data);
+  if (!checked.ok) return jsonResponse_({ status: "error", code: checked.code });
+  const v = checked.v;
+
+  // 2. Повтор / ограничение частоты
+  const slot = reserveInquiry_(v);
+  if (!slot.ok) {
+    // Та же заявка уже ПРИНЯТА (двойная отправка, повтор после обрыва; в кэше есть её номер) — для сайта это успех,
+    // строка не дублируется. Если такая заявка ещё только записывается ("in_progress"), результат пока неизвестен —
+    // честная ошибка, а не ложный успех (сайт предложит отправить письмом).
+    if (slot.code === "duplicate") return jsonResponse_({ status: "ok", orderID: slot.orderID });
+    return jsonResponse_({ status: "error", code: slot.code });
+  }
+
+  // saved = строка заявки УЖЕ записана в таблицу. Всё, что случилось до этого момента, — "заявка не принята"
+  // (отметку повтора снимаем, можно отправить снова). Всё после — заявка принята, при любых сбоях дальше
+  // посетитель получает успех, а сбой идёт только в журнал скрипта.
+  let saved = false;
+  let orderID = "";
+
+  try {
+
+    const sheet = SpreadsheetApp
+      .openById(SPREADSHEET_ID)
+      .getSheetByName(SHEET_NAME);
+
+    ensureHeaderRow(sheet);
+    setupStatusDropdown(sheet);
+
+    orderID = nextOrderId();
+
+    const createdLabel = Utilities.formatDate(new Date(), APP_TIMEZONE, "dd.MM.yyyy HH:mm");
+
+    sheet.appendRow([
+      orderID,
+      STATUS_LANG.ru.new,
+      "…",
+      createdLabel,
+      v.language,
+      safeCell_(v.name),
+      safeCell_(v.email),
+      forceText(v.phone),
+      v.whatsapp ? "✔" : "",
+      v.viber ? "✔" : "",
+      v.telegram ? "✔" : "",
+      previewText(v.message),
+      "" // Ссылка для клиента — пустая, заполняю сам вручную при желании
+    ]);
+
+    // ---- С этой строки заявка принята ----
+    saved = true;
+
+    // повторная отправка той же заявки теперь получит этот же orderID
+    runStep_("отметка повтора", function(){ CacheService.getScriptCache().put(slot.dupKey, orderID, RATE.dupTtlSeconds); });
+
+    // каждый следующий шаг независим: сбой одного не отменяет остальные и не превращает успех в ошибку
+    let row = 0;
+    runStep_("номер строки", function(){ row = sheet.getLastRow(); });
+    runStep_("примечание", function(){ attachDescriptionNote(sheet, row, v.message); });
+    runStep_("цвет строки", function(){ colorRow(sheet, row); });
+
+    let ownerEmail = "";
+    runStep_("адрес владельца", function(){ ownerEmail = getOwnerEmail_(); });
+
+    // Письмо клиенту — "спасибо, получил заявку". Только на e-mail, прошедший проверку выше.
+    // safeSendEmail сама пишет в столбец C метку времени + ✅ или причину ошибки.
+    runStep_("письмо клиенту", function(){
+      // на языке, на котором клиент смотрел сайт
+      const T = STATUS_LANG[v.language] || STATUS_LANG.ru;
+      // имя в приветствии — только если оно похоже на имя (буквы, пробел, точка, апостроф, дефис)
+      const greetName = /^[\p{L}\p{M}][\p{L}\p{M} .'’\-]{0,99}$/u.test(v.name) ? v.name : "";
+      const clientMail = {
+        to: v.email,
+        subject: T.thanksSubject + " — WEBWORKS",
+        body:
+          T.greeting + (greetName ? ", " + greetName : "") + (T.greetingEnd || "!") + "\n\n" +
+          T.thanksBody.replace("{id}", orderID) + "\n\n" +
+          T.regards + "\nWEBWORKS"
+      };
+      if (ownerEmail) clientMail.replyTo = ownerEmail;
+      safeSendEmail(clientMail, sheet, row, "письмо клиенту");
+    });
+
+    // Письмо владельцу — уведомление о новой заявке (не критично, если
+    // не дойдёт: строка в таблице уже сохранена как основная запись).
+    runStep_("письмо владельцу", function(){
+      if (!ownerEmail) {
+        console.error("handleInquiry: адрес владельца не найден — уведомление не отправлено (задайте OWNER_EMAIL в Свойствах скрипта)");
+        return;
+      }
+      safeSendEmail({
+        to: ownerEmail,
+        subject: "WEBWORKS — новая заявка " + orderID + " от " + v.name,
+        body:
+          "Заявка: " + orderID + "\n" +
+          "Имя: " + v.name + "\n" +
+          "Email: " + v.email + "\n" +
+          "Телефон: " + (v.phone || "—") + "\n" +
+          "WhatsApp: " + (v.whatsapp ? "да" : "нет") + "\n" +
+          "Viber: " + (v.viber ? "да" : "нет") + "\n" +
+          "Telegram: " + (v.telegram ? "да" : "нет") + "\n" +
+          "Язык сайта: " + v.language + "\n\n" +
+          v.message
+      }, null, null);
+    });
+
+    runStep_("обновление Дашборда", function(){ updateDashboard(); });
+
+    return jsonResponse_({ status: "ok", orderID: orderID });
+
+  } catch (err) {
+
+    if (saved) {
+      // не должно произойти (все шаги после записи защищены), но если произошло — заявка в таблице, клиенту успех
+      console.error("handleInquiry: сбой после сохранения заявки " + orderID + ": " + err);
+      return jsonResponse_({ status: "ok", orderID: orderID });
+    }
+
+    // Заявка не записана — снимаем отметку "повтор" и возвращаем засчитанные лимиты, чтобы посетитель мог отправить её ещё раз
+    releaseInquiry_(slot);
+    throw err;
+
+  }
+
+}
+
+// Шаг после сохранения заявки: сбой пишется в журнал скрипта и не прерывает остальные шаги
+function runStep_(label, fn) {
+  try {
+    fn();
+  } catch (err) {
+    console.error("handleInquiry: шаг «" + label + "» не выполнен: " + err);
+  }
 }
 
 // ==========================================================
@@ -346,9 +699,9 @@ const STATUS_LANG = {
 
     hello: "Здравствуйте!",
     received: "Ваша заявка успешно получена.",
-    verify: "Мы начали проверку вашей заявки.",
+    verify: "Я начал проверку вашей заявки.",
     paymentText: "Ваш проект готов к оплате.",
-    workingText: "Мы приступили к разработке.",
+    workingText: "Я приступил к разработке.",
     readyText: "Ваш проект выполнен.",
     sentText: "Материалы по вашему проекту отправлены.",
     completedText: "Ваш проект полностью завершён.",
@@ -356,7 +709,7 @@ const STATUS_LANG = {
     order: "Номер заявки", orderWord: "Заявка", status: "Статус",
     progressLink: "Посмотреть текущий прогресс по вашему сайту:",
     thanksSubject: "Спасибо за заявку", greeting: "Здравствуйте", regards: "С уважением,",
-    thanksBody: "Я получил вашу заявку ({id}) и скоро свяжусь с вами."
+    thanksBody: "Я получил вашу заявку ({id}) и отвечу вам в течение 24 часов."
   },
 
   pl: {
@@ -366,9 +719,9 @@ const STATUS_LANG = {
 
     hello: "Dzień dobry!",
     received: "Twoje zgłoszenie zostało przyjęte.",
-    verify: "Rozpoczęliśmy weryfikację zgłoszenia.",
+    verify: "Rozpocząłem weryfikację Twojego zgłoszenia.",
     paymentText: "Twój projekt oczekuje na płatność.",
-    workingText: "Rozpoczęliśmy pracę nad projektem.",
+    workingText: "Rozpocząłem pracę nad Twoim projektem.",
     readyText: "Twój projekt jest gotowy.",
     sentText: "Materiały zostały wysłane.",
     completedText: "Projekt został zakończony.",
@@ -376,7 +729,7 @@ const STATUS_LANG = {
     order: "Numer zgłoszenia", orderWord: "Zgłoszenie", status: "Status",
     progressLink: "Zobacz aktualny postęp Twojej strony:",
     thanksSubject: "Dziękuję za zgłoszenie", greeting: "Dzień dobry", regards: "Z poważaniem,",
-    thanksBody: "Otrzymałem Twoje zgłoszenie ({id}) i wkrótce się skontaktuję."
+    thanksBody: "Otrzymałem Twoje zgłoszenie ({id}) i odpowiem w ciągu 24 godzin."
   },
 
   en: {
@@ -386,9 +739,9 @@ const STATUS_LANG = {
 
     hello: "Hello!",
     received: "Your inquiry has been received.",
-    verify: "We have started reviewing your inquiry.",
+    verify: "I have started reviewing your inquiry.",
     paymentText: "Your project is waiting for payment.",
-    workingText: "We have started working on your project.",
+    workingText: "I have started working on your project.",
     readyText: "Your project is ready.",
     sentText: "The files for your project have been sent.",
     completedText: "Your project has been completed.",
@@ -396,7 +749,7 @@ const STATUS_LANG = {
     order: "Inquiry number", orderWord: "Inquiry", status: "Status",
     progressLink: "See the current progress on your website:",
     thanksSubject: "Thank you for your inquiry", greeting: "Hello", regards: "Best regards,",
-    thanksBody: "I have received your inquiry ({id}) and will contact you soon."
+    thanksBody: "I have received your inquiry ({id}) and will reply within 24 hours."
   },
 
   de: {
@@ -406,9 +759,9 @@ const STATUS_LANG = {
 
     hello: "Hallo!",
     received: "Ihre Anfrage ist erfolgreich eingegangen.",
-    verify: "Wir haben mit der Prüfung Ihrer Anfrage begonnen.",
+    verify: "Ich habe mit der Prüfung Ihrer Anfrage begonnen.",
     paymentText: "Ihr Projekt wartet auf die Zahlung.",
-    workingText: "Wir haben mit der Entwicklung begonnen.",
+    workingText: "Ich habe mit der Entwicklung begonnen.",
     readyText: "Ihr Projekt ist fertig.",
     sentText: "Die Dateien zu Ihrem Projekt wurden versendet.",
     completedText: "Ihr Projekt ist vollständig abgeschlossen.",
@@ -416,7 +769,7 @@ const STATUS_LANG = {
     order: "Anfragenummer", orderWord: "Anfrage", status: "Status",
     progressLink: "Aktuellen Fortschritt Ihrer Website ansehen:",
     thanksSubject: "Vielen Dank für Ihre Anfrage", greeting: "Hallo", regards: "Mit freundlichen Grüßen",
-    thanksBody: "Ich habe Ihre Anfrage ({id}) erhalten und melde mich bald bei Ihnen."
+    thanksBody: "Ich habe Ihre Anfrage ({id}) erhalten und antworte innerhalb von 24 Stunden."
   },
 
   fr: {
@@ -426,9 +779,9 @@ const STATUS_LANG = {
 
     hello: "Bonjour !",
     received: "Votre demande a bien été reçue.",
-    verify: "Nous avons commencé à examiner votre demande.",
+    verify: "J'ai commencé à examiner votre demande.",
     paymentText: "Votre projet est en attente de paiement.",
-    workingText: "Nous avons commencé à travailler sur votre projet.",
+    workingText: "J'ai commencé à travailler sur votre projet.",
     readyText: "Votre projet est prêt.",
     sentText: "Les fichiers de votre projet ont été envoyés.",
     completedText: "Votre projet est entièrement terminé.",
@@ -436,7 +789,7 @@ const STATUS_LANG = {
     order: "Numéro de demande ", orderWord: "Demande", status: "Statut ",   // по-французски перед ":" пробел
     progressLink: "Voir l'avancement actuel de votre site :",
     thanksSubject: "Merci pour votre demande", greeting: "Bonjour", greetingEnd: " !", regards: "Cordialement,",
-    thanksBody: "J'ai bien reçu votre demande ({id}) et je vous contacte très bientôt."
+    thanksBody: "J'ai bien reçu votre demande ({id}) et je vous réponds sous 24 heures."
   },
 
   it: {
@@ -446,9 +799,9 @@ const STATUS_LANG = {
 
     hello: "Buongiorno!",
     received: "La tua richiesta è stata ricevuta.",
-    verify: "Abbiamo iniziato a esaminare la tua richiesta.",
+    verify: "Ho iniziato a esaminare la tua richiesta.",
     paymentText: "Il tuo progetto è in attesa di pagamento.",
-    workingText: "Abbiamo iniziato a lavorare al tuo progetto.",
+    workingText: "Ho iniziato a lavorare al tuo progetto.",
     readyText: "Il tuo progetto è pronto.",
     sentText: "I file del tuo progetto sono stati inviati.",
     completedText: "Il tuo progetto è completato.",
@@ -456,7 +809,7 @@ const STATUS_LANG = {
     order: "Numero richiesta", orderWord: "Richiesta", status: "Stato",
     progressLink: "Guarda l'avanzamento attuale del tuo sito:",
     thanksSubject: "Grazie per la tua richiesta", greeting: "Buongiorno", regards: "Cordiali saluti,",
-    thanksBody: "Ho ricevuto la tua richiesta ({id}) e ti contatterò presto."
+    thanksBody: "Ho ricevuto la tua richiesta ({id}) e ti rispondo entro 24 ore."
   },
 
   es: {
@@ -465,10 +818,10 @@ const STATUS_LANG = {
     completed: "✔️ Completada", cancelled: "❌ Cancelada",
 
     hello: "¡Hola!",
-    received: "Hemos recibido tu solicitud.",
-    verify: "Hemos empezado a revisar tu solicitud.",
+    received: "He recibido tu solicitud.",
+    verify: "He empezado a revisar tu solicitud.",
     paymentText: "Tu proyecto está pendiente de pago.",
-    workingText: "Hemos empezado a trabajar en tu proyecto.",
+    workingText: "He empezado a trabajar en tu proyecto.",
     readyText: "Tu proyecto está listo.",
     sentText: "Los archivos de tu proyecto se han enviado.",
     completedText: "Tu proyecto se ha completado.",
@@ -476,7 +829,7 @@ const STATUS_LANG = {
     order: "Número de solicitud", orderWord: "Solicitud", status: "Estado",
     progressLink: "Consulta el avance actual de tu sitio:",
     thanksSubject: "Gracias por tu solicitud", greeting: "¡Hola", regards: "Un saludo,",
-    thanksBody: "He recibido tu solicitud ({id}) y me pondré en contacto contigo pronto."
+    thanksBody: "He recibido tu solicitud ({id}) y te responderé en 24 horas."
   }
 
 };
@@ -551,7 +904,17 @@ function checkStatusChanges(e) {
       T.status + ": " + T[key] + "\n\n" +
       "WEBWORKS";
 
-    safeSendEmail({ to: email, replyTo: OWNER_EMAIL, subject: subject, body: body }, sheet, row, "письмо клиенту, статус");
+    // Адрес берётся из строки таблицы (старые заявки / ручные правки) — отправляем только на корректный e-mail
+    const statusTo = String(email).trim();
+    if (!isValidEmail_(statusTo)) {
+      sheet.getRange(row, COL_CLIENT_EMAIL).setValue(formatNowLabel() + " ⚠ письмо не отправлено: некорректный e-mail в заявке (статус)");
+      return;
+    }
+
+    const statusMail = { to: statusTo, subject: subject, body: body };
+    const statusOwner = getOwnerEmail_();
+    if (statusOwner) statusMail.replyTo = statusOwner;
+    safeSendEmail(statusMail, sheet, row, "письмо клиенту, статус");
 
   } finally {
     lock.releaseLock();
@@ -1183,7 +1546,7 @@ function getOrCreateVisitsSheet(force) {
   const ss = SpreadsheetApp.openById(SPREADSHEET_ID);
   let sheet = ss.getSheetByName(VISITS_SHEET_NAME);
 
-  // Заголовки и служебные ячейки проверяем не на каждое событие, а раз в 6 часов (и по ?action=setup) —
+  // Заголовки и служебные ячейки проверяем не на каждое событие, а раз в 6 часов (и при ручном запуске setupVisitsSheet) —
   // иначе каждый визит тратит время на лишние чтения листа, и строка обновляется с задержкой
   const cache = CacheService.getScriptCache();
   if (!force && sheet && cache.get("visits:ready:v4")) return sheet;
@@ -1249,6 +1612,16 @@ function setupVisitsSheet() {
   } finally {
     lock.releaseLock();
   }
+}
+
+// Домен источника перехода допускается только в виде обычного имени хоста (с портом, если есть), начинающегося с буквы,
+// цифры или "[" (IPv6); дальше — буквы, цифры, точка, дефис, подчёркивание, двоеточие, скобки. Всё остальное — "Другое".
+// Пусто -> "Прямой заход" (как раньше).
+function safeDomain_(domain) {
+  const s = String(domain === undefined || domain === null ? "" : domain).trim();
+  if (!s) return "Прямой заход";
+  if (s === "Прямой заход") return s;
+  return /^[A-Za-z0-9\[][A-Za-z0-9._:\-\[\]]{0,99}$/.test(s) ? s : "Другое";   // первый символ — буква, цифра или "[": значение на - . _ : не пройдёт
 }
 
 function extractDomain(url) {
@@ -1467,9 +1840,9 @@ function logVisit(data) {
         .map(function(s){ return s.trim(); }).filter(Boolean);
       if (lang && langs.indexOf(lang) === -1) langs.push(lang);
 
-      sheet.getRange(row, VCOL.event + 1).setValue(label);
-      if (lang) sheet.getRange(row, VCOL.siteLang + 1).setValue(lang);
-      sheet.getRange(row, VCOL.path + 1, 1, 3).setValues([[steps.join(" → "), langs.join(", "), nowText]]);
+      sheet.getRange(row, VCOL.event + 1).setValue(safeCell_(cut_(label, 60)));
+      if (lang) sheet.getRange(row, VCOL.siteLang + 1).setValue(safeCell_(cut_(lang, 20)));
+      sheet.getRange(row, VCOL.path + 1, 1, 3).setValues([[safeCell_(steps.join(" → ")), safeCell_(langs.join(", ")), nowText]]);
 
       // ДИАГНОСТИКА — одна и та же строка: «Дата/время» = время входа, а при выходе в столбце B дописывается «– время выхода»
       if (data.diagnostic && newDiagEntry) setDiagTime_(sheet, row, nowText, "");
@@ -1481,25 +1854,26 @@ function logVisit(data) {
         nowText,
         // заход с компьютера владельца: в столбце B вместо входа/выхода слово ДИАГНОСТИКА (такие строки не идут в статистику)
         data.diagnostic ? "ДИАГНОСТИКА" : "Вход/" + cityOfTz_(data.timezone) + " - вход " + timeOnly_(nowText),
-        label,
-        lang,
-        data.browserLang || "",
+        // Всё, что пришло из браузера, пишем через safeCell_ (значение на = + - @ не станет формулой) и с ограничением длины
+        safeCell_(cut_(label, 60)),
+        safeCell_(cut_(lang, 20)),
+        safeCell_(cut_(data.browserLang, 40)),
         "",                                    // Просмотр видео — заполняется позже
-        data.timezone || "",
-        extractDomain(data.referrer),
-        cut_(data.referrer, 200),
-        cut_(data.utmSource, 60),
-        cut_(data.utmMedium, 60),
-        cut_(data.utmCampaign, 60),
-        data.device || "",
-        data.screen || "",
-        cut_(data.pageUrl, 120),
-        cut_(data.userAgent, 140),
+        safeCell_(cut_(data.timezone, 60)),
+        safeCell_(safeDomain_(extractDomain(data.referrer))),
+        safeCell_(cut_(data.referrer, 200)),
+        safeCell_(cut_(data.utmSource, 60)),
+        safeCell_(cut_(data.utmMedium, 60)),
+        safeCell_(cut_(data.utmCampaign, 60)),
+        safeCell_(cut_(data.device, 20)),
+        safeCell_(cut_(data.screen, 30)),
+        safeCell_(cut_(data.pageUrl, 120)),
+        safeCell_(cut_(data.userAgent, 140)),
         guessCountry(data.timezone, data.browserLang, data.siteLang),
         visitorLocalTime(now, data.timezone),
-        visitId,
-        label,
-        lang,
+        safeCell_(cut_(visitId, 100)),
+        safeCell_(cut_(label, 60)),
+        safeCell_(cut_(lang, 20)),
         nowText,
         (data.diagnostic ? "" : now)           // сырая дата — для подсчёта статистики (раньше была в столбце B)
       ]);
@@ -1576,8 +1950,7 @@ function refreshDashboardThrottled_() {
 }
 
 // =======================
-// ПОДСЧЁТ СТАТИСТИКИ — общий источник для doGet?action=stats и
-// для листа "Дашборд". Считает просмотры/события за сегодня,
+// ПОДСЧЁТ СТАТИСТИКИ — источник для листа "Дашборд" (наружу не отдаётся). Считает просмотры/события за сегодня,
 // вчера, 7 и 30 дней, разбивку по языку показа сайта, устройству,
 // источникам перехода, календарь за 35 дней, и заявки (из
 // основного листа) — по датам и по языку.
@@ -1664,7 +2037,9 @@ function computeStats() {
     if (eventName === "pageview") {
       const dev = device || "unknown";
       byDevice[dev] = (byDevice[dev] || 0) + weight;
-      const dom = domain || "Прямой заход";
+      // Домен приходит из ячейки листа (Visits / VisitsArchive), а туда его мог прислать кто угодно: чужие значения
+      // (например, текст формулы) сливаются в "Другое" и на Дашборд не попадают
+      const dom = safeDomain_(domain);
       byDomain[dom] = (byDomain[dom] || 0) + weight;
       byCountry[country] = (byCountry[country] || 0) + weight;
       dailyMap[dateKey] = (dailyMap[dateKey] || 0) + weight;
@@ -2047,27 +2422,7 @@ function handleControlEdit_(e) {
   return true;
 }
 
-// Необязательная защита: задай в Свойствах скрипта (Настройки
-// проекта → Свойства скрипта) STATS_KEY = какой-то секрет, и
-// тогда statistика будет доступна только с ?action=stats&key=...
-function getStats(e) {
-
-  const expectedKey = PropertiesService.getScriptProperties().getProperty("STATS_KEY");
-
-  if (expectedKey && (e.parameter.key || "") !== expectedKey) {
-    return ContentService
-      .createTextOutput(JSON.stringify({ status: "error", message: "unauthorized" }))
-      .setMimeType(ContentService.MimeType.JSON);
-  }
-
-  const stats = computeStats();
-  stats.status = "ok";
-
-  return ContentService
-    .createTextOutput(JSON.stringify(stats))
-    .setMimeType(ContentService.MimeType.JSON);
-
-}
+// (Публичной выдачи статистики через веб-приложение больше нет — computeStats() работает только для листа "Дашборд".)
 
 // ==========================================================
 // ЖИВОЙ ДАШБОРД (лист "Дашборд")
@@ -2090,7 +2445,8 @@ const LANGUAGE_META = {
 };
 
 function langMeta(code) {
-  return LANGUAGE_META[code] || { flag: "🌐", name: code };
+  // только собственные ключи: значение вроде "constructor" не должно давать функцию Object вместо подписи
+  return Object.prototype.hasOwnProperty.call(LANGUAGE_META, code) ? LANGUAGE_META[code] : { flag: "🌐", name: code };
 }
 
 function calendarCellColor(count, maxCount) {
@@ -2311,7 +2667,7 @@ function updateDashboard() {
   sheet.getRange(44, 1, 1, 2).setValues([["Источник", "Просмотров"]]).setFontWeight("bold").setFontColor("#52514e");
 
   const refRows = stats.topReferrers.length
-    ? stats.topReferrers.map(function(r){ return [r.domain, r.count]; })
+    ? stats.topReferrers.map(function(r){ return [safeCell_(r.domain), r.count]; })
     : [["Пока нет данных", 0]];
   while (refRows.length < 10) refRows.push(["", ""]);
 
@@ -2369,7 +2725,7 @@ function updateDashboard() {
   sheet.getRange(69, 1, 1, 2).setValues([["Страна", "Просмотров"]]).setFontWeight("bold").setFontColor("#52514e");
 
   const countryRows = stats.topCountries.length
-    ? stats.topCountries.map(function(c){ return [c.country, c.count]; })
+    ? stats.topCountries.map(function(c){ return [safeCell_(c.country), c.count]; })
     : [["Пока нет данных", 0]];
   while (countryRows.length < 10) countryRows.push(["", ""]);
 

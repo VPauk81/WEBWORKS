@@ -1,0 +1,6 @@
+{
+  "_comment": "The ONE place that holds the public address of the site. After buying a domain change base_url (e.g. https://www.example.com/) and run: python tools/build_langs.py. Must end with a slash.",
+  "base_url": "https://vpauk81.github.io/WEBWORKS/",
+  "_legal_comment": "Privacy Policy and Legal Notice (xx/privacy/, xx/impressum/). While legal_pages_ready is false the pages carry <meta name=robots content=noindex> and are NOT listed in sitemap.xml. Set it to true ONLY after every [REQUIRES OWNER INPUT] placeholder in tools/legal_texts.py has been filled in and the texts have been checked by the owner / a qualified specialist, then run: python tools/build_langs.py",
+  "legal_pages_ready": false
+}

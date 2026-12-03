@@ -2,3 +2,8 @@
 .DS_Store
 Thumbs.db
 *.swp
+
+# Python bytecode (tools/build_langs.py) and local editor settings
+__pycache__/
+*.pyc
+.vscode/
