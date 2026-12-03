@@ -5,11 +5,6 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<!-- The site has its own EN/PL/DE/FR/IT/ES/RU switcher, so phones must NOT machine-translate
-     it: in-app browsers (Viber, etc.) otherwise auto-run Google Translate on the
-     English default and the visitor sees garbled, error-ridden text. -->
-<meta name="google" content="notranslate">
-
 <!-- SELF-HEALING CACHE CHECK — runs before anything else loads.
      GitHub Pages' CDN and browsers cache this HTML page itself, so
      a visitor can land on a stale copy even after we've pushed and
@@ -22,7 +17,7 @@
 <script>try{var n=navigator,c=n.connection||{};if((n.hardwareConcurrency&&n.hardwareConcurrency<=4)||(n.deviceMemory&&n.deviceMemory<=4)||c.saveData){document.documentElement.className+=' perf-lite'}}catch(e){}</script>
 <script>
 (function(){
-  var PAGE_BUILD = 78;
+  var PAGE_BUILD = 80;
   try {
     fetch("../version.json?_=" + Date.now(), { cache: "no-store" })
       .then(function(r){ return r.ok ? r.text() : null; })
@@ -49,7 +44,7 @@
 <meta property="og:description" data-i18n="meta_description" content="Websites, Online-Rechner, Produktkonfiguratoren und Business-Tools für kleine und mittlere Unternehmen in Europa.">
 <meta property="og:url" content="https://vpauk81.github.io/WEBWORKS/de/">
 <meta property="og:locale" content="de_DE">
-<meta property="og:locale:alternate" content="en_US">
+<meta property="og:locale:alternate" content="en_GB">
 <meta property="og:locale:alternate" content="pl_PL">
 <meta property="og:locale:alternate" content="fr_FR">
 <meta property="og:locale:alternate" content="it_IT">
@@ -185,7 +180,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <noscript><link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"></noscript>
 
-<link rel="stylesheet" href="../css/style.css?v=123">
+<link rel="stylesheet" href="../css/style.css?v=124">
 </head>
 <body>
 
@@ -268,7 +263,7 @@
   <div class="wrap">
     <div class="section-head">
       <h2 class="section-title" data-i18n="video_title">In zwei Minuten erklärt</h2>
-      <p class="section-intro" data-i18n="video_intro">Ein kurzes Video über die Leistungen und die sechs Demo-Websites — mit Sprecherin in Ihrer Sprache.</p>
+      <p class="section-intro" data-i18n="video_intro">Ein kurzes Video über die Leistungen und die sechs Demo-Websites. Sprecher: Deutsch.</p>
     </div>
     <!-- Two pulsing arrows (left and right) pointing down at the video -->
     <div class="video-arrows" aria-hidden="true">
@@ -280,7 +275,6 @@
       <button type="button" class="video-play" id="videoPlay" data-i18n-aria="video_play" aria-label="Video abspielen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.2v13.6a1 1 0 0 0 1.5.86l11-6.8a1 1 0 0 0 0-1.72l-11-6.8A1 1 0 0 0 8 5.2z" fill="#fff"/></svg></button>
       <video id="introVideo" data-key="de" playsinline preload="metadata" data-i18n-aria="video_aria" aria-label="Einführungsvideo">
         <source id="introVideoSrc" src="../videos/webworks-de.mp4?v=7" type="video/mp4">
-        <a id="introVideoFallback" href="../videos/webworks-de.mp4?v=7" data-i18n="video_fallback">Video herunterladen (MP4)</a>
       </video>
       <div class="video-bar" role="group" data-i18n-aria="video_vol_group" aria-label="Lautstärke"><button type="button" id="vbPlay" class="vb-btn" data-i18n-aria="video_playpause" aria-label="Wiedergabe / Pause"><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.2v13.6a1 1 0 0 0 1.5.86l11-6.8a1 1 0 0 0 0-1.72l-11-6.8A1 1 0 0 0 8 5.2z" fill="#fff" stroke="none"/></svg><svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14" stroke-width="3.4"/></svg></button><span class="vb-time" id="vbTime" hidden><span id="vbCur">0:00</span> / <span id="vbDur">0:00</span></span><input type="range" id="vbSeek" class="vb-seek" min="0" max="1000" value="0" step="1" data-i18n-aria="video_seek" aria-label="Position"><button type="button" id="volDown" class="vb-btn" data-i18n-aria="video_quieter" aria-label="Leiser"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12"/></svg></button><button type="button" id="volMute" class="vb-btn" data-i18n-aria="video_mute_toggle" aria-label="Ton an/aus"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 9.5h3.2L11.5 5.5v13l-4.8-4H3.5z" fill="#fff" stroke="none"/><path class="vw1" d="M14.6 9.3a4 4 0 0 1 0 5.4"/><path class="vw2" d="M17.4 6.8a7.6 7.6 0 0 1 0 10.4"/><path class="vx" d="M15 9.5l5.5 5M20.5 9.5l-5.5 5"/></svg></button><button type="button" id="volUp" class="vb-btn" data-i18n-aria="video_louder" aria-label="Lauter"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12M12 6v12"/></svg></button><button type="button" id="vbFull" class="vb-btn" data-i18n-aria="video_full" aria-label="Vollbild"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button></div>
     </div>
@@ -329,7 +323,7 @@
 </section>
 
 <!-- ==========================================================
-     PRICES — starting prices; [ЦЕНА] is a placeholder until the owner approves the real numbers
+     PRICES — starting prices (numbers are the same in every language; "from" is translated)
      ========================================================== -->
 <section class="section fold-section" id="prices">
   <details class="fold">
@@ -353,36 +347,33 @@
     <div class="price-grid">
       <div class="price-card">
         <h3 data-i18n="price_1_t">Visitenkarten-Website</h3>
-        <p class="price-amount"><span data-i18n="price_from">ab</span> <span class="price-num">[ЦЕНА]</span> €</p>
+        <p class="price-amount"><span data-i18n="price_from">ab</span> <span class="price-num">250</span> €</p>
         <p class="price-desc" data-i18n="price_1_d">Eine einseitige Website, die Sie, Ihre Leistungen und Ihre Kontaktdaten vorstellt.</p>
         <ul class="price-list">
           <li data-i18n="price_1_f1">Eine Seite mit Leistungen und Kontakt</li>
           <li data-i18n="price_1_f2">Kontaktformular oder Messenger-Links</li>
           <li data-i18n="price_f_devices">Angepasst an Smartphones, Tablets und Computer</li>
         </ul>
-        <a href="#contact" class="btn btn--primary cta-btn" data-i18n="nav_cta">Projekt starten</a>
       </div>
       <div class="price-card">
         <h3 data-i18n="price_2_t">Unternehmenswebsite</h3>
-        <p class="price-amount"><span data-i18n="price_from">ab</span> <span class="price-num">[ЦЕНА]</span> €</p>
+        <p class="price-amount"><span data-i18n="price_from">ab</span> <span class="price-num">500</span> €</p>
         <p class="price-desc" data-i18n="price_2_d">Eine Website mit mehreren Seiten für Unternehmen, die ihre Leistungen ausführlich vorstellen möchten.</p>
         <ul class="price-list">
           <li data-i18n="price_2_f1">Mehrere Seiten: Leistungen, Preise, Unternehmen, Kontakt</li>
           <li data-i18n="price_2_f2">Anfrage- oder Buchungsformular</li>
           <li data-i18n="price_f_devices">Angepasst an Smartphones, Tablets und Computer</li>
         </ul>
-        <a href="#contact" class="btn btn--primary cta-btn" data-i18n="nav_cta">Projekt starten</a>
       </div>
       <div class="price-card">
         <h3 data-i18n="price_3_t">Rechner / Konfigurator</h3>
-        <p class="price-amount"><span data-i18n="price_from">ab</span> <span class="price-num">[ЦЕНА]</span> €</p>
+        <p class="price-amount"><span data-i18n="price_from">ab</span> <span class="price-num">700</span> €</p>
         <p class="price-desc" data-i18n="price_3_d">Ein Online-Rechner oder Schritt-für-Schritt-Konfigurator, der Ihren Kunden den Preis sofort zeigt.</p>
         <ul class="price-list">
           <li data-i18n="price_3_f1">Preisrechner oder Schritt-für-Schritt-Konfigurator</li>
           <li data-i18n="price_3_f2">Bestellungen werden in Google Sheets gespeichert und per E-Mail gesendet</li>
           <li data-i18n="price_3_f3">Lässt sich in Ihre bestehende Website einbauen</li>
         </ul>
-        <a href="#contact" class="btn btn--primary cta-btn" data-i18n="nav_cta">Projekt starten</a>
       </div>
     </div>
     <p class="price-note" data-i18n="prices_note">Der endgültige Preis hängt vom Umfang ab — ich bestätige ihn nach einem Gespräch über Ihr Projekt.</p>
@@ -508,7 +499,7 @@
           <li data-i18n="p1_feat_3">Preisliste mit Tabs, DSGVO-Einwilligung im Formular</li>
           <li data-i18n="p1_feat_4">Funktioniert auf Smartphones, Tablets und Computern</li>
         </ul>
-        <a class="btn btn--primary cta-btn" href="../demos/autoservice/index.html" target="_blank" rel="noopener" data-i18n="p1_cta">Demo-Website öffnen →</a>
+        <a class="btn btn--primary cta-btn" href="../demos/autoservice/index.html" target="_blank" rel="noopener" data-i18n="p1_cta">Autowerkstatt-Demo öffnen</a>
       </div>
     </div>
     </details>
@@ -545,7 +536,7 @@
           <li data-i18n="p2_feat_3">Bestätigung mit Buchungscode und Kalenderdatei</li>
           <li data-i18n="p2_feat_4">Funktioniert auf Smartphones, Tablets und Computern</li>
         </ul>
-        <a class="btn btn--primary cta-btn" href="../demos/barbershop/index.html" target="_blank" rel="noopener" data-i18n="p2_cta">Demo-Website öffnen →</a>
+        <a class="btn btn--primary cta-btn" href="../demos/barbershop/index.html" target="_blank" rel="noopener" data-i18n="p2_cta">Barbershop-Demo öffnen</a>
       </div>
     </div>
     </details>
@@ -582,7 +573,7 @@
           <li data-i18n="p3_feat_3">Fertige Sets und eine Preisanfrage zum Ausprobieren</li>
           <li data-i18n="p3_feat_4">Funktioniert auf Smartphones, Tablets und Computern</li>
         </ul>
-        <a class="btn btn--primary cta-btn" href="../demos/electronics/index.html" target="_blank" rel="noopener" data-i18n="p3_cta">Demo-Website öffnen →</a>
+        <a class="btn btn--primary cta-btn" href="../demos/electronics/index.html" target="_blank" rel="noopener" data-i18n="p3_cta">Elektronik-Demo öffnen</a>
       </div>
     </div>
     </details>
@@ -619,7 +610,7 @@
           <li data-i18n="p4_feat_3">E-Mail-Vorschau bei jeder Statusänderung</li>
           <li data-i18n="p4_feat_4">Funktioniert auf Smartphones, Tablets und Computern</li>
         </ul>
-        <a class="btn btn--primary cta-btn" href="../demos/business-tools/index.html" target="_blank" rel="noopener" data-i18n="p4_cta">Demo-Website öffnen →</a>
+        <a class="btn btn--primary cta-btn" href="../demos/business-tools/index.html" target="_blank" rel="noopener" data-i18n="p4_cta">Business-Tools-Demo öffnen</a>
       </div>
     </div>
     </details>
@@ -656,7 +647,7 @@
           <li data-i18n="p5_feat_3">Telefonprüfung nach Land, E-Mail- und Namensprüfung</li>
           <li data-i18n="p5_feat_4">Funktioniert auf Smartphones, Tablets und Computern</li>
         </ul>
-        <a class="btn btn--primary cta-btn" href="../demos/contact-forms/index.html" target="_blank" rel="noopener" data-i18n="p5_cta">Demo-Website öffnen →</a>
+        <a class="btn btn--primary cta-btn" href="../demos/contact-forms/index.html" target="_blank" rel="noopener" data-i18n="p5_cta">Kontaktformular-Demo öffnen</a>
       </div>
     </div>
     </details>
@@ -693,7 +684,7 @@
           <li data-i18n="p6_feat_3">Meisterin, Tag und Uhrzeit wählen und bestätigen</li>
           <li data-i18n="p6_feat_4">Funktioniert auf Smartphones, Tablets und Computern</li>
         </ul>
-        <a class="btn btn--primary cta-btn" href="../demos/women/index.html" target="_blank" rel="noopener" data-i18n="p6_cta">Demo-Website öffnen →</a>
+        <a class="btn btn--primary cta-btn" href="../demos/women/index.html" target="_blank" rel="noopener" data-i18n="p6_cta">Beautysalon-Demo öffnen</a>
       </div>
     </div>
     </details>
@@ -808,9 +799,9 @@
     <div class="inquiry-form" id="projectForm">
       <div class="inquiry-head">
         <div class="inquiry-devices" aria-hidden="true">
-          <div class="dev dev-tablet"><img src="../images/barbershop-demo.jpg?v=9" alt="" loading="lazy" decoding="async"></div>
-          <div class="dev dev-laptop"><img src="../images/autoservice-demo.jpg?v=9" alt="" loading="lazy" decoding="async"><span class="dev-base"></span></div>
-          <div class="dev dev-phone"><img src="../images/business-tools-demo.jpg?v=9" alt="" loading="lazy" decoding="async"></div>
+          <div class="dev dev-tablet"><img src="../images/barbershop-demo.jpg?v=9" alt="Demo-Website des Barbershops Crown &amp; Blade: Startseite mit Barber-Pole und Buchungs-Button" data-i18n-alt="alt_p2" loading="lazy" decoding="async"></div>
+          <div class="dev dev-laptop"><img src="../images/autoservice-demo.jpg?v=9" alt="Demo-Website der Autowerkstatt AutoService: Startseite mit Button zur Terminbuchung und Drehzahlmesser-Grafik" data-i18n-alt="alt_p1" loading="lazy" decoding="async"><span class="dev-base"></span></div>
+          <div class="dev dev-phone"><img src="../images/business-tools-demo.jpg?v=9" alt="Demo-Website OrderFlow für Bestellverwaltung: Startseite mit einer Liste von Bestellungen und ihrem Status" data-i18n-alt="alt_p4" loading="lazy" decoding="async"></div>
         </div>
         <span class="inquiry-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M21 3 10 14"/><path d="M21 3 14.5 21l-4.5-7-7-4.5z"/></svg></span>
         <div class="inquiry-headtext">
@@ -824,7 +815,7 @@
         <label for="inquiryName" data-i18n="inquiry_label_name">Ihr Name</label>
         <div class="field-with-check">
           <input type="text" id="inquiryName" autocomplete="name" aria-required="true" data-i18n-placeholder="inquiry_ph_name" placeholder="Max Mustermann">
-          <span class="field-check" aria-hidden="true">✔</span>
+          <span class="field-check" aria-hidden="true"></span>
         </div>
       </div>
 
@@ -832,7 +823,7 @@
         <label for="inquiryEmail" data-i18n="inquiry_label_email">Ihre E-Mail</label>
         <div class="field-with-check">
           <input type="email" id="inquiryEmail" autocomplete="email" inputmode="email" aria-required="true" aria-describedby="inquiryEmailInlineError" data-i18n-placeholder="inquiry_ph_email" placeholder="name@mail.com">
-          <span class="field-check" aria-hidden="true">✔</span>
+          <span class="field-check" aria-hidden="true"></span>
         </div>
         <span class="email-inline-error" id="inquiryEmailInlineError" data-i18n="inquiry_err_email_latin">Geben Sie die Adresse in lateinischen Buchstaben ein, z. B. name@mail.com</span>
       </div>
@@ -850,7 +841,7 @@
           </div>
           <div class="field-with-check phone-field-wrap">
             <input type="tel" id="inquiryPhoneNumber" inputmode="tel" placeholder="_ _ _&#160;&#160;_ _ _&#160;&#160;_ _ _">
-            <span class="field-check" aria-hidden="true">✔</span>
+            <span class="field-check" aria-hidden="true"></span>
           </div>
         </div>
       </div>
@@ -954,12 +945,13 @@
       <nav class="footer-links" aria-label="Fußzeilenmenü" data-i18n-aria="aria_nav_footer">
         <a href="#services" data-i18n="nav_services">Leistungen</a>
         <a href="#projects" data-i18n="nav_projects">Projekte</a>
+        <a href="#process" data-i18n="nav_process">Ablauf</a>
         <a href="#contact" data-i18n="nav_contact">Kontakt</a>
       </nav>
     </div>
   </div>
 </footer>
 
-<script src="../js/script.js?v=122" defer></script>
+<script src="../js/script.js?v=124" defer></script>
 </body>
 </html>

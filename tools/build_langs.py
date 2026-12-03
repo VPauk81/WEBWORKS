@@ -46,7 +46,7 @@ LEGAL_READY = bool(json.load(open(CONFIG, encoding="utf-8")).get("legal_pages_re
 LEGAL_DOCS = ("privacy", "impressum")
 
 LANGS = ["en", "pl", "de", "fr", "it", "es", "ru"]
-OG_LOCALE = {"en": "en_US", "pl": "pl_PL", "de": "de_DE", "fr": "fr_FR",
+OG_LOCALE = {"en": "en_GB", "pl": "pl_PL", "de": "de_DE", "fr": "fr_FR",
              "it": "it_IT", "es": "es_ES", "ru": "ru_RU"}
 
 # attribute-translation markers -> the attribute they fill (same as ATTR_MAP in js/script.js)
@@ -198,12 +198,13 @@ def build_page(tpl, scan, lang, dicts):
     url = SITE + lang + "/"
     page = page.replace('<meta property="og:url" content="%s">' % SITE,
                         '<meta property="og:url" content="%s">' % url)
-    page = page.replace('<meta property="og:locale" content="en_US">',
-                        '<meta property="og:locale" content="%s">' % OG_LOCALE[lang])
-    page = re.sub(r'<meta property="og:locale:alternate" content="%s">\n' % OG_LOCALE[lang], "", page)
-    if lang != "en":
-        page = page.replace('<meta property="og:locale" content="%s">\n' % OG_LOCALE[lang],
-                            '<meta property="og:locale" content="%s">\n<meta property="og:locale:alternate" content="en_US">\n' % OG_LOCALE[lang])
+    # og:locale = this page's language; og:locale:alternate = every OTHER language of the site (all seven written here)
+    page = re.sub(r'<meta property="og:locale:alternate" content="[a-z]{2}_[A-Z]{2}">\n', "", page)
+    others = "".join('<meta property="og:locale:alternate" content="%s">\n' % OG_LOCALE[l] for l in LANGS if l != lang)
+    page, n = re.subn(r'<meta property="og:locale" content="[a-z]{2}_[A-Z]{2}">\n',
+                      lambda m: '<meta property="og:locale" content="%s">\n%s' % (OG_LOCALE[lang], others), page, count=1)
+    if n != 1:
+        fail("og:locale not found in the template")
     alts = "".join('<link rel="alternate" hreflang="%s" href="%s%s/">\n' % (l, SITE, l) for l in LANGS)
     alts += '<link rel="alternate" hreflang="x-default" href="%sen/">\n' % SITE
     page = page.replace('<link rel="canonical" href="%s">\n' % SITE,

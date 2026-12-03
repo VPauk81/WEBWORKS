@@ -5,11 +5,6 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<!-- The site has its own EN/PL/DE/FR/IT/ES/RU switcher, so phones must NOT machine-translate
-     it: in-app browsers (Viber, etc.) otherwise auto-run Google Translate on the
-     English default and the visitor sees garbled, error-ridden text. -->
-<meta name="google" content="notranslate">
-
 <!-- SELF-HEALING CACHE CHECK — runs before anything else loads.
      GitHub Pages' CDN and browsers cache this HTML page itself, so
      a visitor can land on a stale copy even after we've pushed and
@@ -22,7 +17,7 @@
 <script>try{var n=navigator,c=n.connection||{};if((n.hardwareConcurrency&&n.hardwareConcurrency<=4)||(n.deviceMemory&&n.deviceMemory<=4)||c.saveData){document.documentElement.className+=' perf-lite'}}catch(e){}</script>
 <script>
 (function(){
-  var PAGE_BUILD = 78;
+  var PAGE_BUILD = 80;
   try {
     fetch("../version.json?_=" + Date.now(), { cache: "no-store" })
       .then(function(r){ return r.ok ? r.text() : null; })
@@ -49,7 +44,7 @@
 <meta property="og:description" data-i18n="meta_description" content="Сайты, онлайн-калькуляторы, конфигураторы продукции и бизнес-инструменты для малого и среднего бизнеса в Европе.">
 <meta property="og:url" content="https://vpauk81.github.io/WEBWORKS/ru/">
 <meta property="og:locale" content="ru_RU">
-<meta property="og:locale:alternate" content="en_US">
+<meta property="og:locale:alternate" content="en_GB">
 <meta property="og:locale:alternate" content="pl_PL">
 <meta property="og:locale:alternate" content="de_DE">
 <meta property="og:locale:alternate" content="fr_FR">
@@ -185,7 +180,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <noscript><link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"></noscript>
 
-<link rel="stylesheet" href="../css/style.css?v=123">
+<link rel="stylesheet" href="../css/style.css?v=124">
 </head>
 <body>
 
@@ -268,7 +263,7 @@
   <div class="wrap">
     <div class="section-head">
       <h2 class="section-title" data-i18n="video_title">Посмотрите за две минуты</h2>
-      <p class="section-intro" data-i18n="video_intro">Короткий ролик об услугах и шести демо-сайтах — с озвучкой на вашем языке.</p>
+      <p class="section-intro" data-i18n="video_intro">Короткий ролик об услугах и шести сайтах-примерах. Озвучка: русский.</p>
     </div>
     <!-- Two pulsing arrows (left and right) pointing down at the video -->
     <div class="video-arrows" aria-hidden="true">
@@ -280,7 +275,6 @@
       <button type="button" class="video-play" id="videoPlay" data-i18n-aria="video_play" aria-label="Воспроизвести видео"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.2v13.6a1 1 0 0 0 1.5.86l11-6.8a1 1 0 0 0 0-1.72l-11-6.8A1 1 0 0 0 8 5.2z" fill="#fff"/></svg></button>
       <video id="introVideo" data-key="ru" playsinline preload="metadata" data-i18n-aria="video_aria" aria-label="Видео-презентация">
         <source id="introVideoSrc" src="../videos/webworks-ru.mp4?v=7" type="video/mp4">
-        <a id="introVideoFallback" href="../videos/webworks-ru.mp4?v=7" data-i18n="video_fallback">Скачать видео (MP4)</a>
       </video>
       <div class="video-bar" role="group" data-i18n-aria="video_vol_group" aria-label="Громкость"><button type="button" id="vbPlay" class="vb-btn" data-i18n-aria="video_playpause" aria-label="Пуск / пауза"><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.2v13.6a1 1 0 0 0 1.5.86l11-6.8a1 1 0 0 0 0-1.72l-11-6.8A1 1 0 0 0 8 5.2z" fill="#fff" stroke="none"/></svg><svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14" stroke-width="3.4"/></svg></button><span class="vb-time" id="vbTime" hidden><span id="vbCur">0:00</span> / <span id="vbDur">0:00</span></span><input type="range" id="vbSeek" class="vb-seek" min="0" max="1000" value="0" step="1" data-i18n-aria="video_seek" aria-label="Перемотка"><button type="button" id="volDown" class="vb-btn" data-i18n-aria="video_quieter" aria-label="Тише"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12"/></svg></button><button type="button" id="volMute" class="vb-btn" data-i18n-aria="video_mute_toggle" aria-label="Звук вкл./выкл."><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 9.5h3.2L11.5 5.5v13l-4.8-4H3.5z" fill="#fff" stroke="none"/><path class="vw1" d="M14.6 9.3a4 4 0 0 1 0 5.4"/><path class="vw2" d="M17.4 6.8a7.6 7.6 0 0 1 0 10.4"/><path class="vx" d="M15 9.5l5.5 5M20.5 9.5l-5.5 5"/></svg></button><button type="button" id="volUp" class="vb-btn" data-i18n-aria="video_louder" aria-label="Громче"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12M12 6v12"/></svg></button><button type="button" id="vbFull" class="vb-btn" data-i18n-aria="video_full" aria-label="На весь экран"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button></div>
     </div>
@@ -329,7 +323,7 @@
 </section>
 
 <!-- ==========================================================
-     PRICES — starting prices; [ЦЕНА] is a placeholder until the owner approves the real numbers
+     PRICES — starting prices (numbers are the same in every language; "from" is translated)
      ========================================================== -->
 <section class="section fold-section" id="prices">
   <details class="fold">
@@ -353,36 +347,33 @@
     <div class="price-grid">
       <div class="price-card">
         <h3 data-i18n="price_1_t">Сайт-визитка</h3>
-        <p class="price-amount"><span data-i18n="price_from">от</span> <span class="price-num">[ЦЕНА]</span> €</p>
+        <p class="price-amount"><span data-i18n="price_from">от</span> <span class="price-num">250</span> €</p>
         <p class="price-desc" data-i18n="price_1_d">Одностраничный сайт, который представляет вас, ваши услуги и способы связи.</p>
         <ul class="price-list">
           <li data-i18n="price_1_f1">Одна страница с услугами и контактами</li>
           <li data-i18n="price_1_f2">Форма связи или ссылки на мессенджеры</li>
           <li data-i18n="price_f_devices">Адаптирован под телефоны, планшеты и компьютеры</li>
         </ul>
-        <a href="#contact" class="btn btn--primary cta-btn" data-i18n="nav_cta">Начать проект</a>
       </div>
       <div class="price-card">
         <h3 data-i18n="price_2_t">Сайт для бизнеса</h3>
-        <p class="price-amount"><span data-i18n="price_from">от</span> <span class="price-num">[ЦЕНА]</span> €</p>
+        <p class="price-amount"><span data-i18n="price_from">от</span> <span class="price-num">500</span> €</p>
         <p class="price-desc" data-i18n="price_2_d">Сайт из нескольких страниц для компании, которая хочет подробно рассказать о своих услугах.</p>
         <ul class="price-list">
           <li data-i18n="price_2_f1">Несколько страниц: услуги, цены, о компании, контакты</li>
           <li data-i18n="price_2_f2">Форма заявки или записи</li>
           <li data-i18n="price_f_devices">Адаптирован под телефоны, планшеты и компьютеры</li>
         </ul>
-        <a href="#contact" class="btn btn--primary cta-btn" data-i18n="nav_cta">Начать проект</a>
       </div>
       <div class="price-card">
         <h3 data-i18n="price_3_t">Калькулятор / конфигуратор</h3>
-        <p class="price-amount"><span data-i18n="price_from">от</span> <span class="price-num">[ЦЕНА]</span> €</p>
+        <p class="price-amount"><span data-i18n="price_from">от</span> <span class="price-num">700</span> €</p>
         <p class="price-desc" data-i18n="price_3_d">Онлайн-калькулятор или пошаговый конфигуратор, который сразу показывает клиенту цену.</p>
         <ul class="price-list">
           <li data-i18n="price_3_f1">Калькулятор цены или пошаговый конфигуратор</li>
           <li data-i18n="price_3_f2">Заказы сохраняются в Google Sheets и приходят на email</li>
           <li data-i18n="price_3_f3">Можно встроить в ваш существующий сайт</li>
         </ul>
-        <a href="#contact" class="btn btn--primary cta-btn" data-i18n="nav_cta">Начать проект</a>
       </div>
     </div>
     <p class="price-note" data-i18n="prices_note">Окончательная цена зависит от объёма проекта — я подтверждаю её после обсуждения вашего проекта.</p>
@@ -397,7 +388,7 @@
   <div class="wrap">
     <div class="section-head">
       <h2 class="section-title" data-i18n="projects_title">Избранные проекты</h2>
-      <p class="section-intro" data-i18n="projects_intro">Один реальный работающий проект и шесть демонстрационных проектов, которые показывают, как может выглядеть и работать готовый сайт.</p>
+      <p class="section-intro" data-i18n="projects_intro">Один реальный работающий проект и шесть проектов-примеров, которые показывают, как может выглядеть и работать готовый сайт.</p>
     </div>
 
     <!-- FEATURED — real, deployed project (not a mockup). Kept visually
@@ -405,7 +396,7 @@
          reads as proof-of-work, not "just another concept card". -->
     <div class="featured-project">
       <div>
-        <span class="featured-badge"><span class="dot"></span><span data-i18n="featured_badge">Реальный проект — не демо</span></span>
+        <span class="featured-badge"><span class="dot"></span><span data-i18n="featured_badge">Реальный проект — не пример</span></span>
         <h3 data-i18n="featured_title">Arduino / ESP32 Firmware Studio</h3>
         <p class="desc" data-i18n="featured_desc">Настоящий, работающий сайт для заказов: выбираете опции, цена считается автоматически, а заказ сразу уходит владельцу. Сделаю такой же для вашего бизнеса.</p>
         <a class="btn btn--primary cta-btn featured-cta" href="https://luminous-profiterole.netlify.app/" target="_blank" rel="noopener" data-i18n="featured_cta">Открыть рабочий сайт →</a>
@@ -485,7 +476,7 @@
           <span class="project-category" data-i18n="p1_category">Автосервис</span>
           <span class="project-summary-line">
             <span class="project-summary-title" data-i18n="p1_title">Сайт автосервиса</span>
-            <span class="tag" data-i18n="project_demo_tag">Демо-концепт</span>
+            <span class="tag" data-i18n="project_demo_tag">Пример</span>
           </span>
         </span>
         <span class="fold-cta" aria-hidden="true"><span class="fold-hint fold-hint--show" data-label="Показать" data-i18n-label="fold_show"></span><span class="fold-hint fold-hint--hide" data-label="Скрыть" data-i18n-label="fold_hide"></span><span class="case-chevron fold-chevron"></span></span>
@@ -495,9 +486,9 @@
         <a class="featured-frame" href="../demos/autoservice/index.html" target="_blank" rel="noopener">
           <div class="mock-window">
             <span class="mock-dot"></span><span class="mock-dot"></span><span class="mock-dot"></span>
-            <span class="mock-url">AutoService — <span data-i18n="mock_demo">демо</span></span>
+            <span class="mock-url">AutoService — <span data-i18n="mock_demo">пример</span></span>
           </div>
-          <img src="../images/autoservice-demo.jpg?v=9" alt="Демо-сайт автосервиса AutoService: главная страница с кнопкой записи на сервис и тахометром" data-i18n-alt="alt_p1" width="960" height="600" loading="lazy" decoding="async">
+          <img src="../images/autoservice-demo.jpg?v=9" alt="Сайт-пример автосервиса AutoService: главная страница с кнопкой записи на сервис и тахометром" data-i18n-alt="alt_p1" width="960" height="600" loading="lazy" decoding="async">
         </a>
       </div>
       <div>
@@ -508,7 +499,7 @@
           <li data-i18n="p1_feat_3">Прайс с вкладками, согласие GDPR в форме</li>
           <li data-i18n="p1_feat_4">Работает на телефонах, планшетах и компьютерах</li>
         </ul>
-        <a class="btn btn--primary cta-btn" href="../demos/autoservice/index.html" target="_blank" rel="noopener" data-i18n="p1_cta">Открыть демо-сайт →</a>
+        <a class="btn btn--primary cta-btn" href="../demos/autoservice/index.html" target="_blank" rel="noopener" data-i18n="p1_cta">Открыть пример автосервиса</a>
       </div>
     </div>
     </details>
@@ -522,7 +513,7 @@
           <span class="project-category" data-i18n="p2_category">Барбершоп</span>
           <span class="project-summary-line">
             <span class="project-summary-title" data-i18n="p2_title">Сайт для записи</span>
-            <span class="tag" data-i18n="project_demo_tag">Демо-концепт</span>
+            <span class="tag" data-i18n="project_demo_tag">Пример</span>
           </span>
         </span>
         <span class="fold-cta" aria-hidden="true"><span class="fold-hint fold-hint--show" data-label="Показать" data-i18n-label="fold_show"></span><span class="fold-hint fold-hint--hide" data-label="Скрыть" data-i18n-label="fold_hide"></span><span class="case-chevron fold-chevron"></span></span>
@@ -532,9 +523,9 @@
         <a class="featured-frame" href="../demos/barbershop/index.html" target="_blank" rel="noopener">
           <div class="mock-window">
             <span class="mock-dot"></span><span class="mock-dot"></span><span class="mock-dot"></span>
-            <span class="mock-url">Crown &amp; Blade — <span data-i18n="mock_demo">демо</span></span>
+            <span class="mock-url">Crown &amp; Blade — <span data-i18n="mock_demo">пример</span></span>
           </div>
-          <img src="../images/barbershop-demo.jpg?v=9" alt="Демо-сайт барбершопа Crown &amp; Blade: главная страница с барберским столбом и кнопкой записи" data-i18n-alt="alt_p2" width="960" height="600" loading="lazy" decoding="async">
+          <img src="../images/barbershop-demo.jpg?v=9" alt="Сайт-пример барбершопа Crown &amp; Blade: главная страница с барберским столбом и кнопкой записи" data-i18n-alt="alt_p2" width="960" height="600" loading="lazy" decoding="async">
         </a>
       </div>
       <div>
@@ -545,7 +536,7 @@
           <li data-i18n="p2_feat_3">Подтверждение с кодом записи и файлом для календаря</li>
           <li data-i18n="p2_feat_4">Работает на телефонах, планшетах и компьютерах</li>
         </ul>
-        <a class="btn btn--primary cta-btn" href="../demos/barbershop/index.html" target="_blank" rel="noopener" data-i18n="p2_cta">Открыть демо-сайт →</a>
+        <a class="btn btn--primary cta-btn" href="../demos/barbershop/index.html" target="_blank" rel="noopener" data-i18n="p2_cta">Открыть пример барбершопа</a>
       </div>
     </div>
     </details>
@@ -559,7 +550,7 @@
           <span class="project-category" data-i18n="p3_category">Электроника</span>
           <span class="project-summary-line">
             <span class="project-summary-title" data-i18n="p3_title">Конфигуратор продукта</span>
-            <span class="tag" data-i18n="project_demo_tag">Демо-концепт</span>
+            <span class="tag" data-i18n="project_demo_tag">Пример</span>
           </span>
         </span>
         <span class="fold-cta" aria-hidden="true"><span class="fold-hint fold-hint--show" data-label="Показать" data-i18n-label="fold_show"></span><span class="fold-hint fold-hint--hide" data-label="Скрыть" data-i18n-label="fold_hide"></span><span class="case-chevron fold-chevron"></span></span>
@@ -569,9 +560,9 @@
         <a class="featured-frame" href="../demos/electronics/index.html" target="_blank" rel="noopener">
           <div class="mock-window">
             <span class="mock-dot"></span><span class="mock-dot"></span><span class="mock-dot"></span>
-            <span class="mock-url">VoltForge — <span data-i18n="mock_demo">демо</span></span>
+            <span class="mock-url">VoltForge — <span data-i18n="mock_demo">пример</span></span>
           </div>
-          <img src="../images/electronics-demo.jpg?v=9" alt="Демо-сайт электроники VoltForge: главная страница с панелью метеостанции на ESP32 и кнопкой конфигуратора" data-i18n-alt="alt_p3" width="960" height="600" loading="lazy" decoding="async">
+          <img src="../images/electronics-demo.jpg?v=9" alt="Сайт-пример электроники VoltForge: главная страница с панелью метеостанции на ESP32 и кнопкой конфигуратора" data-i18n-alt="alt_p3" width="960" height="600" loading="lazy" decoding="async">
         </a>
       </div>
       <div>
@@ -582,7 +573,7 @@
           <li data-i18n="p3_feat_3">Готовые наборы и заявка на расчёт, которую можно попробовать</li>
           <li data-i18n="p3_feat_4">Работает на телефонах, планшетах и компьютерах</li>
         </ul>
-        <a class="btn btn--primary cta-btn" href="../demos/electronics/index.html" target="_blank" rel="noopener" data-i18n="p3_cta">Открыть демо-сайт →</a>
+        <a class="btn btn--primary cta-btn" href="../demos/electronics/index.html" target="_blank" rel="noopener" data-i18n="p3_cta">Открыть пример электроники</a>
       </div>
     </div>
     </details>
@@ -596,7 +587,7 @@
           <span class="project-category" data-i18n="p4_category">Бизнес-инструменты</span>
           <span class="project-summary-line">
             <span class="project-summary-title" data-i18n="p4_title">Управление заказами</span>
-            <span class="tag" data-i18n="project_demo_tag">Демо-концепт</span>
+            <span class="tag" data-i18n="project_demo_tag">Пример</span>
           </span>
         </span>
         <span class="fold-cta" aria-hidden="true"><span class="fold-hint fold-hint--show" data-label="Показать" data-i18n-label="fold_show"></span><span class="fold-hint fold-hint--hide" data-label="Скрыть" data-i18n-label="fold_hide"></span><span class="case-chevron fold-chevron"></span></span>
@@ -606,20 +597,20 @@
         <a class="featured-frame" href="../demos/business-tools/index.html" target="_blank" rel="noopener">
           <div class="mock-window">
             <span class="mock-dot"></span><span class="mock-dot"></span><span class="mock-dot"></span>
-            <span class="mock-url">OrderFlow — <span data-i18n="mock_demo">демо</span></span>
+            <span class="mock-url">OrderFlow — <span data-i18n="mock_demo">пример</span></span>
           </div>
-          <img src="../images/business-tools-demo.jpg?v=9" alt="Демо-сайт OrderFlow для управления заказами: главная страница со списком заказов и их статусами" data-i18n-alt="alt_p4" width="960" height="600" loading="lazy" decoding="async">
+          <img src="../images/business-tools-demo.jpg?v=9" alt="Сайт-пример OrderFlow для управления заказами: главная страница со списком заказов и их статусами" data-i18n-alt="alt_p4" width="960" height="600" loading="lazy" decoding="async">
         </a>
       </div>
       <div>
         <p class="desc" data-i18n="p4_desc">Полноценный сайт для управления заказами: форма заказа, вид Google Sheets, доска статусов и письмо, которое получает клиент.</p>
         <ul class="case-list project-features">
           <li data-i18n="p4_feat_1">7 языков: EN / PL / DE / FR / IT / ES / RU</li>
-          <li data-i18n="p4_feat_2">Рабочее демо: оформите заказ и смените его статус</li>
+          <li data-i18n="p4_feat_2">Рабочий пример: оформите заказ и смените его статус</li>
           <li data-i18n="p4_feat_3">Превью письма при каждой смене статуса</li>
           <li data-i18n="p4_feat_4">Работает на телефонах, планшетах и компьютерах</li>
         </ul>
-        <a class="btn btn--primary cta-btn" href="../demos/business-tools/index.html" target="_blank" rel="noopener" data-i18n="p4_cta">Открыть демо-сайт →</a>
+        <a class="btn btn--primary cta-btn" href="../demos/business-tools/index.html" target="_blank" rel="noopener" data-i18n="p4_cta">Открыть пример бизнес-инструментов</a>
       </div>
     </div>
     </details>
@@ -633,7 +624,7 @@
           <span class="project-category" data-i18n="p5_category">Контактные формы</span>
           <span class="project-summary-line">
             <span class="project-summary-title" data-i18n="p5_title">Понятная контактная форма</span>
-            <span class="tag" data-i18n="project_demo_tag">Демо-концепт</span>
+            <span class="tag" data-i18n="project_demo_tag">Пример</span>
           </span>
         </span>
         <span class="fold-cta" aria-hidden="true"><span class="fold-hint fold-hint--show" data-label="Показать" data-i18n-label="fold_show"></span><span class="fold-hint fold-hint--hide" data-label="Скрыть" data-i18n-label="fold_hide"></span><span class="case-chevron fold-chevron"></span></span>
@@ -643,20 +634,20 @@
         <a class="featured-frame" href="../demos/contact-forms/index.html" target="_blank" rel="noopener">
           <div class="mock-window">
             <span class="mock-dot"></span><span class="mock-dot"></span><span class="mock-dot"></span>
-            <span class="mock-url">ClearForm — <span data-i18n="mock_demo">демо</span></span>
+            <span class="mock-url">ClearForm — <span data-i18n="mock_demo">пример</span></span>
           </div>
-          <img src="../images/contact-forms-demo.jpg?v=9" alt="Демо-сайт контактных форм ClearForm: главная страница с проверенной формой — имя, email и телефон с флагом страны" data-i18n-alt="alt_p5" width="960" height="600" loading="lazy" decoding="async">
+          <img src="../images/contact-forms-demo.jpg?v=9" alt="Сайт-пример контактных форм ClearForm: главная страница с проверенной формой — имя, email и телефон с флагом страны" data-i18n-alt="alt_p5" width="960" height="600" loading="lazy" decoding="async">
         </a>
       </div>
       <div>
         <p class="desc" data-i18n="p5_desc">Полноценный сайт о контактных формах: проверка на лету, поле телефона с выбором страны, входящие и письма, которые получаете вы и ваш клиент.</p>
         <ul class="case-list project-features">
           <li data-i18n="p5_feat_1">7 языков: EN / PL / DE / FR / IT / ES / RU</li>
-          <li data-i18n="p5_feat_2">Рабочее демо: отправьте сообщение и посмотрите входящие</li>
+          <li data-i18n="p5_feat_2">Рабочий пример: отправьте сообщение и посмотрите входящие</li>
           <li data-i18n="p5_feat_3">Проверка телефона по стране, email и имени</li>
           <li data-i18n="p5_feat_4">Работает на телефонах, планшетах и компьютерах</li>
         </ul>
-        <a class="btn btn--primary cta-btn" href="../demos/contact-forms/index.html" target="_blank" rel="noopener" data-i18n="p5_cta">Открыть демо-сайт →</a>
+        <a class="btn btn--primary cta-btn" href="../demos/contact-forms/index.html" target="_blank" rel="noopener" data-i18n="p5_cta">Открыть пример формы обратной связи</a>
       </div>
     </div>
     </details>
@@ -670,7 +661,7 @@
           <span class="project-category" data-i18n="p6_category">Салон красоты</span>
           <span class="project-summary-line">
             <span class="project-summary-title" data-i18n="p6_title">Сайт студии красоты</span>
-            <span class="tag" data-i18n="project_demo_tag">Демо-концепт</span>
+            <span class="tag" data-i18n="project_demo_tag">Пример</span>
           </span>
         </span>
         <span class="fold-cta" aria-hidden="true"><span class="fold-hint fold-hint--show" data-label="Показать" data-i18n-label="fold_show"></span><span class="fold-hint fold-hint--hide" data-label="Скрыть" data-i18n-label="fold_hide"></span><span class="case-chevron fold-chevron"></span></span>
@@ -680,9 +671,9 @@
         <a class="featured-frame" href="../demos/women/index.html" target="_blank" rel="noopener">
           <div class="mock-window">
             <span class="mock-dot"></span><span class="mock-dot"></span><span class="mock-dot"></span>
-            <span class="mock-url">Bloom — <span data-i18n="mock_demo">демо</span></span>
+            <span class="mock-url">Bloom — <span data-i18n="mock_demo">пример</span></span>
           </div>
-          <img src="../images/women-demo.jpg?v=1" alt="Демо-сайт студии красоты Bloom: розовая главная страница с кнопками записи и подбора оттенка ногтей" data-i18n-alt="alt_p6" width="960" height="600" loading="lazy" decoding="async">
+          <img src="../images/women-demo.jpg?v=1" alt="Сайт-пример студии красоты Bloom: розовая главная страница с кнопками записи и подбора оттенка ногтей" data-i18n-alt="alt_p6" width="960" height="600" loading="lazy" decoding="async">
         </a>
       </div>
       <div>
@@ -693,7 +684,7 @@
           <li data-i18n="p6_feat_3">Выберите мастера, день и время и подтвердите запись</li>
           <li data-i18n="p6_feat_4">Работает на телефонах, планшетах и компьютерах</li>
         </ul>
-        <a class="btn btn--primary cta-btn" href="../demos/women/index.html" target="_blank" rel="noopener" data-i18n="p6_cta">Открыть демо-сайт →</a>
+        <a class="btn btn--primary cta-btn" href="../demos/women/index.html" target="_blank" rel="noopener" data-i18n="p6_cta">Открыть пример салона красоты</a>
       </div>
     </div>
     </details>
@@ -808,9 +799,9 @@
     <div class="inquiry-form" id="projectForm">
       <div class="inquiry-head">
         <div class="inquiry-devices" aria-hidden="true">
-          <div class="dev dev-tablet"><img src="../images/barbershop-demo.jpg?v=9" alt="" loading="lazy" decoding="async"></div>
-          <div class="dev dev-laptop"><img src="../images/autoservice-demo.jpg?v=9" alt="" loading="lazy" decoding="async"><span class="dev-base"></span></div>
-          <div class="dev dev-phone"><img src="../images/business-tools-demo.jpg?v=9" alt="" loading="lazy" decoding="async"></div>
+          <div class="dev dev-tablet"><img src="../images/barbershop-demo.jpg?v=9" alt="Сайт-пример барбершопа Crown &amp; Blade: главная страница с барберским столбом и кнопкой записи" data-i18n-alt="alt_p2" loading="lazy" decoding="async"></div>
+          <div class="dev dev-laptop"><img src="../images/autoservice-demo.jpg?v=9" alt="Сайт-пример автосервиса AutoService: главная страница с кнопкой записи на сервис и тахометром" data-i18n-alt="alt_p1" loading="lazy" decoding="async"><span class="dev-base"></span></div>
+          <div class="dev dev-phone"><img src="../images/business-tools-demo.jpg?v=9" alt="Сайт-пример OrderFlow для управления заказами: главная страница со списком заказов и их статусами" data-i18n-alt="alt_p4" loading="lazy" decoding="async"></div>
         </div>
         <span class="inquiry-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M21 3 10 14"/><path d="M21 3 14.5 21l-4.5-7-7-4.5z"/></svg></span>
         <div class="inquiry-headtext">
@@ -824,7 +815,7 @@
         <label for="inquiryName" data-i18n="inquiry_label_name">Ваше имя</label>
         <div class="field-with-check">
           <input type="text" id="inquiryName" autocomplete="name" aria-required="true" data-i18n-placeholder="inquiry_ph_name" placeholder="Иван Иванов">
-          <span class="field-check" aria-hidden="true">✔</span>
+          <span class="field-check" aria-hidden="true"></span>
         </div>
       </div>
 
@@ -832,7 +823,7 @@
         <label for="inquiryEmail" data-i18n="inquiry_label_email">Ваш email</label>
         <div class="field-with-check">
           <input type="email" id="inquiryEmail" autocomplete="email" inputmode="email" aria-required="true" aria-describedby="inquiryEmailInlineError" data-i18n-placeholder="inquiry_ph_email" placeholder="name@mail.com">
-          <span class="field-check" aria-hidden="true">✔</span>
+          <span class="field-check" aria-hidden="true"></span>
         </div>
         <span class="email-inline-error" id="inquiryEmailInlineError" data-i18n="inquiry_err_email_latin">Введите адрес латиницей, например name@mail.com</span>
       </div>
@@ -850,7 +841,7 @@
           </div>
           <div class="field-with-check phone-field-wrap">
             <input type="tel" id="inquiryPhoneNumber" inputmode="tel" placeholder="_ _ _&#160;&#160;_ _ _&#160;&#160;_ _ _">
-            <span class="field-check" aria-hidden="true">✔</span>
+            <span class="field-check" aria-hidden="true"></span>
           </div>
         </div>
       </div>
@@ -954,12 +945,13 @@
       <nav class="footer-links" aria-label="Меню в подвале" data-i18n-aria="aria_nav_footer">
         <a href="#services" data-i18n="nav_services">Услуги</a>
         <a href="#projects" data-i18n="nav_projects">Проекты</a>
+        <a href="#process" data-i18n="nav_process">Процесс</a>
         <a href="#contact" data-i18n="nav_contact">Контакты</a>
       </nav>
     </div>
   </div>
 </footer>
 
-<script src="../js/script.js?v=122" defer></script>
+<script src="../js/script.js?v=124" defer></script>
 </body>
 </html>

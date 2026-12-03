@@ -742,6 +742,8 @@
     transition:opacity .15s ease;
   }
   .order-field.is-valid .field-check{ opacity:1; }
+  /* the ✔ itself exists only while the field is valid (not even as hidden text before that) */
+  .order-field.is-valid .field-check::before{ content:"\2714"; }
 
   .email-inline-error{
     display:block;
@@ -2303,3 +2305,7 @@
   /* demo 6: beauty studio (rose) */
   #project6{ --fc:#D6457A; --fc2:#FF7FA8; --fs:#FDE4EE; }
   #project6 > .project-summary::before{ content:"6"; }
+
+  /* "Open … demo" buttons carry the project name: long in some languages, so they may wrap instead of pushing
+     the project column wider than a phone screen (.btn is nowrap everywhere else) */
+  .btn[href*="demos/"]{ white-space:normal; text-align:center; }
