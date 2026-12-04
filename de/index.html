@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <!-- LANGUAGE ON LOAD — the site always opens in English. A language page (pl/, de/, …) keeps its language only when
      the visitor has just picked it with the flags (same tab), comes back with Back/Forward, arrives from a search
-     engine, or is a search-engine crawler (so all seven languages stay findable). Reload (F5), bookmark, typed
+     engine, is opened by a link that names the language (?lang=de), or is a search-engine crawler (so all seven languages stay findable). Reload (F5), bookmark, typed
      address or a link from a messenger -> the English page, same #section. Nothing is kept between visits.
      Runs first, before anything is shown, so the other language never flashes. -->
 <script>
@@ -18,6 +18,7 @@
     if (navType === "back_forward") return "stay";
     if (navType === "reload") return "en";
     if (pickedAt && now - pickedAt < 60000) return "stay";                       // just chosen with a flag
+    if (new RegExp("[?&]lang=" + lang + "(&|$)").test(search)) return "stay";      // link that asks for this language (webworks-site gallery: /de/?lang=de)
     if (/[?&]_fresh=/.test(search) && okPath === path) return "stay";            // the cache check reloading a chosen page
     if (/^https?:\/\/([^\/]*\.)?(google|bing|duckduckgo|yahoo|yandex|ecosia|qwant|baidu|startpage|seznam|brave)\.[a-z.]+(\/|$)/i.test(referrer)) return "stay";
     return "en";
