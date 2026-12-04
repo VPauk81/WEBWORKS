@@ -444,4 +444,9 @@
   renderInbox();
   renderCountries();
   $("#phoneErr").textContent = tx("err.phone", country.digits);
+  /* Язык из адреса (?lang=de): сайт-портфолио открывает пример сразу на языке посетителя */
+  {
+    const urlLang = new URLSearchParams(location.search).get("lang");
+    if (urlLang && urlLang !== "en" && dict[urlLang]) setLang(urlLang);
+  }
 })();

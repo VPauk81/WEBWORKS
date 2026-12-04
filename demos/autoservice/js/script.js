@@ -525,4 +525,9 @@
       window.prompt(t("copy.btn"), url); // совсем старые браузеры — показать ссылку для ручного копирования
     }
   });
+  /* Язык из адреса (?lang=de): сайт-портфолио открывает пример сразу на языке посетителя */
+  {
+    const urlLang = new URLSearchParams(location.search).get("lang");
+    if (urlLang && urlLang !== "en" && dict[urlLang]) setLang(urlLang);
+  }
 })();

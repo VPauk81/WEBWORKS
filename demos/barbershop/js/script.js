@@ -825,4 +825,9 @@
   /* ---------- Старт ---------- */
   setLang("en");
   showStep(1, false);
+  /* Язык из адреса (?lang=de): сайт-портфолио открывает пример сразу на языке посетителя */
+  {
+    const urlLang = new URLSearchParams(location.search).get("lang");
+    if (urlLang && urlLang !== "en" && dict[urlLang]) setLang(urlLang);
+  }
 })();
