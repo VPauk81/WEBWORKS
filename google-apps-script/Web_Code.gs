@@ -936,7 +936,7 @@ const VISITS_SHEET_NAME = "Visits";
 // действие, "Путь посетителя" — всю цепочку. Порядок столбцов не менять:
 // на него завязаны индексы VCOL ниже. Новые поля — только в конец.
 const VISITS_HEADERS = [
-  "Дата/время", "Вход / выход", "Событие",
+  "Дата/время", "Вход / выход", "Событие", "Смотрели примеры",
   "Язык сайта", "Язык браузера", "Просмотр видео", "Часовой пояс (посетителя)",
   "Источник (домен)", "Referrer (полный)", "UTM Source", "UTM Medium",
   "UTM Campaign", "Устройство", "Разрешение экрана", "Страница",
@@ -947,10 +947,38 @@ const VISITS_HEADERS = [
 
 // Номера столбцов (0-based) листа "Visits"
 const VCOL = {
-  time: 0, raw: 1, event: 2, siteLang: 3, browserLang: 4, video: 5, timezone: 6,
-  domain: 7, device: 12, page: 14, ua: 15, country: 16,
-  localTime: 17, id: 18, path: 19, langs: 20, last: 21, rawKeep: 22
+  time: 0, raw: 1, event: 2, demos: 3, siteLang: 4, browserLang: 5, video: 6, timezone: 7,
+  domain: 8, device: 13, page: 15, ua: 16, country: 17,
+  localTime: 18, id: 19, path: 20, langs: 21, last: 22, rawKeep: 23
 };
+const DEMOS_HEADER = "Смотрели примеры";
+
+// Примеры работ: ключ (приходит с сайта) -> короткое имя в таблице. Порядок — как в портфолио
+const DEMO_NAMES = {
+  live: "ESP32 Firmware Studio (живой)",
+  autoservice: "AutoService",
+  barbershop: "Crown & Blade",
+  electronics: "VoltForge",
+  "business-tools": "OrderFlow",
+  "contact-forms": "ClearForm",
+  women: "Bloom"
+};
+const DEMO_KEYS = Object.keys(DEMO_NAMES);
+
+// Ячейка «Смотрели примеры»: все открытые примеры одной строкой, в порядке портфолио.
+// Открыли все — в начале «✅ Все 7:»
+function demosCellText_(keys) {
+  const list = DEMO_KEYS.filter(function(k){ return keys.indexOf(k) !== -1; });
+  if (!list.length) return "";
+  const names = list.map(function(k){ return DEMO_NAMES[k]; }).join(", ");
+  return (list.length === DEMO_KEYS.length ? "✅ Все " + DEMO_KEYS.length + ": " : list.length + " из " + DEMO_KEYS.length + ": ") + names;
+}
+
+// Текст ячейки -> ключи примеров (для дописывания нового)
+function demosFromCell_(text) {
+  const s = String(text || "");
+  return DEMO_KEYS.filter(function(k){ return s.indexOf(DEMO_NAMES[k]) !== -1; });
+}
 const VIDEO_HEADER = "Просмотр видео";
 const VIDEO_NOT_WATCHED = "— Видео не смотрел";
 
@@ -1083,6 +1111,8 @@ const EVENT_LABELS = {
   // Начали вводить свои данные в форме
   inquiry_started: "Пишут свои данные",
   inquiry_sent: "Отправили заявку",
+  // Открыл пример работы (в «Событии» — «Открыл пример: Bloom»)
+  demo_view: "Открыл пример",
   // Закрыли вкладку / ушли с сайта / свернули браузер
   site_left: "Покинул сайт"
 };
@@ -1094,6 +1124,7 @@ function eventLabel(key) {
 // Подпись -> технический ключ. Если подпись неизвестна (старые строки
 // могут хранить ключ как есть) — возвращаем её же
 function eventKeyFromLabel(label) {
+  if (String(label).indexOf(EVENT_LABELS.demo_view) === 0) return "demo_view";
   const found = Object.keys(EVENT_LABELS).find(function(key){ return EVENT_LABELS[key] === label; });
   return found || LEGACY_EVENT_LABELS[label] || label;
 }
@@ -1549,7 +1580,7 @@ function getOrCreateVisitsSheet(force) {
   // Заголовки и служебные ячейки проверяем не на каждое событие, а раз в 6 часов (и при ручном запуске setupVisitsSheet) —
   // иначе каждый визит тратит время на лишние чтения листа, и строка обновляется с задержкой
   const cache = CacheService.getScriptCache();
-  if (!force && sheet && cache.get("visits:ready:v4")) return sheet;
+  if (!force && sheet && cache.get("visits:ready:v5")) return sheet;
 
   if (!sheet) {
     sheet = ss.insertSheet(VISITS_SHEET_NAME);
@@ -1559,6 +1590,12 @@ function getOrCreateVisitsSheet(force) {
   // не пишем в Таблицу на каждое событие); новые столбцы — в конец,
   // существующие данные не трогаем.
   const hasAny = sheet.getLastRow() > 0;
+
+  // Один раз вставляем столбец "Смотрели примеры" сразу после "Событие":
+  // существующие данные сдвигаются вправо вместе со столбцами
+  if (hasAny && String(sheet.getRange(1, VCOL.demos + 1).getValue()) !== DEMOS_HEADER) {
+    sheet.insertColumnAfter(VCOL.event + 1);
+  }
 
   // Один раз вставляем столбец "Просмотр видео" после "Язык браузера":
   // существующие данные и галочки сдвигаются вправо вместе со столбцами
@@ -1579,6 +1616,7 @@ function getOrCreateVisitsSheet(force) {
     sheet.getRange(1, VCOL.country + 1).setBackground("#1baf7a").setFontColor("#ffffff");
     sheet.setColumnWidth(1, 190);
     sheet.setColumnWidth(VCOL.event + 1, 190);
+    sheet.setColumnWidth(VCOL.demos + 1, 260);
     sheet.setColumnWidth(VCOL.video + 1, 300);
     sheet.setColumnWidth(VCOL.raw + 1, 280);
     sheet.setColumnWidth(VCOL.timezone + 1, 170);
@@ -1596,7 +1634,7 @@ function getOrCreateVisitsSheet(force) {
   colA.setNumberFormat("@");
   colA.setHorizontalAlignment("right");
 
-  try { cache.put("visits:ready:v4", "1", 21600); } catch (e) { /* без кэша — проверяем при каждом обращении */ }
+  try { cache.put("visits:ready:v5", "1", 21600); } catch (e) { /* без кэша — проверяем при каждом обращении */ }
 
   return sheet;
 }
@@ -1802,7 +1840,10 @@ function logVisit(data) {
 
     const sheet = getOrCreateVisitsSheet();
     const now = new Date();
-    const label = eventLabel(data.event || "pageview");
+    const isDemo = data.event === "demo_view";
+    const demoKey = isDemo && DEMO_NAMES[data.demo] ? String(data.demo) : "";
+    if (isDemo && !demoKey) return;                       // неизвестный пример — не пишем
+    const label = isDemo ? eventLabel("demo_view") + ": " + DEMO_NAMES[demoKey] : eventLabel(data.event || "pageview");
     const visitId = String(data.visitId || "").trim();
     const lang = String(data.siteLang || "").trim();
     // Дата/время — по часам самого посетителя (его часовой пояс); если пояс неизвестен — по Варшаве
@@ -1835,7 +1876,7 @@ function logVisit(data) {
         newDiagEntry = true;
         sheet.getRange(row, VCOL.id + 1).setValue(visitId);
         sheet.getRange(row, VCOL.path + 1, 1, 2).setValues([["", ""]]);
-        sheet.getRange(row, VCOL.video + 1).setValue("").setBackground(null);
+        sheet.getRange(row, VCOL.video + 1).setValue("").setBackground(null); sheet.getRange(row, VCOL.demos + 1).setValue("").setBackground(null);
       }
 
     }
@@ -1852,6 +1893,13 @@ function logVisit(data) {
       if (lang && langs.indexOf(lang) === -1) langs.push(lang);
 
       sheet.getRange(row, VCOL.event + 1).setValue(safeCell_(cut_(label, 60)));
+      if (demoKey) {
+        const demosCell = sheet.getRange(row, VCOL.demos + 1);
+        const seen = demosFromCell_(demosCell.getValue());
+        if (seen.indexOf(demoKey) === -1) seen.push(demoKey);
+        const txt = demosCellText_(seen);
+        demosCell.setValue(txt).setBackground(txt.indexOf("✅") === 0 ? "#a5d6a7" : null);
+      }
       if (lang) sheet.getRange(row, VCOL.siteLang + 1).setValue(safeCell_(cut_(lang, 20)));
       sheet.getRange(row, VCOL.path + 1, 1, 3).setValues([[safeCell_(steps.join(" → ")), safeCell_(langs.join(", ")), nowText]]);
 
@@ -1867,6 +1915,7 @@ function logVisit(data) {
         data.diagnostic ? "ДИАГНОСТИКА" : "Вход/" + cityOfTz_(data.timezone) + " - вход " + timeOnly_(nowText),
         // Всё, что пришло из браузера, пишем через safeCell_ (значение на = + - @ не станет формулой) и с ограничением длины
         safeCell_(cut_(label, 60)),
+        demoKey ? demosCellText_([demoKey]) : "",   // Смотрели примеры
         safeCell_(cut_(lang, 20)),
         safeCell_(cut_(data.browserLang, 40)),
         "",                                    // Просмотр видео — заполняется позже
@@ -2321,14 +2370,14 @@ function archiveOldVisits() {
 // Срабатывают через уже установленный триггер checkStatusChanges
 // ("При редактировании") — отдельный триггер не нужен.
 // =======================
-const VISITS_CTRL = { keep: 24, all: 26, note: 28 };   // X, Z, AB
+const VISITS_CTRL = { keep: 25, all: 27, note: 29 };   // Y, AA, AC (после вставки «Смотрели примеры» сдвинулись на 1)
 const DASH_CTRL = { row: 3, keep: 1, all: 6 };         // A3, F3
 const CLEAR_NOTE_PROP = "VISITS_LAST_ACTION";
 
 function ensureVisitsControls_(sheet) {
 
-  if (sheet.getMaxColumns() < 29) {
-    sheet.insertColumnsAfter(sheet.getMaxColumns(), 29 - sheet.getMaxColumns());
+  if (sheet.getMaxColumns() < 30) {
+    sheet.insertColumnsAfter(sheet.getMaxColumns(), 30 - sheet.getMaxColumns());
   }
 
   if (String(sheet.getRange(1, VISITS_CTRL.keep, 1, 3).getValues()[0].join("")).trim() !== "") return;

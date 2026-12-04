@@ -1835,6 +1835,11 @@
       var saved = JSON.parse(sessionStorage.getItem("ww_visit") || "null");
       if (saved && saved.id && saved.sent) visitSession = saved;
     } catch (err) { /* storage unavailable — keep the visit in memory only */ }
+    // opened from the WebWorks site (?vid=…): continue its visit, so the sheet keeps one row per visitor
+    if (!visitSession){
+      var vid = new URLSearchParams(location.search).get("vid") || "";
+      if (/^[sv][a-z0-9]{8,30}$/.test(vid)) visitSession = { id: vid, sent: {} };
+    }
     if (!visitSession){
       visitSession = {
         id: "v" + Date.now().toString(36) + Math.random().toString(36).slice(2, 10),
@@ -1892,6 +1897,29 @@
     sentFunnelEvents[eventName] = true;
     sendVisitBeacon(eventName);
   }
+
+  // "Opened an example": a click on a demo / the live project — the sheet keeps the list of
+  // examples this visitor opened in one cell ("Смотрели примеры"). Each example once per visit.
+  function demoKeyOf(href){
+    var m = String(href || "").match(/\/demos\/([a-z-]+)\//);
+    if (m) return m[1];
+    return /luminous-profiterole\.netlify\.app/.test(String(href || "")) ? "live" : "";
+  }
+  document.addEventListener("click", function(e){
+    var a = e.target && e.target.closest ? e.target.closest("a[href]") : null;
+    var key = a ? demoKeyOf(a.href) : "";
+    if (!key || WEBWORKS_SCRIPT_URL.indexOf("REPLACE_WITH") !== -1 || !isRealVisit()) return;
+    try {
+      var session = getVisitSession();
+      if (session.sent["demo:" + key]) return;
+      session.sent["demo:" + key] = 1;
+      saveVisitSession();
+      var payload = Object.assign({ type: "visit", event: "demo_view", demo: key, visitId: session.id }, buildVisitorContext());
+      var fd = new URLSearchParams();
+      fd.append("data", JSON.stringify(payload));
+      fetch(WEBWORKS_SCRIPT_URL, { method: "POST", body: fd, keepalive: true }).catch(function(){});
+    } catch (err) { /* statistics must never break the site */ }
+  }, true);
 
   sendVisitBeacon("pageview");
   if (langSwitchRestore){ sendVisitBeacon("language_view"); }   // came here with the language switcher
