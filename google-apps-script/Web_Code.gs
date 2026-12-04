@@ -9,6 +9,8 @@
 
 // ID своей Google Таблицы (из её ссылки:
 // https://docs.google.com/spreadsheets/d/ЭТОТ_ID/edit)
+// Версия кода: меняется при каждом обновлении — проверить развертывание: адрес веб-приложения + ?action=version
+const CODE_VERSION = "2026-12-04 demos-column";
 const SPREADSHEET_ID = "1bF083S-JgnAWPtx_3f3_PAqDJgmBEAv5nFoEAeXHHhI";
 const SHEET_NAME = "Заявки";
 // Адрес владельца теперь берётся функцией getOwnerEmail_() (см. ниже): сначала из Свойства скрипта
@@ -53,6 +55,11 @@ function doGet(e) {
   // выбрать функцию setupVisitsSheet → ▶ Выполнить. Прежние ?action=stats и ?action=setup отключены.
   if (action === "stats" || action === "setup") {
     return jsonResponse_({ status: "error", message: "unavailable" });
+  }
+
+  // ?action=version — только номер версии кода (без данных): видно, что «Новая версия» развертывания действительно включена
+  if (action === "version") {
+    return jsonResponse_({ status: "ok", version: CODE_VERSION });
   }
 
   return ContentService.createTextOutput("OK");
