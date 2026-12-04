@@ -688,5 +688,45 @@
     <script src="js/i18n.js?v=3"></script>
     <script src="js/cars.js?v=2"></script>
     <script src="js/script.js?v=3"></script>
-  </body>
+  <!-- Кнопка «← Назад на WebWorks»: видна, только если страницу открыли с сайта webworks-site (ссылка с ?from=site).
+     Запоминается на время вкладки (смена языка/страницы не прячет её). Внутри окна-iframe на самом сайте не показывается. -->
+<script>
+(function () {
+  var SITE = "https://vpauk81.github.io/webworks-site/", KEY = "ww_from_site";
+  try {
+    if (/[?&]from=site(&|$)/.test(location.search)) sessionStorage.setItem(KEY, "1");
+    if (!sessionStorage.getItem(KEY) || window.top !== window) return;
+  } catch (e) { return; }
+  var T = { en: "Back to WebWorks", pl: "Wróć do WebWorks", de: "Zurück zu WebWorks", fr: "Retour à WebWorks",
+            it: "Torna a WebWorks", es: "Volver a WebWorks", ru: "Назад на WebWorks" };
+  var css = document.createElement("style");
+  css.textContent = ".ww-back{position:fixed;left:max(14px,env(safe-area-inset-left));bottom:max(14px,env(safe-area-inset-bottom));z-index:2147483000;" +
+    "display:inline-flex;align-items:center;gap:8px;padding:9px 16px 9px 10px;border-radius:999px;background:rgba(12,12,20,.9);color:#fff!important;" +
+    "font:600 14px/1.2 system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;text-decoration:none!important;border:1px solid rgba(184,255,92,.75);" +
+    "box-shadow:0 10px 30px rgba(0,0,0,.35),0 0 22px -6px rgba(184,255,92,.6);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);transition:transform .25s,box-shadow .25s}" +
+    ".ww-back i{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:#b8ff5c;color:#0b0b10;font-style:normal;font-weight:800}" +
+    "@media (hover:hover){.ww-back:hover{transform:translateY(-2px);box-shadow:0 14px 34px rgba(0,0,0,.4),0 0 28px -4px rgba(184,255,92,.8)}}" +
+    "@media print{.ww-back{display:none}}";
+  var a = document.createElement("a");
+  a.className = "ww-back"; a.rel = "noopener";
+  var shown = "";
+  function lang() {
+    var l = "";
+    try { if (typeof currentLanguage === "string") l = currentLanguage; } catch (e) {}
+    l = (l || document.documentElement.getAttribute("lang") || "en").slice(0, 2).toLowerCase();
+    return T[l] ? l : "en";
+  }
+  function update() {
+    var l = lang();
+    if (l === shown) return;
+    shown = l;
+    a.href = SITE + "?back=1&lang=" + l;
+    a.innerHTML = "<i>←</i>" + T[l];
+    a.setAttribute("aria-label", T[l]);
+  }
+  function mount() { document.head.appendChild(css); update(); document.body.appendChild(a); setInterval(update, 700); }
+  if (document.body) mount(); else document.addEventListener("DOMContentLoaded", mount);
+})();
+</script>
+</body>
 </html>
