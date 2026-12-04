@@ -1905,7 +1905,8 @@
     if (m) return m[1];
     return /luminous-profiterole\.netlify\.app/.test(String(href || "")) ? "live" : "";
   }
-  document.addEventListener("click", function(e){
+  function onDemoLink(e){
+    if (e.type === "auxclick" && e.button !== 1) return;          // middle button = "open in a new tab"
     var a = e.target && e.target.closest ? e.target.closest("a[href]") : null;
     var key = a ? demoKeyOf(a.href) : "";
     if (!key || WEBWORKS_SCRIPT_URL.indexOf("REPLACE_WITH") !== -1 || !isRealVisit()) return;
@@ -1919,7 +1920,9 @@
       fd.append("data", JSON.stringify(payload));
       fetch(WEBWORKS_SCRIPT_URL, { method: "POST", body: fd, keepalive: true }).catch(function(){});
     } catch (err) { /* statistics must never break the site */ }
-  }, true);
+  }
+  document.addEventListener("click", onDemoLink, true);
+  document.addEventListener("auxclick", onDemoLink, true);
 
   sendVisitBeacon("pageview");
   if (langSwitchRestore){ sendVisitBeacon("language_view"); }   // came here with the language switcher
