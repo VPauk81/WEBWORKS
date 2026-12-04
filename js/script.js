@@ -1905,6 +1905,25 @@
     if (m) return m[1];
     return /luminous-profiterole\.netlify\.app/.test(String(href || "")) ? "live" : "";
   }
+  // Examples open in the language of this page (?lang=de), like on the WebWorks site.
+  // The live project has ru / pl / en / de — any other language opens it in English.
+  // Came here from the WebWorks site? Pass from=site on, so the example shows "Back to WebWorks".
+  (function setDemoLinksLang(){
+    var lang = (document.documentElement.getAttribute("lang") || "en").slice(0, 2).toLowerCase();
+    var fromSite = false;
+    try { fromSite = sessionStorage.getItem("ww_from_site") === "1" || /[?&]from=site(&|$)/.test(location.search); } catch (err) {}
+    var links = document.querySelectorAll("a[href]");
+    for (var i = 0; i < links.length; i++){
+      var raw = links[i].getAttribute("href") || "";
+      var isLive = /luminous-profiterole\.netlify\.app/.test(raw);
+      if (!isLive && !/(^|\/)demos\/[a-z-]+\//.test(raw)) continue;
+      var l = isLive && ["ru", "pl", "en", "de"].indexOf(lang) === -1 ? "en" : lang;
+      var hi = raw.indexOf("#"), hash = hi >= 0 ? raw.slice(hi) : "", base = (hi >= 0 ? raw.slice(0, hi) : raw);
+      base = base.replace(/([?&])(lang|from)=[^&]*&?/g, "$1").replace(/[?&]$/, "");
+      links[i].setAttribute("href", base + (base.indexOf("?") === -1 ? "?" : "&") + "lang=" + l + (fromSite ? "&from=site" : "") + hash);
+    }
+  })();
+
   function onDemoLink(e){
     if (e.type === "auxclick" && e.button !== 1) return;          // middle button = "open in a new tab"
     var a = e.target && e.target.closest ? e.target.closest("a[href]") : null;
