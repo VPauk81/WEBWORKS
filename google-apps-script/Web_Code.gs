@@ -1704,11 +1704,19 @@ function setDiagTime_(sheet, row, startText, endText) {
     cell.setHorizontalAlignment("right");          // как у всех остальных строк
     cell.setValue(startText);
     sheet.getRange(row, VCOL.raw + 1).setValue("ДИАГНОСТИКА");
+    highlightDiag_(sheet, row);
     return;
   }
 
   sheet.getRange(row, VCOL.raw + 1).setValue("ДИАГНОСТИКА – " + timeOnly_(endText));
+  highlightDiag_(sheet, row);
 
+}
+
+// Ячейка «ДИАГНОСТИКА» всегда подсвечена (жёлтый фон, красный жирный текст) — ставится заново при КАЖДОЙ записи,
+// поэтому цвет возвращается, даже если раньше потерялся
+function highlightDiag_(sheet, row) {
+  sheet.getRange(row, VCOL.raw + 1).setBackground("#ffd54f").setFontWeight("bold").setFontColor("#b71c1c");
 }
 
 // Переносит строку ДИАГНОСТИКА в самый низ листа (вызывается при новом заходе владельца)
@@ -1722,9 +1730,12 @@ function moveDiagToEnd_(sheet) {
     const found = sheet.getRange(2, VCOL.raw + 1, last - 1, 1)
       .createTextFinder("ДИАГНОСТИКА").matchEntireCell(false).findNext();
 
-    if (!found || found.getRow() === last) return;
+    if (!found) return;
 
-    sheet.moveRows(sheet.getRange(found.getRow(), 1, 1, VISITS_HEADERS.length), last + 1);
+    if (found.getRow() !== last) {
+      sheet.moveRows(sheet.getRange(found.getRow(), 1, 1, VISITS_HEADERS.length), last + 1);
+    }
+    highlightDiag_(sheet, sheet.getLastRow());   // после переноса строка ДИАГНОСТИКА — последняя
 
   } catch (e) {
     // перенос — только удобство, на запись визита не влияет
@@ -1881,9 +1892,7 @@ function logVisit(data) {
       const lastRow = sheet.getLastRow();
 
       // ячейка «ДИАГНОСТИКА» — другого цвета, чтобы тестовые заходы сразу бросались в глаза
-      if (data.diagnostic) {
-        sheet.getRange(lastRow, VCOL.raw + 1).setBackground("#ffd54f").setFontWeight("bold").setFontColor("#b71c1c");
-      }
+      if (data.diagnostic) highlightDiag_(sheet, lastRow);
 
       sheet.getRange(lastRow, 1, 1, VISITS_HEADERS.length).setWrapStrategy(SpreadsheetApp.WrapStrategy.CLIP);
       sheet.setRowHeight(lastRow, 21);
@@ -1894,8 +1903,9 @@ function logVisit(data) {
       }
     }
 
-    // ДИАГНОСТИКА остаётся на своём месте, пока вы не зашли снова; при новом заходе опускается в самый низ списка
-    if (data.diagnostic && newDiagEntry) moveDiagToEnd_(sheet);
+    // ДИАГНОСТИКА всегда последняя строка листа: опускается в самый низ и при новом заходе владельца,
+    // и когда ниже неё появился новый посетитель
+    if (newDiagEntry || (!data.diagnostic && !row)) moveDiagToEnd_(sheet);
 
     SpreadsheetApp.flush();
 
