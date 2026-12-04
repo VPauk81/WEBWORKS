@@ -1194,7 +1194,7 @@
     if (frame && frame.classList){ frame.classList.toggle("is-portrait", portrait); }
     v.setAttribute("data-poster", ASSET_BASE + "images/video-poster-" + key + ".jpg?v=5");
     if (v.getAttribute("data-near")){ v.setAttribute("poster", v.getAttribute("data-poster")); }
-    var file = ASSET_BASE + "videos/webworks-" + key + ".mp4?v=10";
+    var file = ASSET_BASE + "videos/webworks-" + key + ".mp4?v=11";
     var source = document.getElementById("introVideoSrc");
     var fallback = document.getElementById("introVideoFallback");
     if (source){ source.setAttribute("src", file); } else { v.setAttribute("src", file); }
