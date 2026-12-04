@@ -1809,10 +1809,10 @@
   // Only count real visitors: the live GitHub Pages address, not a local
   // copy (file://, VS Code Live Server on 127.0.0.1) and not automated
   // browsers (tests, Lighthouse) — those were inflating the statistics.
-  // Visit statistics are switched OFF for now (no beacons are sent at all: page views, language changes,
-  // form funnel, leaving the page, video progress). Inquiries are NOT affected — they use their own fetch.
-  // To switch the statistics back on, set STATS_ENABLED = true (e.g. once a consent solution is decided).
-  var STATS_ENABLED = false;
+  // Visit statistics ON (switched back on 2026-12-04 at the owner's request): page views, language changes,
+  // form funnel, leaving the page, video progress -> the Visits sheet. Inquiries use their own fetch either way.
+  // To switch the statistics off again, set STATS_ENABLED = false.
+  var STATS_ENABLED = true;
   function isRealVisit(){
     if (!STATS_ENABLED) return false;
     // the live site counts as a visitor; the owner's local copy is sent too, but only as the single "ДИАГНОСТИКА" row
