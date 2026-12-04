@@ -34,7 +34,7 @@ HEAD_COMMON = """<link rel="icon" id="favicon" href="data:image/svg+xml,%3Csvg x
 <noscript><link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&amp;family=Inter:wght@400;500;600&amp;family=Unbounded:wght@800&amp;display=swap" rel="stylesheet"></noscript>
 <script src="../../js/emblem.js?v=1" defer></script>"""
 
-BRAND = """<a href="../" class="brand"><i class="brand-mark" data-emblem></i>Web<span>Works</span></a>"""
+BRAND = """<a href="../" class="brand" aria-label="WEBWORKS"><i class="brand-mark" data-emblem aria-hidden="true"></i>Web<span>Works</span></a>"""
 
 
 def fail(msg):

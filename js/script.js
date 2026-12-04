@@ -116,7 +116,7 @@
       p6_feat_1: "7 languages: EN / PL / DE / FR / IT / ES / RU", p6_feat_2: "Try a nail shade and add it to your booking",
       p6_feat_3: "Pick a master, a day and a time, then confirm", p6_feat_4: "Works on phones, tablets and computers",
       p6_cta: "Open beauty studio example",
-      alt_p6: "Bloom beauty studio example site: pink home page with 'Book a visit' and 'Try a nail shade' buttons",
+      alt_p6: "Bloom — beauty studio example site",
       p5_mock_title: "New Order", p5_label_name: "Name", p5_ph_name: "John Smith",
       p5_label_email: "Email", p5_ph_email: "name@mail.com",
       p5_label_phone: "Phone", p5_ph_phone: "512 345 678",
@@ -148,7 +148,7 @@
       case_sol_4: "Orders land in a spreadsheet with an ID and status; the client gets an email in their language at every status change",
       case_result_t: "Result",
       case_result_d: "The customer builds the order and sees the price on their own — in their language, on a phone or a computer. I get a complete, structured order in a spreadsheet and by email, and the customer is kept up to date automatically.",
-      case_fact_langs: "site languages",
+      case_fact_langs: "languages on the Firmware Studio site",
       case_fact_countries: "countries in the phone picker",
       case_fact_statuses: "order statuses with auto-emails",
       case_fact_bp: "Lighthouse Best Practices",
@@ -167,7 +167,7 @@
 
       share_copy: "Copy Link", mock_demo: "example", share_email: "Email", share_copied: "Copied!", share_button: "Share", share_channel_title: "Share the site",
 
-      contact_line1: "Have a project?", contact_line2: "Let's discuss it together.", contact_cta: "Start a Project",
+      contact_line1: "Have a project?", contact_line2: "Let's discuss it together.", contact_cta: "Contact me",
 
       inquiry_title: "Tell me about your project", inquiry_intro: "Write in whatever language is easiest for you — describe what you want, and I'll reply by email within 24 hours.",
       inquiry_label_name: "Your name", inquiry_ph_name: "John Smith",
@@ -198,9 +198,9 @@
       aria_nav_main: "Main menu", aria_nav_footer: "Footer menu",
       aria_lang: "Language",
       alt_hero: "Hands typing program code on a laptop",
-      alt_featured: "Screenshot of the live Arduino / ESP32 Firmware Studio site, where customers order device firmware online",
-      alt_p1: "AutoService car-repair example site: home page with a 'Book a service' button and a tachometer graphic",
-      alt_p2: "Crown & Blade barbershop example site: home page with a barber pole and a 'Book your chair' button", alt_p3: "VoltForge electronics example site: home page with an ESP32 weather-station panel and a configurator button", alt_p4: "OrderFlow order-management example site: home page with a list of orders and their statuses", alt_p5: "ClearForm contact-form example site: home page with a checked form — name, e-mail and phone with a country flag",
+      alt_featured: "Arduino / ESP32 Firmware Studio — live site",
+      alt_p1: "AutoService — car repair example site",
+      alt_p2: "Crown & Blade — barbershop example site", alt_p3: "VoltForge — electronics example site", alt_p4: "OrderFlow — order management example", alt_p5: "ClearForm — contact form example",
       title_p5_demo: "Example interface — not a live order form",
       title_inquiry_submit: "Sends your message"
     },
@@ -278,7 +278,7 @@
       p6_feat_1: "7 języków: EN / PL / DE / FR / IT / ES / RU", p6_feat_2: "Wypróbuj kolor paznokci i dodaj go do rezerwacji",
       p6_feat_3: "Wybierz mistrzynię, dzień i godzinę, a potem potwierdź", p6_feat_4: "Działa na telefonach, tabletach i komputerach",
       p6_cta: "Otwórz przykład salonu urody",
-      alt_p6: "Przykładowa strona studia urody Bloom: różowa strona główna z przyciskami rezerwacji i wyboru koloru paznokci",
+      alt_p6: "Bloom — przykładowa strona salonu urody",
       p5_mock_title: "Nowe zamówienie", p5_label_name: "Imię", p5_ph_name: "Jan Kowalski",
       p5_label_email: "E-mail", p5_ph_email: "imie@mail.com",
       p5_label_phone: "Telefon", p5_ph_phone: "512 345 678",
@@ -310,7 +310,7 @@
       case_sol_4: "Zamówienia trafiają do arkusza z numerem i statusem; klient dostaje e-mail w swoim języku przy każdej zmianie statusu",
       case_result_t: "Efekt",
       case_result_d: "Klient sam składa zamówienie i widzi cenę — w swoim języku, na telefonie lub komputerze. Ja dostaję kompletne, uporządkowane zamówienie w arkuszu i na e-mail, a klient jest automatycznie informowany o postępach.",
-      case_fact_langs: "języki strony",
+      case_fact_langs: "języki strony Firmware Studio",
       case_fact_countries: "krajów w wyborze numeru",
       case_fact_statuses: "statusów z automatycznym e-mailem",
       case_fact_bp: "Lighthouse: dobre praktyki",
@@ -329,7 +329,7 @@
 
       share_copy: "Kopiuj link", mock_demo: "przykład", share_email: "E-mail", share_copied: "Skopiowano!", share_button: "Udostępnij", share_channel_title: "Udostępnij stronę",
 
-      contact_line1: "Masz projekt?", contact_line2: "Omówmy to razem.", contact_cta: "Rozpocznij projekt",
+      contact_line1: "Masz projekt?", contact_line2: "Omówmy to razem.", contact_cta: "Skontaktuj się ze mną",
 
       inquiry_title: "Opowiedz mi o swoim projekcie", inquiry_intro: "Pisz w języku, który jest dla Ciebie najwygodniejszy — opisz, czego potrzebujesz, a odpowiem e-mailem w ciągu 24 godzin.",
       inquiry_label_name: "Twoje imię", inquiry_ph_name: "Jan Kowalski",
@@ -359,9 +359,9 @@
       aria_nav_main: "Menu główne", aria_nav_footer: "Menu w stopce",
       aria_lang: "Język",
       alt_hero: "Dłonie piszące kod programu na laptopie",
-      alt_featured: "Zrzut ekranu działającej strony Arduino / ESP32 Firmware Studio, na której klienci zamawiają oprogramowanie urządzeń online",
-      alt_p1: "Przykładowa strona warsztatu AutoService: strona główna z przyciskiem rezerwacji wizyty i grafiką obrotomierza",
-      alt_p2: "Przykładowa strona barbershopu Crown & Blade: strona główna ze słupkiem barberskim i przyciskiem rezerwacji", alt_p3: "Przykładowa strona elektroniki VoltForge: strona główna z panelem stacji pogodowej ESP32 i przyciskiem konfiguratora", alt_p4: "Przykładowa strona OrderFlow do obsługi zamówień: strona główna z listą zamówień i ich statusami", alt_p5: "Przykładowa strona formularzy ClearForm: strona główna ze sprawdzonym formularzem — imię, e-mail i telefon z flagą kraju",
+      alt_featured: "Arduino / ESP32 Firmware Studio — działająca strona",
+      alt_p1: "AutoService — przykładowa strona warsztatu samochodowego",
+      alt_p2: "Crown & Blade — przykładowa strona barbershopu", alt_p3: "VoltForge — przykładowa strona z elektroniką", alt_p4: "OrderFlow — przykładowy system obsługi zamówień", alt_p5: "ClearForm — przykładowy formularz kontaktowy",
       title_p5_demo: "Przykładowy interfejs — to nie jest prawdziwy formularz zamówienia",
       title_inquiry_submit: "Wysyła Twoją wiadomość"
     },
@@ -439,7 +439,7 @@
       p6_feat_1: "7 Sprachen: EN / PL / DE / FR / IT / ES / RU", p6_feat_2: "Nagelfarbe ausprobieren und zur Buchung hinzufügen",
       p6_feat_3: "Meisterin, Tag und Uhrzeit wählen und bestätigen", p6_feat_4: "Funktioniert auf Smartphones, Tablets und Computern",
       p6_cta: "Beautysalon-Beispiel öffnen",
-      alt_p6: "Beispiel-Website des Beautystudios Bloom: rosa Startseite mit Buttons zur Terminbuchung und zum Testen einer Nagelfarbe",
+      alt_p6: "Bloom – Beispiel-Website eines Beautystudios",
       p5_mock_title: "Neue Bestellung", p5_label_name: "Name", p5_ph_name: "Max Mustermann",
       p5_label_email: "E-Mail", p5_ph_email: "name@mail.com",
       p5_label_phone: "Telefon", p5_ph_phone: "123 4567890",
@@ -471,7 +471,7 @@
       case_sol_4: "Bestellungen landen mit Nummer und Status in einer Tabelle; der Kunde bekommt bei jeder Statusänderung eine E-Mail in seiner Sprache",
       case_result_t: "Ergebnis",
       case_result_d: "Der Kunde stellt die Bestellung selbst zusammen und sieht den Preis — in seiner Sprache, am Handy oder am Computer. Ich erhalte eine vollständige, strukturierte Bestellung in der Tabelle und per E-Mail, und der Kunde wird automatisch auf dem Laufenden gehalten.",
-      case_fact_langs: "Sprachen der Website",
+      case_fact_langs: "Sprachen der Firmware-Studio-Website",
       case_fact_countries: "Länder bei der Vorwahl-Auswahl",
       case_fact_statuses: "Bestellstatus mit automatischer E-Mail",
       case_fact_bp: "Lighthouse Best Practices",
@@ -490,7 +490,7 @@
 
       share_copy: "Link kopieren", mock_demo: "Beispiel", share_email: "E-Mail", share_copied: "Kopiert!", share_button: "Teilen", share_channel_title: "Seite teilen",
 
-      contact_line1: "Haben Sie ein Projekt?", contact_line2: "Besprechen wir es gemeinsam.", contact_cta: "Projekt starten",
+      contact_line1: "Haben Sie ein Projekt?", contact_line2: "Besprechen wir es gemeinsam.", contact_cta: "Kontaktieren Sie mich",
 
       inquiry_title: "Erzählen Sie mir von Ihrem Projekt", inquiry_intro: "Schreiben Sie in der Sprache, die Ihnen am leichtesten fällt — beschreiben Sie, was Sie brauchen, und ich antworte per E-Mail innerhalb von 24 Stunden.",
       inquiry_label_name: "Ihr Name", inquiry_ph_name: "Max Mustermann",
@@ -520,9 +520,9 @@
       aria_nav_main: "Hauptmenü", aria_nav_footer: "Fußzeilenmenü",
       aria_lang: "Sprache",
       alt_hero: "Hände tippen Programmcode auf einem Laptop",
-      alt_featured: "Screenshot der Live-Website Arduino / ESP32 Firmware Studio, auf der Kunden Gerätefirmware online bestellen",
-      alt_p1: "Beispiel-Website der Autowerkstatt AutoService: Startseite mit Button zur Terminbuchung und Drehzahlmesser-Grafik",
-      alt_p2: "Beispiel-Website des Barbershops Crown & Blade: Startseite mit Barber-Pole und Buchungs-Button", alt_p3: "Beispiel-Website für Elektronik VoltForge: Startseite mit ESP32-Wetterstation und Button zum Konfigurator", alt_p4: "Beispiel-Website OrderFlow für Bestellverwaltung: Startseite mit einer Liste von Bestellungen und ihrem Status", alt_p5: "Beispiel-Website für Kontaktformulare ClearForm: Startseite mit geprüftem Formular — Name, E-Mail und Telefon mit Länderflagge",
+      alt_featured: "Arduino / ESP32 Firmware Studio – Live-Website",
+      alt_p1: "AutoService – Beispiel-Website einer Autowerkstatt",
+      alt_p2: "Crown & Blade – Beispiel-Website eines Barbershops", alt_p3: "VoltForge – Beispiel-Website für Elektronik", alt_p4: "OrderFlow – Beispiel für Bestellverwaltung", alt_p5: "ClearForm – Beispiel für ein Kontaktformular",
       title_p5_demo: "Beispieloberfläche — kein echtes Bestellformular",
       title_inquiry_submit: "Sendet Ihre Nachricht"
     },
@@ -600,7 +600,7 @@
       p6_feat_1: "7 langues : EN / PL / DE / FR / IT / ES / RU", p6_feat_2: "Essayez une teinte et ajoutez-la à votre réservation",
       p6_feat_3: "Choisissez la praticienne, le jour et l'heure, puis confirmez", p6_feat_4: "Fonctionne sur téléphone, tablette et ordinateur",
       p6_cta: "Ouvrir l'exemple de l'institut de beauté",
-      alt_p6: "Site d'exemple du studio de beauté Bloom : page d'accueil rose avec des boutons de réservation et d'essai de teinte de vernis",
+      alt_p6: "Bloom — site d'exemple d'un institut de beauté",
       p5_mock_title: "Nouvelle commande", p5_label_name: "Nom", p5_ph_name: "Jean Dupont",
       p5_label_email: "E-mail", p5_ph_email: "nom@mail.com",
       p5_label_phone: "Téléphone", p5_ph_phone: "512 345 678",
@@ -632,7 +632,7 @@
       case_sol_4: "Les commandes arrivent dans un tableur avec numéro et statut ; le client reçoit un e-mail dans sa langue à chaque changement",
       case_result_t: "Résultat",
       case_result_d: "Le client compose sa commande et voit le prix tout seul — dans sa langue, sur téléphone ou ordinateur. Je reçois une commande complète et structurée dans un tableur et par e-mail, et le client est informé automatiquement.",
-      case_fact_langs: "langues du site",
+      case_fact_langs: "langues du site Firmware Studio",
       case_fact_countries: "pays dans le choix du téléphone",
       case_fact_statuses: "statuts avec e-mail automatique",
       case_fact_bp: "Lighthouse : bonnes pratiques",
@@ -651,7 +651,7 @@
 
       share_copy: "Copier le lien", mock_demo: "exemple", share_email: "E-mail", share_copied: "Copié !", share_button: "Partager", share_channel_title: "Partager le site",
 
-      contact_line1: "Vous avez un projet ?", contact_line2: "Discutons-en ensemble.", contact_cta: "Lancer un projet",
+      contact_line1: "Vous avez un projet ?", contact_line2: "Discutons-en ensemble.", contact_cta: "Me contacter",
 
       inquiry_title: "Parlez-moi de votre projet", inquiry_intro: "Écrivez dans la langue qui vous convient — décrivez ce que vous voulez et je vous réponds par e-mail sous 24 heures.",
       inquiry_label_name: "Votre nom", inquiry_ph_name: "Jean Dupont",
@@ -681,9 +681,9 @@
       aria_nav_main: "Menu principal", aria_nav_footer: "Menu de bas de page",
       aria_lang: "Langue",
       alt_hero: "Mains tapant du code sur un ordinateur portable",
-      alt_featured: "Capture d'écran du site en ligne Arduino / ESP32 Firmware Studio, où les clients commandent le firmware de leurs appareils",
-      alt_p1: "Site d'exemple du garage AutoService : page d'accueil avec un bouton de prise de rendez-vous et un compte-tours",
-      alt_p2: "Site d'exemple du barbier Crown & Blade : page d'accueil avec une enseigne de barbier et un bouton de réservation", alt_p3: "Site d'exemple d'électronique VoltForge : page d'accueil avec le tableau d'une station météo ESP32 et un bouton vers le configurateur", alt_p4: "Site d'exemple OrderFlow de gestion des commandes : page d'accueil avec une liste de commandes et leurs statuts", alt_p5: "Site d'exemple de formulaires ClearForm : page d'accueil avec un formulaire vérifié — nom, e-mail et téléphone avec drapeau du pays",
+      alt_featured: "Arduino / ESP32 Firmware Studio — site en ligne",
+      alt_p1: "AutoService — site d'exemple d'un garage automobile",
+      alt_p2: "Crown & Blade — site d'exemple d'un barbier", alt_p3: "VoltForge — site d'exemple d'électronique", alt_p4: "OrderFlow — exemple de gestion des commandes", alt_p5: "ClearForm — exemple de formulaire de contact",
       title_p5_demo: "Interface d'exemple — pas un vrai formulaire de commande",
       title_inquiry_submit: "Envoie votre message"
     },
@@ -761,7 +761,7 @@
       p6_feat_1: "7 lingue: EN / PL / DE / FR / IT / ES / RU", p6_feat_2: "Prova un colore e aggiungilo alla prenotazione",
       p6_feat_3: "Scegli la specialista, il giorno e l'ora, poi conferma", p6_feat_4: "Funziona su telefono, tablet e computer",
       p6_cta: "Apri l'esempio del centro estetico",
-      alt_p6: "Sito di esempio dello studio di bellezza Bloom: pagina iniziale rosa con i pulsanti di prenotazione e di prova del colore unghie",
+      alt_p6: "Bloom — sito di esempio di un centro estetico",
       p5_mock_title: "Nuovo ordine", p5_label_name: "Nome", p5_ph_name: "Mario Rossi",
       p5_label_email: "E-mail", p5_ph_email: "nome@mail.com",
       p5_label_phone: "Telefono", p5_ph_phone: "512 345 678",
@@ -793,7 +793,7 @@
       case_sol_4: "Gli ordini finiscono in un foglio con numero e stato; il cliente riceve un'e-mail nella sua lingua a ogni cambio",
       case_result_t: "Risultato",
       case_result_d: "Il cliente compone l'ordine e vede il prezzo da solo — nella sua lingua, da telefono o computer. Io ricevo un ordine completo e ordinato in un foglio di calcolo e via e-mail, e il cliente viene aggiornato automaticamente.",
-      case_fact_langs: "lingue del sito",
+      case_fact_langs: "lingue del sito Firmware Studio",
       case_fact_countries: "paesi nel selettore telefonico",
       case_fact_statuses: "stati con e-mail automatica",
       case_fact_bp: "Lighthouse: buone pratiche",
@@ -812,7 +812,7 @@
 
       share_copy: "Copia link", mock_demo: "esempio", share_email: "E-mail", share_copied: "Copiato!", share_button: "Condividi", share_channel_title: "Condividi il sito",
 
-      contact_line1: "Hai un progetto?", contact_line2: "Parliamone insieme.", contact_cta: "Avvia un progetto",
+      contact_line1: "Hai un progetto?", contact_line2: "Parliamone insieme.", contact_cta: "Contattami",
 
       inquiry_title: "Parlami del tuo progetto", inquiry_intro: "Scrivi nella lingua che preferisci — descrivi cosa ti serve e ti rispondo via e-mail entro 24 ore.",
       inquiry_label_name: "Il tuo nome", inquiry_ph_name: "Mario Rossi",
@@ -842,9 +842,9 @@
       aria_nav_main: "Menu principale", aria_nav_footer: "Menu a piè di pagina",
       aria_lang: "Lingua",
       alt_hero: "Mani che scrivono codice su un portatile",
-      alt_featured: "Schermata del sito online Arduino / ESP32 Firmware Studio, dove i clienti ordinano il firmware dei dispositivi",
-      alt_p1: "Sito di esempio dell'officina AutoService: pagina iniziale con il pulsante di prenotazione e un contagiri",
-      alt_p2: "Sito di esempio del barbiere Crown & Blade: pagina iniziale con l'insegna da barbiere e il pulsante di prenotazione", alt_p3: "Sito di esempio di elettronica VoltForge: pagina iniziale con il pannello di una stazione meteo ESP32 e il pulsante del configuratore", alt_p4: "Sito di esempio OrderFlow per la gestione degli ordini: pagina iniziale con un elenco di ordini e i loro stati", alt_p5: "Sito di esempio di moduli di contatto ClearForm: pagina iniziale con un modulo verificato — nome, e-mail e telefono con la bandiera del paese",
+      alt_featured: "Arduino / ESP32 Firmware Studio — sito online",
+      alt_p1: "AutoService — sito di esempio di un'officina auto",
+      alt_p2: "Crown & Blade — sito di esempio di un barbiere", alt_p3: "VoltForge — sito di esempio di elettronica", alt_p4: "OrderFlow — esempio di gestione ordini", alt_p5: "ClearForm — esempio di modulo di contatto",
       title_p5_demo: "Interfaccia di esempio — non è un vero modulo d'ordine",
       title_inquiry_submit: "Invia il tuo messaggio"
     },
@@ -922,7 +922,7 @@
       p6_feat_1: "7 idiomas: EN / PL / DE / FR / IT / ES / RU", p6_feat_2: "Prueba un color de uñas y añádelo a tu reserva",
       p6_feat_3: "Elige profesional, día y hora, y confirma", p6_feat_4: "Funciona en móviles, tabletas y ordenadores",
       p6_cta: "Abrir el ejemplo del salón de belleza",
-      alt_p6: "Sitio de ejemplo del estudio de belleza Bloom: página de inicio rosa con botones para reservar y probar un color de uñas",
+      alt_p6: "Bloom — sitio de ejemplo de un salón de belleza",
       p5_mock_title: "Nuevo pedido", p5_label_name: "Nombre", p5_ph_name: "Juan García",
       p5_label_email: "Correo", p5_ph_email: "nombre@mail.com",
       p5_label_phone: "Teléfono", p5_ph_phone: "512 345 678",
@@ -954,7 +954,7 @@
       case_sol_4: "Los pedidos llegan a una hoja con número y estado; el cliente recibe un correo en su idioma en cada cambio",
       case_result_t: "Resultado",
       case_result_d: "El cliente arma su pedido y ve el precio por sí mismo, en su idioma, desde el móvil o el ordenador. Yo recibo un pedido completo y ordenado en una hoja de cálculo y por correo, y el cliente está informado automáticamente.",
-      case_fact_langs: "idiomas del sitio",
+      case_fact_langs: "idiomas del sitio Firmware Studio",
       case_fact_countries: "países en el selector de teléfono",
       case_fact_statuses: "estados con correo automático",
       case_fact_bp: "Lighthouse: buenas prácticas",
@@ -973,7 +973,7 @@
 
       share_copy: "Copiar enlace", mock_demo: "ejemplo", share_email: "Correo", share_copied: "¡Copiado!", share_button: "Compartir", share_channel_title: "Compartir el sitio",
 
-      contact_line1: "¿Tienes un proyecto?", contact_line2: "Hablémoslo juntos.", contact_cta: "Iniciar un proyecto",
+      contact_line1: "¿Tienes un proyecto?", contact_line2: "Hablémoslo juntos.", contact_cta: "Contáctame",
 
       inquiry_title: "Cuéntame tu proyecto", inquiry_intro: "Escribe en el idioma que te resulte más cómodo: describe lo que quieres y te responderé por correo en 24 horas.",
       inquiry_label_name: "Tu nombre", inquiry_ph_name: "Juan García",
@@ -1003,9 +1003,9 @@
       aria_nav_main: "Menú principal", aria_nav_footer: "Menú del pie",
       aria_lang: "Idioma",
       alt_hero: "Manos escribiendo código en un portátil",
-      alt_featured: "Captura del sitio en funcionamiento Arduino / ESP32 Firmware Studio, donde los clientes encargan el firmware de sus dispositivos",
-      alt_p1: "Sitio de ejemplo del taller AutoService: página de inicio con un botón para pedir cita y un cuentarrevoluciones",
-      alt_p2: "Sitio de ejemplo de la barbería Crown & Blade: página de inicio con el poste de barbero y un botón de reserva", alt_p3: "Sitio de ejemplo de electrónica VoltForge: página de inicio con el panel de una estación meteorológica ESP32 y un botón al configurador", alt_p4: "Sitio de ejemplo OrderFlow de gestión de pedidos: página de inicio con una lista de pedidos y sus estados", alt_p5: "Sitio de ejemplo de formularios ClearForm: página de inicio con un formulario comprobado — nombre, correo y teléfono con la bandera del país",
+      alt_featured: "Arduino / ESP32 Firmware Studio — sitio en funcionamiento",
+      alt_p1: "AutoService — sitio de ejemplo de un taller mecánico",
+      alt_p2: "Crown & Blade — sitio de ejemplo de una barbería", alt_p3: "VoltForge — sitio de ejemplo de electrónica", alt_p4: "OrderFlow — ejemplo de gestión de pedidos", alt_p5: "ClearForm — ejemplo de formulario de contacto",
       title_p5_demo: "Interfaz de ejemplo: no es un formulario de pedido real",
       title_inquiry_submit: "Envía tu mensaje"
     },
@@ -1027,7 +1027,7 @@
       services_title: "Услуги",
       services_intro: "Четыре направления работы — в нужном сочетании для каждого бизнеса.",
       srv_1_t: "Сайты для бизнеса", srv_1_d: "Сайты компаний и лендинги: понятные и быстрые страницы, которые ясно объясняют, чем вы занимаетесь, и облегчают связь с вами.", srv_2_t: "Калькуляторы и конфигураторы", srv_2_d: "Онлайн-калькуляторы цены и пошаговые конфигураторы продукции, которыми клиенты пользуются самостоятельно.", srv_3_t: "Системы заказов", srv_3_d: "Формы заказов и заявок, которые собирают именно то, что вам нужно, и передают каждую заявку прямо вам.", srv_4_t: "Веб-приложения на заказ", srv_4_d: "Небольшие веб-инструменты, созданные под реальные процессы вашего бизнеса.",
-      addons_title: "Добавляется там, где это полезно", addon_1_t: "Интеграция с Google Sheets", addon_1_d: "Заказы и заявки из форм сохраняются в таблицу, которой вы уже пользуетесь.", addon_2_t: "Автоматические email-уведомления", addon_2_d: "Вы и ваш клиент получаете уведомление в момент оформления заказа.", addon_3_t: "Mobile-first дизайн", addon_3_d: "Каждый проект создаётся и тестируется в первую очередь на телефоне.",
+      addons_title: "Добавляется там, где это полезно", addon_1_t: "Интеграция с Google Sheets", addon_1_d: "Заказы и заявки из форм сохраняются в таблицу, которой вы уже пользуетесь.", addon_2_t: "Автоматические email-уведомления", addon_2_d: "Вы и ваш клиент получаете уведомление в момент оформления заказа.", addon_3_t: "Адаптивный дизайн", addon_3_d: "Каждый проект создаётся и тестируется в первую очередь на телефоне.",
       prices_title: "Цены", prices_intro: "Стартовые цены на три самых частых проекта.", price_from: "от", price_1_t: "Сайт-визитка", price_1_d: "Одностраничный сайт, который представляет вас, ваши услуги и способы связи.", price_1_f1: "Одна страница с услугами и контактами", price_1_f2: "Форма связи или ссылки на мессенджеры", price_f_devices: "Адаптирован под телефоны, планшеты и компьютеры", price_2_t: "Сайт для бизнеса", price_2_d: "Сайт из нескольких страниц для компании, которая хочет подробно рассказать о своих услугах.", price_2_f1: "Несколько страниц: услуги, цены, о компании, контакты", price_2_f2: "Форма заявки или записи", price_3_t: "Калькулятор / конфигуратор", price_3_d: "Онлайн-калькулятор или пошаговый конфигуратор, который сразу показывает клиенту цену.", price_3_f1: "Калькулятор цены или пошаговый конфигуратор", price_3_f2: "Заказы сохраняются в Google Sheets и приходят на email", price_3_f3: "Можно встроить в ваш существующий сайт", prices_note: "Окончательная цена зависит от объёма проекта — я подтверждаю её после обсуждения вашего проекта.",
 
 
@@ -1083,7 +1083,7 @@
       p6_feat_1: "7 языков: EN / PL / DE / FR / IT / ES / RU", p6_feat_2: "Примерьте оттенок ногтей и добавьте его в запись",
       p6_feat_3: "Выберите мастера, день и время и подтвердите запись", p6_feat_4: "Работает на телефонах, планшетах и компьютерах",
       p6_cta: "Открыть пример салона красоты",
-      alt_p6: "Сайт-пример студии красоты Bloom: розовая главная страница с кнопками записи и подбора оттенка ногтей",
+      alt_p6: "Bloom — сайт-пример салона красоты",
       p5_mock_title: "Новый заказ", p5_label_name: "Имя", p5_ph_name: "Иван Иванов",
       p5_label_email: "Email", p5_ph_email: "name@mail.com",
       p5_label_phone: "Телефон", p5_ph_phone: "512 345 678",
@@ -1111,11 +1111,11 @@
       case_solution_t: "Решение",
       case_sol_1: "Конфигуратор: Arduino ⇄ ESP32, контроллер, дисплеи, светодиоды и 4 категории модулей",
       case_sol_2: "Цена считается на лету в PLN плюс актуальный курс EUR",
-      case_sol_3: "Цены берутся из прайс-листа в Google Таблицах — достаточно изменить их там, и сайт обновится",
+      case_sol_3: "Цены берутся из прайс-листа в Google Sheets — достаточно изменить их там, и сайт обновится",
       case_sol_4: "Заказы попадают в таблицу с номером и статусом; клиент получает письмо на своём языке при каждой смене статуса",
       case_result_t: "Результат",
       case_result_d: "Клиент сам собирает заказ и видит цену — на своём языке, с телефона или компьютера. Я получаю полный, структурированный заказ в таблицу и на почту, а клиент автоматически в курсе, на каком этапе его заказ.",
-      case_fact_langs: "языка сайта",
+      case_fact_langs: "языка на сайте Firmware Studio",
       case_fact_countries: "стран в выборе номера",
       case_fact_statuses: "статусов с автописьмом клиенту",
       case_fact_bp: "Lighthouse: лучшие практики",
@@ -1134,7 +1134,7 @@
 
       share_copy: "Копировать ссылку", mock_demo: "пример", share_email: "Эл. почта", share_copied: "Скопировано!", share_button: "Поделиться", share_channel_title: "Поделиться сайтом",
 
-      contact_line1: "Есть проект?", contact_line2: "Обсудим его вместе.", contact_cta: "Начать проект",
+      contact_line1: "Есть проект?", contact_line2: "Обсудим его вместе.", contact_cta: "Связаться со мной",
 
       inquiry_title: "Расскажите о своём проекте", inquiry_intro: "Пишите на любом удобном вам языке — опишите, что вам нужно, и я отвечу по email в течение 24 часов.",
       inquiry_label_name: "Ваше имя", inquiry_ph_name: "Иван Иванов",
@@ -1164,9 +1164,9 @@
       aria_nav_main: "Главное меню", aria_nav_footer: "Меню в подвале",
       aria_lang: "Язык",
       alt_hero: "Руки набирают программный код на ноутбуке",
-      alt_featured: "Скриншот работающего сайта Arduino / ESP32 Firmware Studio, где клиенты заказывают прошивку для устройств",
-      alt_p1: "Сайт-пример автосервиса AutoService: главная страница с кнопкой записи на сервис и тахометром",
-      alt_p2: "Сайт-пример барбершопа Crown & Blade: главная страница с барберским столбом и кнопкой записи", alt_p3: "Сайт-пример электроники VoltForge: главная страница с панелью метеостанции на ESP32 и кнопкой конфигуратора", alt_p4: "Сайт-пример OrderFlow для управления заказами: главная страница со списком заказов и их статусами", alt_p5: "Сайт-пример контактных форм ClearForm: главная страница с проверенной формой — имя, email и телефон с флагом страны",
+      alt_featured: "Arduino / ESP32 Firmware Studio — работающий сайт",
+      alt_p1: "AutoService — сайт-пример автосервиса",
+      alt_p2: "Crown & Blade — сайт-пример барбершопа", alt_p3: "VoltForge — сайт-пример по электронике", alt_p4: "OrderFlow — пример системы заказов", alt_p5: "ClearForm — пример формы обратной связи",
       title_p5_demo: "Интерфейс-пример — не настоящая форма заказа",
       title_inquiry_submit: "Отправляет ваше сообщение"
     }

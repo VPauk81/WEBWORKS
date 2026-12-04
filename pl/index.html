@@ -54,7 +54,7 @@
 <script>try{var n=navigator,c=n.connection||{};if((n.hardwareConcurrency&&n.hardwareConcurrency<=4)||(n.deviceMemory&&n.deviceMemory<=4)||c.saveData){document.documentElement.className+=' perf-lite'}}catch(e){}</script>
 <script>
 (function(){
-  var PAGE_BUILD = 83;
+  var PAGE_BUILD = 84;
   try {
     fetch("../version.json?_=" + Date.now(), { cache: "no-store" })
       .then(function(r){ return r.ok ? r.text() : null; })
@@ -227,7 +227,7 @@
 <header class="site-header">
   <div class="wrap nav-row">
     <!-- BRAND NAME: replace "WEBWORKS" here and in the footer with your studio name -->
-    <a href="#top" class="brand"><i class="brand-mark" data-emblem></i>Web<span>Works</span></a>
+    <a href="#top" class="brand" aria-label="WEBWORKS"><i class="brand-mark" data-emblem aria-hidden="true"></i>Web<span>Works</span></a>
 
     <nav class="nav-links" aria-label="Menu główne" data-i18n-aria="aria_nav_main">
       <a href="#services" data-i18n="nav_services">Usługi</a>
@@ -446,7 +446,7 @@
           <span class="mock-dot"></span><span class="mock-dot"></span><span class="mock-dot"></span>
           <span class="mock-url">luminous-profiterole.netlify.app</span>
         </div>
-        <img src="https://s0.wp.com/mshots/v1/https%3A%2F%2Fluminous-profiterole.netlify.app%2F?w=1200" alt="Zrzut ekranu działającej strony Arduino / ESP32 Firmware Studio, na której klienci zamawiają oprogramowanie urządzeń online" data-i18n-alt="alt_featured" loading="lazy">
+        <img src="https://s0.wp.com/mshots/v1/https%3A%2F%2Fluminous-profiterole.netlify.app%2F?w=1200" alt="Arduino / ESP32 Firmware Studio — działająca strona" data-i18n-alt="alt_featured" loading="lazy">
       </a>
     </div>
 
@@ -489,7 +489,7 @@
       </div>
 
       <div class="case-facts">
-        <div class="case-fact"><span class="num">4</span> <span data-i18n="case_fact_langs">języki strony</span></div>
+        <div class="case-fact"><span class="num">4</span> <span data-i18n="case_fact_langs">języki strony Firmware Studio</span></div>
         <div class="case-fact"><span class="num">70</span> <span data-i18n="case_fact_countries">krajów w wyborze numeru</span></div>
         <div class="case-fact"><span class="num">8</span> <span data-i18n="case_fact_statuses">statusów z automatycznym e-mailem</span></div>
         <div class="case-fact"><span class="num">100</span> <span data-i18n="case_fact_bp">Lighthouse: dobre praktyki</span></div>
@@ -519,7 +519,7 @@
             <span class="mock-dot"></span><span class="mock-dot"></span><span class="mock-dot"></span>
             <span class="mock-url">AutoService — <span data-i18n="mock_demo">przykład</span></span>
           </div>
-          <img src="../images/autoservice-demo.jpg?v=9" alt="Przykładowa strona warsztatu AutoService: strona główna z przyciskiem rezerwacji wizyty i grafiką obrotomierza" data-i18n-alt="alt_p1" width="960" height="600" loading="lazy" decoding="async">
+          <img src="../images/autoservice-demo.jpg?v=9" alt="AutoService — przykładowa strona warsztatu samochodowego" data-i18n-alt="alt_p1" width="960" height="600" loading="lazy" decoding="async">
         </a>
       </div>
       <div>
@@ -556,7 +556,7 @@
             <span class="mock-dot"></span><span class="mock-dot"></span><span class="mock-dot"></span>
             <span class="mock-url">Crown &amp; Blade — <span data-i18n="mock_demo">przykład</span></span>
           </div>
-          <img src="../images/barbershop-demo.jpg?v=9" alt="Przykładowa strona barbershopu Crown &amp; Blade: strona główna ze słupkiem barberskim i przyciskiem rezerwacji" data-i18n-alt="alt_p2" width="960" height="600" loading="lazy" decoding="async">
+          <img src="../images/barbershop-demo.jpg?v=9" alt="Crown &amp; Blade — przykładowa strona barbershopu" data-i18n-alt="alt_p2" width="960" height="600" loading="lazy" decoding="async">
         </a>
       </div>
       <div>
@@ -593,7 +593,7 @@
             <span class="mock-dot"></span><span class="mock-dot"></span><span class="mock-dot"></span>
             <span class="mock-url">VoltForge — <span data-i18n="mock_demo">przykład</span></span>
           </div>
-          <img src="../images/electronics-demo.jpg?v=9" alt="Przykładowa strona elektroniki VoltForge: strona główna z panelem stacji pogodowej ESP32 i przyciskiem konfiguratora" data-i18n-alt="alt_p3" width="960" height="600" loading="lazy" decoding="async">
+          <img src="../images/electronics-demo.jpg?v=9" alt="VoltForge — przykładowa strona z elektroniką" data-i18n-alt="alt_p3" width="960" height="600" loading="lazy" decoding="async">
         </a>
       </div>
       <div>
@@ -630,7 +630,7 @@
             <span class="mock-dot"></span><span class="mock-dot"></span><span class="mock-dot"></span>
             <span class="mock-url">OrderFlow — <span data-i18n="mock_demo">przykład</span></span>
           </div>
-          <img src="../images/business-tools-demo.jpg?v=9" alt="Przykładowa strona OrderFlow do obsługi zamówień: strona główna z listą zamówień i ich statusami" data-i18n-alt="alt_p4" width="960" height="600" loading="lazy" decoding="async">
+          <img src="../images/business-tools-demo.jpg?v=9" alt="OrderFlow — przykładowy system obsługi zamówień" data-i18n-alt="alt_p4" width="960" height="600" loading="lazy" decoding="async">
         </a>
       </div>
       <div>
@@ -667,7 +667,7 @@
             <span class="mock-dot"></span><span class="mock-dot"></span><span class="mock-dot"></span>
             <span class="mock-url">ClearForm — <span data-i18n="mock_demo">przykład</span></span>
           </div>
-          <img src="../images/contact-forms-demo.jpg?v=9" alt="Przykładowa strona formularzy ClearForm: strona główna ze sprawdzonym formularzem — imię, e-mail i telefon z flagą kraju" data-i18n-alt="alt_p5" width="960" height="600" loading="lazy" decoding="async">
+          <img src="../images/contact-forms-demo.jpg?v=9" alt="ClearForm — przykładowy formularz kontaktowy" data-i18n-alt="alt_p5" width="960" height="600" loading="lazy" decoding="async">
         </a>
       </div>
       <div>
@@ -704,7 +704,7 @@
             <span class="mock-dot"></span><span class="mock-dot"></span><span class="mock-dot"></span>
             <span class="mock-url">Bloom — <span data-i18n="mock_demo">przykład</span></span>
           </div>
-          <img src="../images/women-demo.jpg?v=1" alt="Przykładowa strona studia urody Bloom: różowa strona główna z przyciskami rezerwacji i wyboru koloru paznokci" data-i18n-alt="alt_p6" width="960" height="600" loading="lazy" decoding="async">
+          <img src="../images/women-demo.jpg?v=1" alt="Bloom — przykładowa strona salonu urody" data-i18n-alt="alt_p6" width="960" height="600" loading="lazy" decoding="async">
         </a>
       </div>
       <div>
@@ -822,7 +822,7 @@
     </h2>
 
     <div class="contact-actions">
-      <button type="button" class="btn btn--primary cta-btn" id="contactCtaBtn" aria-expanded="false" aria-controls="projectForm" data-i18n="contact_cta">Rozpocznij projekt</button>
+      <button type="button" class="btn btn--primary cta-btn" id="contactCtaBtn" aria-expanded="false" aria-controls="projectForm" data-i18n="contact_cta">Skontaktuj się ze mną</button>
     </div>
 
     <!-- Project inquiry form: sent to the Google Apps Script (see js/script.js, PROJECT INQUIRY FORM);
@@ -830,9 +830,9 @@
     <div class="inquiry-form" id="projectForm">
       <div class="inquiry-head">
         <div class="inquiry-devices" aria-hidden="true">
-          <div class="dev dev-tablet"><img src="../images/barbershop-demo.jpg?v=9" alt="Przykładowa strona barbershopu Crown &amp; Blade: strona główna ze słupkiem barberskim i przyciskiem rezerwacji" data-i18n-alt="alt_p2" loading="lazy" decoding="async"></div>
-          <div class="dev dev-laptop"><img src="../images/autoservice-demo.jpg?v=9" alt="Przykładowa strona warsztatu AutoService: strona główna z przyciskiem rezerwacji wizyty i grafiką obrotomierza" data-i18n-alt="alt_p1" loading="lazy" decoding="async"><span class="dev-base"></span></div>
-          <div class="dev dev-phone"><img src="../images/business-tools-demo.jpg?v=9" alt="Przykładowa strona OrderFlow do obsługi zamówień: strona główna z listą zamówień i ich statusami" data-i18n-alt="alt_p4" loading="lazy" decoding="async"></div>
+          <div class="dev dev-tablet"><img src="../images/barbershop-demo.jpg?v=9" alt="" loading="lazy" decoding="async"></div>
+          <div class="dev dev-laptop"><img src="../images/autoservice-demo.jpg?v=9" alt="" loading="lazy" decoding="async"><span class="dev-base"></span></div>
+          <div class="dev dev-phone"><img src="../images/business-tools-demo.jpg?v=9" alt="" loading="lazy" decoding="async"></div>
         </div>
         <span class="inquiry-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M21 3 10 14"/><path d="M21 3 14.5 21l-4.5-7-7-4.5z"/></svg></span>
         <div class="inquiry-headtext">
@@ -984,6 +984,6 @@
 </footer>
 
 <script src="../js/emblem.js?v=1" defer></script>
-<script src="../js/script.js?v=126" defer></script>
+<script src="../js/script.js?v=127" defer></script>
 </body>
 </html>
