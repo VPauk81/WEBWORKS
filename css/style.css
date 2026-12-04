@@ -249,6 +249,8 @@
      its own line, nav links below it, language switch + CTA
      button on a third line. There is only one set of these elements. */
   @media (max-width: 860px){
+    /* on phones/tablets this three-row header is tall: it scrolls away with the page instead of covering half the screen */
+    .site-header{ position:relative; }
     .nav-row{
       flex-wrap:wrap;
       justify-content:center;
@@ -2197,6 +2199,13 @@
   .snd-ico .w2{ animation:sndWave 1.6s ease-in-out .3s infinite; }
   @keyframes sndWave{ 0%,100%{ opacity:.25; } 50%{ opacity:1; } }
   @media (max-width: 700px){ .video-sound-note{ font-size:14.5px; padding:8px 14px; margin:0 var(--pad) 12px; width:auto; justify-content:flex-start; text-align:left; } }
+  /* when the text wraps (phones, narrow windows) a full pill shape cuts the corners of the text: use rounded corners
+     instead, and on phones keep the icon on the left with both lines of text next to it */
+  .video-sound-note{ border-radius:24px; }
+  @media (max-width: 700px){
+    .video-sound-note{ display:grid; grid-template-columns:30px 1fr; column-gap:12px; row-gap:4px; align-items:center; border-radius:18px; padding:12px 16px; }
+    .video-sound-note .video-lang{ grid-column:2; white-space:normal; }
+  }
   @media (prefers-reduced-motion: reduce){ .snd-ico .w1, .snd-ico .w2{ animation:none; } }
 
   /* ---- own volume buttons on the intro video ---- */
