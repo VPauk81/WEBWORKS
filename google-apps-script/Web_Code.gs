@@ -10,7 +10,7 @@
 // ID своей Google Таблицы (из её ссылки:
 // https://docs.google.com/spreadsheets/d/ЭТОТ_ID/edit)
 // Версия кода: меняется при каждом обновлении — проверить развертывание: адрес веб-приложения + ?action=version
-const CODE_VERSION = "2026-12-05 main-site-visits";
+const CODE_VERSION = "2026-12-05 online-marks";
 const SPREADSHEET_ID = "1bF083S-JgnAWPtx_3f3_PAqDJgmBEAv5nFoEAeXHHhI";
 const SHEET_NAME = "Заявки";
 // Адрес владельца теперь берётся функцией getOwnerEmail_() (см. ниже): сначала из Свойства скрипта
@@ -91,7 +91,9 @@ function doPost(e) {
 
       // Грубая защита от наводнения лист Visits: больше MAX_VISIT_BEACONS_PER_HOUR в час не записываем
       // (обычный трафик — единицы в час). Ответ тот же "ok", чтобы сайт ничего не заметил.
-      if (visitFloodExceeded_()) return jsonResponse_({ status: "ok" });
+      // «Я ещё на сайте» (раз в минуту от каждой открытой вкладки) в этот счётчик не входит:
+      // он ничего не добавляет, только держит 🟢 у уже записанной строки
+      if (data.event !== "heartbeat" && visitFloodExceeded_()) return jsonResponse_({ status: "ok" });
 
       // Заход с компьютера владельца (127.0.0.1 / localhost) — не тест-мусор, а строка "ДИАГНОСТИКА"
       data.diagnostic = isLocalDiagnostic_(data);
@@ -1731,6 +1733,71 @@ function isLocalDiagnostic_(data) {
   return !!data.diagnostic && /^https?:\/\/(127\.0\.0\.1|localhost)(:\d+)?(\/|$)/i.test(String(data.pageUrl || ""));
 }
 
+// ---------- 🟢 «сейчас на сайте» ----------
+// В «Событии» после подписи стоит 🟢, пока посетитель на сайте (так видно, сколько человек смотрят сайт прямо сейчас).
+// Открытая вкладка раз в минуту шлёт «heartbeat»; время последнего сигнала — в кэше скрипта (ключ on:<ID визита>).
+// «Покинул сайт» снимает 🟢 сразу; если сигналов нет больше ONLINE_TIMEOUT_SEC (закрыли без сигнала, пропал интернет) —
+// 🟢 снимает updateOnlineMarks (запускается раз в минуту триггером: один раз выполните setupOnlineTrigger)
+const ONLINE_MARK = " 🟢";
+const ONLINE_TIMEOUT_SEC = 120;
+
+function stripOnline_(s) {
+  return String(s || "").replace(/\s*🟢\s*$/, "");
+}
+
+function markSeen_(visitId) {
+  const id = String(visitId || "").trim();
+  if (!id) return;
+  try { CacheService.getScriptCache().put("on:" + id, "1", ONLINE_TIMEOUT_SEC); } catch (e) {}
+}
+
+function forgetSeen_(visitId) {
+  const id = String(visitId || "").trim();
+  if (!id) return;
+  try { CacheService.getScriptCache().remove("on:" + id); } catch (e) {}
+}
+
+// Снимает 🟢 у всех, от кого больше ONLINE_TIMEOUT_SEC не было сигнала (вызывается триггером раз в минуту)
+function updateOnlineMarks() {
+  const sheet = SpreadsheetApp.openById(SPREADSHEET_ID).getSheetByName(VISITS_SHEET_NAME);
+  if (!sheet) return;
+  const last = sheet.getLastRow();
+  if (last < 2) return;
+  const width = VCOL.id - VCOL.event + 1;
+  const rows = sheet.getRange(2, VCOL.event + 1, last - 1, width).getValues();
+  const online = [];
+  rows.forEach(function(r, i){
+    if (String(r[0]).indexOf("🟢") !== -1) online.push({ row: i + 2, label: String(r[0]), id: String(r[width - 1] || "").trim() });
+  });
+  if (!online.length) return;
+  let alive = {};
+  try {
+    const keys = online.filter(function(o){ return o.id; }).map(function(o){ return "on:" + o.id; });
+    for (let i = 0; i < keys.length; i += 100) Object.assign(alive, CacheService.getScriptCache().getAll(keys.slice(i, i + 100)));
+  } catch (e) { return; }                 // кэш недоступен — лучше ничего не снимать, чем снять у всех
+  online.forEach(function(o){
+    if (!o.id || !alive["on:" + o.id]) sheet.getRange(o.row, VCOL.event + 1).setValue(stripOnline_(o.label));
+  });
+  SpreadsheetApp.flush();
+}
+
+// Один раз запустить вручную (в редакторе: выбрать setupOnlineTrigger → «Выполнить», разрешить доступ):
+// ставит триггер «updateOnlineMarks раз в минуту». Повторный запуск не создаёт второй триггер
+function setupOnlineTrigger() {
+  ScriptApp.getProjectTriggers().forEach(function(t){
+    if (t.getHandlerFunction() === "updateOnlineMarks") ScriptApp.deleteTrigger(t);
+  });
+  ScriptApp.newTrigger("updateOnlineMarks").timeBased().everyMinutes(1).create();
+}
+
+// ДИАГНОСТИКА: с какого редактора владелец — 🌐 главный сайт (127.0.0.1:5500), 💼 портфолио WEBWORKS (127.0.0.1:5501)
+function diagMark_(data) {
+  const url = String((data && data.pageUrl) || "");
+  if (/:5500(\/|$)/.test(url)) return " 🌐";
+  if (/:5501(\/|$)/.test(url)) return " 💼";
+  return data && data.site === "main" ? " 🌐" : " 💼";
+}
+
 // Столбец B строки обычного посетителя: при выходе «Вход/Berlin - вход 16:45» становится «Вход/Berlin - выход 16:46»
 // (старые строки, где в B дата, не трогаем)
 function setLeftInB_(sheet, row, leftText) {
@@ -1744,19 +1811,19 @@ function setLeftInB_(sheet, row, leftText) {
 // Строка ДИАГНОСТИКА: «Дата/время» = время входа (12.11.2026 16:17), а при выходе в столбце B
 // пишется «ДИАГНОСТИКА – 16:18» (время выхода). startText — новый заход (вход сейчас, B снова «ДИАГНОСТИКА»);
 // endText — выход
-function setDiagTime_(sheet, row, startText, endText) {
+function setDiagTime_(sheet, row, startText, endText, mark) {
 
   if (startText) {
     const cell = sheet.getRange(row, VCOL.time + 1);
     cell.setNumberFormat("@");                     // текстом, чтобы Таблица не превратила в дату
     cell.setHorizontalAlignment("right");          // как у всех остальных строк
     cell.setValue(startText);
-    sheet.getRange(row, VCOL.raw + 1).setValue("ДИАГНОСТИКА");
+    sheet.getRange(row, VCOL.raw + 1).setValue("ДИАГНОСТИКА" + (mark || ""));
     highlightDiag_(sheet, row);
     return;
   }
 
-  sheet.getRange(row, VCOL.raw + 1).setValue("ДИАГНОСТИКА – " + timeOnly_(endText));
+  sheet.getRange(row, VCOL.raw + 1).setValue("ДИАГНОСТИКА – " + timeOnly_(endText) + (mark || ""));
   highlightDiag_(sheet, row);
 
 }
@@ -1807,10 +1874,28 @@ function logVisit(data) {
     return;
   }
 
+  // Быстрый путь для «я ещё на сайте»: только 🟢 у уже записанной строки, без блокировки и новых строк
+  if (data.event === "heartbeat") {
+    markSeen_(data.visitId);
+    const hSheet = SpreadsheetApp.openById(SPREADSHEET_ID).getSheetByName(VISITS_SHEET_NAME);
+    const hRow = findVisitRowWithRetry_(hSheet, data.visitId, 1);
+    if (hRow) {
+      const hCell = hSheet.getRange(hRow, VCOL.event + 1);
+      const hCur = String(hCell.getValue() || "");
+      // «Покинул сайт» не перекрываем: вернувшийся посетитель снова пришлёт «Я здесь»
+      if (hCur && hCur.indexOf("🟢") === -1 && hCur.indexOf(eventLabel("site_left")) !== 0) {
+        hCell.setValue(hCur + ONLINE_MARK);
+        SpreadsheetApp.flush();
+      }
+    }
+    return;
+  }
+
   // Быстрый путь для "Покинул сайт" (как у видео): без блокировки и проверки
   // заголовков — только дописывается в уже существующую строку посетителя
   if (data.event === "site_left") {
     const lSheet = SpreadsheetApp.openById(SPREADSHEET_ID).getSheetByName(VISITS_SHEET_NAME);
+    forgetSeen_(data.visitId);
     const lRow = findVisitRowWithRetry_(lSheet, data.visitId);
     if (lRow) {
       const lLabel = eventLabel("site_left");
@@ -1822,7 +1907,7 @@ function logVisit(data) {
       // в «Событии» — «Покинул сайт – 16:25» (время выхода); в «Пути» шаг остаётся без времени
       lSheet.getRange(lRow, VCOL.event + 1).setValue(lLabel + " – " + timeOnly_(leftText));
       lSheet.getRange(lRow, VCOL.last + 1).setValue(leftText);
-      if (data.diagnostic) setDiagTime_(lSheet, lRow, "", leftText);   // выход владельца
+      if (data.diagnostic) setDiagTime_(lSheet, lRow, "", leftText, diagMark_(data));   // выход владельца
       else setLeftInB_(lSheet, lRow, leftText);
 
       // Уходя, подтверждаем: видео не запускали (пустая ячейка = неизвестно)
@@ -1860,6 +1945,7 @@ function logVisit(data) {
     const nowText = visitorLocalTime(now, data.timezone) || Utilities.formatDate(now, APP_TIMEZONE, "dd.MM.yyyy HH:mm");
 
     let row = 0;
+    markSeen_(visitId);                                   // пишет событие — значит, сейчас на сайте (🟢)
 
     if (visitId) {
       const last = sheet.getLastRow();
@@ -1902,7 +1988,7 @@ function logVisit(data) {
         .map(function(s){ return s.trim(); }).filter(Boolean);
       if (lang && langs.indexOf(lang) === -1) langs.push(lang);
 
-      sheet.getRange(row, VCOL.event + 1).setValue(safeCell_(cut_(label, 60)));
+      sheet.getRange(row, VCOL.event + 1).setValue(safeCell_(cut_(label, 60)) + ONLINE_MARK);
       if (demoKey) {
         const demosCell = sheet.getRange(row, VCOL.demos + 1);
         const seen = demosFromCell_(demosCell.getValue());
@@ -1914,7 +2000,7 @@ function logVisit(data) {
       sheet.getRange(row, VCOL.path + 1, 1, 3).setValues([[safeCell_(steps.join(" → ")), safeCell_(langs.join(", ")), nowText]]);
 
       // ДИАГНОСТИКА — одна и та же строка: «Дата/время» = время входа, а при выходе в столбце B дописывается «– время выхода»
-      if (data.diagnostic && newDiagEntry) setDiagTime_(sheet, row, nowText, "");
+      if (data.diagnostic && newDiagEntry) setDiagTime_(sheet, row, nowText, "", diagMark_(data));
 
     } else {
 
@@ -1922,9 +2008,9 @@ function logVisit(data) {
       sheet.appendRow([
         nowText,
         // заход с компьютера владельца: в столбце B вместо входа/выхода слово ДИАГНОСТИКА (такие строки не идут в статистику)
-        data.diagnostic ? "ДИАГНОСТИКА" : "Вход/" + cityOfTz_(data.timezone) + " - вход " + timeOnly_(nowText),
+        data.diagnostic ? "ДИАГНОСТИКА" + diagMark_(data) : "Вход/" + cityOfTz_(data.timezone) + " - вход " + timeOnly_(nowText),
         // Всё, что пришло из браузера, пишем через safeCell_ (значение на = + - @ не станет формулой) и с ограничением длины
-        safeCell_(cut_(label, 60)),
+        safeCell_(cut_(label, 60)) + ONLINE_MARK,
         demoKey ? demosCellText_([demoKey]) : "",   // Смотрели примеры
         safeCell_(cut_(lang, 20)),
         safeCell_(cut_(data.browserLang, 40)),
@@ -1981,7 +2067,7 @@ function logVisit(data) {
 // и по одному событию воронки из "Пути посетителя"
 function visitRowEvents_(row) {
 
-  const label = String(row[VCOL.event] || "");
+  const label = stripOnline_(row[VCOL.event]);
   const id = String(row[VCOL.id] || "").trim();
 
   if (!id) {

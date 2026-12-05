@@ -1889,7 +1889,30 @@
     } catch (err) { /* statistics must never break the site */ }
   }
   window.addEventListener("pagehide", sendLeftBeacon);
-  document.addEventListener("visibilitychange", function(){ if (document.hidden) sendLeftBeacon(); });
+  document.addEventListener("visibilitychange", function(){
+    if (document.hidden) { sendLeftBeacon(); return; }
+    // came back to the tab after "Left the site": the sheet shows "Я здесь" 🟢 again
+    if (lastLeftSent && visitSession && visitSession.sent.pageview){
+      delete visitSession.sent.pageview;
+      saveVisitSession();
+      sendVisitBeacon("pageview");
+    }
+  });
+
+  // "Still here": while the tab is open and visible — a signal once a minute; the sheet keeps 🟢 after this
+  // visitor's event and removes it 2 minutes after the last signal. Not inside the WebWorks site's embedded
+  // preview (that site sends its own signal for the same visit).
+  var inFrame = false;
+  try { inFrame = window.top !== window.self; } catch (err) { inFrame = true; }
+  if (!inFrame) setInterval(function(){
+    if (document.hidden || WEBWORKS_SCRIPT_URL.indexOf("REPLACE_WITH") !== -1 || !isRealVisit()) return;
+    try {
+      var payload = Object.assign({ type: "visit", event: "heartbeat", visitId: getVisitSession().id }, buildVisitorContext());
+      var fd = new URLSearchParams();
+      fd.append("data", JSON.stringify(payload));
+      fetch(WEBWORKS_SCRIPT_URL, { method: "POST", body: fd, keepalive: true }).catch(function(){});
+    } catch (err) { /* statistics must never break the site */ }
+  }, 60000);
 
   var sentFunnelEvents = {};
   function trackEvent(eventName){
