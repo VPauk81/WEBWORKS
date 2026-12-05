@@ -2582,9 +2582,9 @@
     else if (t.tagName === "SELECT"){ playNavClickSound(); }
   }, true);
 
-  // "Share" / "Copy link" always give the root address, which opens the English page (owner's rule:
-  // a shared link opens in English, the recipient picks their own language).
-  var SITE_URL = "https://vpauk81.github.io/WEBWORKS/";
+  // "Share" / "Copy link" always give the main WebWorks site (owner's rule): https://webworks-studio.com/ —
+  // it opens with the language picker, so the recipient picks their own language.
+  var SITE_URL = "https://webworks-studio.com/";
 
   var copyLinkBtn = document.getElementById("copyLinkBtn");
   var shareWrap = document.getElementById("shareWrap");
