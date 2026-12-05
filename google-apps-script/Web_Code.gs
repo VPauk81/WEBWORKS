@@ -10,7 +10,7 @@
 // ID своей Google Таблицы (из её ссылки:
 // https://docs.google.com/spreadsheets/d/ЭТОТ_ID/edit)
 // Версия кода: меняется при каждом обновлении — проверить развертывание: адрес веб-приложения + ?action=version
-const CODE_VERSION = "2026-12-04 demos-column";
+const CODE_VERSION = "2026-12-05 main-site-visits";
 const SPREADSHEET_ID = "1bF083S-JgnAWPtx_3f3_PAqDJgmBEAv5nFoEAeXHHhI";
 const SHEET_NAME = "Заявки";
 // Адрес владельца теперь берётся функцией getOwnerEmail_() (см. ниже): сначала из Свойства скрипта
@@ -1088,10 +1088,13 @@ function writeVideoCell_(sheet, row, data) {
 // автоматическим браузером. Локальные копии (file://, Live Server на
 // 127.0.0.1) и тесты/Lighthouse раздували статистику — такие визиты
 // не записываются и не учитываются (сами строки в листе не удаляются).
+// Живые адреса: портфолио WEBWORKS и основной сайт WebWorks (webworks-studio.com — он шлёт те же события,
+// с тем же ID визита: посетитель, перешедший с основного сайта в портфолио, остаётся одной строкой).
 const SITE_ORIGIN = "https://vpauk81.github.io/";
+const SITE_ORIGINS = [SITE_ORIGIN, "https://webworks-studio.com/", "https://www.webworks-studio.com/"];
 function isTestVisit(pageUrl, userAgent) {
   const url = String(pageUrl || "");
-  if (url && url.indexOf(SITE_ORIGIN) !== 0) return true;
+  if (url && !SITE_ORIGINS.some(function(o){ return url.indexOf(o) === 0; })) return true;
   return /Headless|Lighthouse|PageSpeed/i.test(String(userAgent || ""));
 }
 
