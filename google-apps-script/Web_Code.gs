@@ -10,7 +10,7 @@
 // ID своей Google Таблицы (из её ссылки:
 // https://docs.google.com/spreadsheets/d/ЭТОТ_ID/edit)
 // Версия кода: меняется при каждом обновлении — проверить развертывание: адрес веб-приложения + ?action=version
-const CODE_VERSION = "2026-12-05 online-marks";
+const CODE_VERSION = "2026-12-07 site-reviews";
 const SPREADSHEET_ID = "1bF083S-JgnAWPtx_3f3_PAqDJgmBEAv5nFoEAeXHHhI";
 const SHEET_NAME = "Заявки";
 // Адрес владельца теперь берётся функцией getOwnerEmail_() (см. ниже): сначала из Свойства скрипта
@@ -62,6 +62,10 @@ function doGet(e) {
     return jsonResponse_({ status: "ok", version: CODE_VERSION });
   }
 
+  // ?action=reviews&key=… — отзывы с сайта для кабинета (на компьютере владельца). Без правильного ключа
+  // (Свойство скрипта REVIEWS_KEY) ничего не отдаётся
+  if (action === "reviews") return reviewsForCabinet_(e.parameter.key);
+
   return ContentService.createTextOutput("OK");
 
 }
@@ -103,6 +107,9 @@ function doPost(e) {
 
     }
 
+    // Отзыв клиента с главного сайта: пишется на закрытый лист «Отзывы сайта» (на сайт сам не попадает — одобряете в кабинете)
+    if (data.type === "review") return handleReview_(data);
+
     return handleInquiry(data);
 
   } catch (err) {
@@ -112,6 +119,88 @@ function doPost(e) {
     return jsonResponse_({ status: "error", code: "server_error" });
 
   }
+}
+
+// ==========================================================
+// ОТЗЫВЫ С ГЛАВНОГО САЙТА (webworks-studio.com) — лист «Отзывы сайта»
+// Клиент отправляет форму → строка на листе. На сайт отзыв НЕ попадает: кабинет (на компьютере владельца)
+// забирает новые строки через ?action=reviews&key=REVIEWS_KEY, владелец одобряет их в кабинете.
+// ==========================================================
+const REVIEWS_SHEET_NAME = "Отзывы сайта";
+const REVIEWS_HEADERS = ["ID", "Дата", "Имя", "Должность / компания", "Оценка", "Текст", "Язык", "Приглашение"];
+const MAX_REVIEWS_PER_HOUR = 40;
+
+function getReviewsSheet_() {
+  const ss = SpreadsheetApp.openById(SPREADSHEET_ID);
+  let sheet = ss.getSheetByName(REVIEWS_SHEET_NAME);
+  if (!sheet) {
+    sheet = ss.insertSheet(REVIEWS_SHEET_NAME);
+    sheet.getRange(1, 1, 1, REVIEWS_HEADERS.length).setValues([REVIEWS_HEADERS]).setFontWeight("bold");
+    sheet.setFrozenRows(1);
+  }
+  return sheet;
+}
+
+function handleReview_(data) {
+
+  if (data.website) return jsonResponse_({ status: "ok" });          // ловушка для ботов
+
+  const name = cut_(String(data.name || "").trim(), 60);
+  const role = cut_(String(data.role || "").trim(), 80);
+  const text = cut_(String(data.text || "").trim(), 1500);
+  const rating = Math.round(Number(data.rating));
+
+  if (!name || text.length < 10 || !(rating >= 1 && rating <= 5) || data.consent !== true) {
+    return jsonResponse_({ status: "error", code: "bad_request" });
+  }
+
+  // Грубая защита от наводнения: не больше MAX_REVIEWS_PER_HOUR отзывов в час, одинаковый текст — один раз
+  try {
+    const cache = CacheService.getScriptCache();
+    const key = "rv_" + Utilities.formatDate(new Date(), "UTC", "yyyyMMddHH");
+    const n = Number(cache.get(key) || 0) + 1;
+    cache.put(key, String(n), 3600);
+    if (n > MAX_REVIEWS_PER_HOUR) return jsonResponse_({ status: "error", code: "rate_limited" });
+    const dup = "rvd_" + Utilities.base64EncodeWebSafe(Utilities.computeDigest(Utilities.DigestAlgorithm.MD5, name + "|" + text));
+    if (cache.get(dup)) return jsonResponse_({ status: "ok" });
+    cache.put(dup, "1", 21600);
+  } catch (e) {
+    // кэш недоступен — просто записываем
+  }
+
+  const invite = /^[A-Za-z0-9_-]{10,40}$/.test(String(data.invite || "")) ? String(data.invite) : "";
+  const lock = LockService.getScriptLock();
+  let locked = false;
+  try { lock.waitLock(10000); locked = true; } catch (e) { /* всё равно записываем */ }
+  try {
+    getReviewsSheet_().appendRow([
+      Utilities.getUuid().replace(/-/g, "").slice(0, 12),
+      new Date().toISOString(),
+      safeCell_(name), safeCell_(role), rating, safeCell_(text),
+      safeCell_(cut_(String(data.lang || ""), 5)), invite
+    ]);
+    SpreadsheetApp.flush();
+  } finally {
+    if (locked) lock.releaseLock();
+  }
+
+  return jsonResponse_({ status: "ok" });
+}
+
+// Отзывы для кабинета. Ключ — Свойство скрипта REVIEWS_KEY (Проект → Свойства скрипта); пока не задано — отдаём «unavailable»
+function reviewsForCabinet_(key) {
+  const want = PropertiesService.getScriptProperties().getProperty("REVIEWS_KEY") || "";
+  if (!want || String(key || "") !== want) return jsonResponse_({ status: "error", message: "unavailable" });
+  const sheet = SpreadsheetApp.openById(SPREADSHEET_ID).getSheetByName(REVIEWS_SHEET_NAME);
+  const last = sheet ? sheet.getLastRow() : 0;
+  const rows = last > 1 ? sheet.getRange(2, 1, last - 1, REVIEWS_HEADERS.length).getValues() : [];
+  return jsonResponse_({
+    status: "ok",
+    reviews: rows.map(function(r){
+      return { id: String(r[0]), date: String(r[1]), name: String(r[2]), role: String(r[3]), rating: Number(r[4]),
+               text: String(r[5]), lang: String(r[6]), invite: String(r[7]) };
+    })
+  });
 }
 
 // ==========================================================
