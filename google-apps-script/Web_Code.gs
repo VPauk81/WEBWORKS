@@ -10,7 +10,7 @@
 // ID своей Google Таблицы (из её ссылки:
 // https://docs.google.com/spreadsheets/d/ЭТОТ_ID/edit)
 // Версия кода: меняется при каждом обновлении — проверить развертывание: адрес веб-приложения + ?action=version
-const CODE_VERSION = "2026-12-07 site-reviews";
+const CODE_VERSION = "2026-12-07 review-status";
 const SPREADSHEET_ID = "1bF083S-JgnAWPtx_3f3_PAqDJgmBEAv5nFoEAeXHHhI";
 const SHEET_NAME = "Заявки";
 // Адрес владельца теперь берётся функцией getOwnerEmail_() (см. ниже): сначала из Свойства скрипта
@@ -65,6 +65,9 @@ function doGet(e) {
   // ?action=reviews&key=… — отзывы с сайта для кабинета (на компьютере владельца). Без правильного ключа
   // (Свойство скрипта REVIEWS_KEY) ничего не отдаётся
   if (action === "reviews") return reviewsForCabinet_(e.parameter.key);
+
+  // ?action=reviewset&key=…&id=…&op=publish|pending|delete — кабинет сообщает таблице, что стало с отзывом
+  if (action === "reviewset") return reviewSetStatus_(e.parameter.key, e.parameter.id, e.parameter.op);
 
   return ContentService.createTextOutput("OK");
 
@@ -127,7 +130,9 @@ function doPost(e) {
 // забирает новые строки через ?action=reviews&key=REVIEWS_KEY, владелец одобряет их в кабинете.
 // ==========================================================
 const REVIEWS_SHEET_NAME = "Отзывы сайта";
-const REVIEWS_HEADERS = ["ID", "Дата", "Имя", "Должность / компания", "Оценка", "Текст", "Язык", "Приглашение"];
+const REVIEWS_HEADERS = ["ID", "Дата", "Имя", "Должность / компания", "Оценка", "Текст", "Язык", "Приглашение", "Статус"];
+const REVIEW_STATUS_PENDING = "⏳ На проверке";
+const REVIEW_STATUS_PUBLISHED = "✅ Опубликован ✓";
 const MAX_REVIEWS_PER_HOUR = 40;
 
 function getReviewsSheet_() {
@@ -137,6 +142,9 @@ function getReviewsSheet_() {
     sheet = ss.insertSheet(REVIEWS_SHEET_NAME);
     sheet.getRange(1, 1, 1, REVIEWS_HEADERS.length).setValues([REVIEWS_HEADERS]).setFontWeight("bold");
     sheet.setFrozenRows(1);
+  } else if (sheet.getRange(1, REVIEWS_HEADERS.length).getValue() !== REVIEWS_HEADERS[REVIEWS_HEADERS.length - 1]) {
+    // лист создан прежней версией (8 столбцов) — добавляем столбец «Статус»
+    sheet.getRange(1, 1, 1, REVIEWS_HEADERS.length).setValues([REVIEWS_HEADERS]).setFontWeight("bold");
   }
   return sheet;
 }
@@ -177,7 +185,7 @@ function handleReview_(data) {
       Utilities.getUuid().replace(/-/g, "").slice(0, 12),
       new Date().toISOString(),
       safeCell_(name), safeCell_(role), rating, safeCell_(text),
-      safeCell_(cut_(String(data.lang || ""), 5)), invite
+      safeCell_(cut_(String(data.lang || ""), 5)), invite, REVIEW_STATUS_PENDING
     ]);
     SpreadsheetApp.flush();
   } finally {
@@ -193,7 +201,7 @@ function reviewsForCabinet_(key) {
   if (!want || String(key || "") !== want) return jsonResponse_({ status: "error", message: "unavailable" });
   const sheet = SpreadsheetApp.openById(SPREADSHEET_ID).getSheetByName(REVIEWS_SHEET_NAME);
   const last = sheet ? sheet.getLastRow() : 0;
-  const rows = last > 1 ? sheet.getRange(2, 1, last - 1, REVIEWS_HEADERS.length).getValues() : [];
+  const rows = last > 1 ? sheet.getRange(2, 1, last - 1, 8).getValues() : [];
   return jsonResponse_({
     status: "ok",
     reviews: rows.map(function(r){
@@ -201,6 +209,35 @@ function reviewsForCabinet_(key) {
                text: String(r[5]), lang: String(r[6]), invite: String(r[7]) };
     })
   });
+}
+
+// Кабинет сообщает, что стало с отзывом: publish → в столбце «Статус» «Опубликован ✓», pending → «На проверке»,
+// delete → строка удаляется с листа. Тот же ключ REVIEWS_KEY
+function reviewSetStatus_(key, id, op) {
+  const want = PropertiesService.getScriptProperties().getProperty("REVIEWS_KEY") || "";
+  if (!want || String(key || "") !== want) return jsonResponse_({ status: "error", message: "unavailable" });
+  id = String(id || "").trim();
+  if (!/^[A-Za-z0-9]{6,32}$/.test(id) || ["publish", "pending", "delete"].indexOf(op) === -1) {
+    return jsonResponse_({ status: "error", message: "bad_request" });
+  }
+  const lock = LockService.getScriptLock();
+  let locked = false;
+  try { lock.waitLock(10000); locked = true; } catch (e) { /* всё равно */ }
+  try {
+    const sheet = getReviewsSheet_();
+    const last = sheet.getLastRow();
+    const found = last > 1 ? sheet.getRange(2, 1, last - 1, 1).createTextFinder(id).matchEntireCell(true).findNext() : null;
+    if (!found) return jsonResponse_({ status: "ok", found: false });
+    const row = found.getRow();
+    if (op === "delete") sheet.deleteRow(row);
+    else sheet.getRange(row, REVIEWS_HEADERS.length)
+      .setValue(op === "publish" ? REVIEW_STATUS_PUBLISHED : REVIEW_STATUS_PENDING)
+      .setBackground(op === "publish" ? "#c8e6c9" : null);
+    SpreadsheetApp.flush();
+    return jsonResponse_({ status: "ok", found: true });
+  } finally {
+    if (locked) lock.releaseLock();
+  }
 }
 
 // ==========================================================
