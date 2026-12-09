@@ -10,7 +10,7 @@
 // ID своей Google Таблицы (из её ссылки:
 // https://docs.google.com/spreadsheets/d/ЭТОТ_ID/edit)
 // Версия кода: меняется при каждом обновлении — проверить развертывание: адрес веб-приложения + ?action=version
-const CODE_VERSION = "2026-12-09 users-pf14";
+const CODE_VERSION = "2026-12-09 users-pf15";
 const SPREADSHEET_ID = "1bF083S-JgnAWPtx_3f3_PAqDJgmBEAv5nFoEAeXHHhI";
 const SHEET_NAME = "Заявки";
 // Адрес владельца теперь берётся функцией getOwnerEmail_() (см. ниже): сначала из Свойства скрипта
@@ -195,7 +195,7 @@ function handleReview_(data) {
       safeCell_(name), safeCell_(role), rating, safeCell_(text),
       safeCell_(cut_(String(data.lang || ""), 5)), invite, REVIEW_STATUS_PENDING, visitId
     ]);
-    if (visitId) setVisitReview_(visitId, REVIEW_STATUS_PENDING);   // в строке посетителя (лист Visits) — «⏳ На проверке»
+    if (visitId) setVisitReview_(visitId);   // в строке посетителя (лист Visits) — «1/⏳ На проверке» (сколько отзывов / статус)
     SpreadsheetApp.flush();
   } finally {
     if (locked) lock.releaseLock();
@@ -227,21 +227,40 @@ function guessVisitForReview_(lang) {
 }
 
 // Столбец «Отзыв» в строке посетителя (лист Visits): статус отзыва, оставленного с этого устройства; пусто — отзыва нет
-function setVisitReview_(visitId, text) {
+// Ячейка «Отзыв»: «2/⏳ На проверке» — сколько отзывов оставили с этого устройства / статус (как в листе «Отзывы сайта»; если есть ждущий проверки — он,
+// иначе статус последнего отзыва). Считается по листу «Отзывы сайта» (столбцы «Статус» и «ID визита»)
+function visitReviewTexts_() {
+  const out = {};
+  const rs = SpreadsheetApp.openById(SPREADSHEET_ID).getSheetByName(REVIEWS_SHEET_NAME) ? getReviewsSheet_() : null;   // getReviewsSheet_ дописывает недостающие столбцы
+  const rl = rs ? rs.getLastRow() : 0;
+  if (rl < 2) return out;
+  rs.getRange(2, REVIEW_STATUS_COL, rl - 1, 2).getValues().forEach(function(r){
+    const st = String(r[0] || ""), id = String(r[1] || "").trim();
+    if (!id) return;
+    const o = out[id] || (out[id] = { n: 0, st: "" });
+    o.n += 1;
+    if (!o.st || st.indexOf("⏳") === 0 || o.st.indexOf("⏳") !== 0) o.st = st;
+  });
+  Object.keys(out).forEach(function(id){ out[id] = out[id].n + "/" + out[id].st; });
+  return out;
+}
+function setVisitReview_(visitId) {
   const id = String(visitId || "").trim();
   if (!id) return;
+  let text = "";
+  try { text = visitReviewTexts_()[id] || ""; } catch (e) { console.error("visitReviewTexts_: " + e); return; }
   try {
     const sheet = getOrCreateVisitsSheet();                       // заодно добавит столбец «Отзыв», если его ещё нет
     const last = sheet.getLastRow();
     if (last < 2) return;
     const f = sheet.getRange(2, VCOL.id + 1, last - 1, 1).createTextFinder(id).matchEntireCell(true).findNext();
     if (!f) return;
-    sheet.getRange(f.getRow(), VCOL.review + 1).setValue(text || "").setBackground(String(text).indexOf("✅") === 0 ? "#c8e6c9" : null);
+    sheet.getRange(f.getRow(), VCOL.review + 1).setValue(text).setBackground(text.indexOf("/✅") !== -1 ? "#c8e6c9" : null);
   } catch (e) { console.error("setVisitReview_: " + e); }
 }
 
-// Сверка: в столбце «Отзыв» листа Visits всегда то же, что в столбце «Статус» листа «Отзывы сайта» («⏳ На проверке», «✅ Опубликован ✓» и т.д.),
-// даже если статус поменяли вручную в таблице. Если у одного устройства несколько отзывов — показывается тот, что ждёт проверки (⏳), иначе последний.
+// Сверка: в столбце «Отзыв» листа Visits всегда «число отзывов/статус» из листа «Отзывы сайта» («1/⏳ На проверке», «2/✅ Опубликован ✓» и т.д.),
+// даже если статус поменяли вручную в таблице. Если у одного устройства несколько отзывов — статус того, что ждёт проверки (⏳), иначе последнего.
 // Вызывается раз в минуту из updateOnlineMarks
 function syncVisitReviews_() {
   try {
@@ -251,19 +270,14 @@ function syncVisitReviews_() {
     const rl = rs.getLastRow(), vl = vs.getLastRow();
     if (rl < 2 || vl < 2) return;
     if (String(vs.getRange(1, VCOL.review + 1).getValue()) !== REVIEW_HEADER) return;   // столбец «Отзыв» ещё не добавлен
-    const want = {};
-    rs.getRange(2, REVIEW_STATUS_COL, rl - 1, 2).getValues().forEach(function(r){
-      const st = String(r[0] || ""), id = String(r[1] || "").trim();
-      if (!id) return;
-      if (!want[id] || st.indexOf("⏳") === 0 || want[id].indexOf("⏳") !== 0) want[id] = st;
-    });
+    const want = visitReviewTexts_();
     const ids = vs.getRange(2, VCOL.id + 1, vl - 1, 1).getValues();
     const cur = vs.getRange(2, VCOL.review + 1, vl - 1, 1).getValues();
     ids.forEach(function(r, i){
       const id = String(r[0] || "").trim();
       if (!id || !(id in want)) return;
       if (String(cur[i][0] || "") !== want[id]) {
-        vs.getRange(i + 2, VCOL.review + 1).setValue(want[id]).setBackground(want[id].indexOf("✅") === 0 ? "#c8e6c9" : null);
+        vs.getRange(i + 2, VCOL.review + 1).setValue(want[id]).setBackground(want[id].indexOf("/✅") !== -1 ? "#c8e6c9" : null);
       }
     });
   } catch (e) { console.error("syncVisitReviews_: " + e); }
@@ -308,7 +322,7 @@ function reviewSetStatus_(key, id, op) {
     else sheet.getRange(row, REVIEW_STATUS_COL)
       .setValue(op === "publish" ? REVIEW_STATUS_PUBLISHED : REVIEW_STATUS_PENDING)
       .setBackground(op === "publish" ? "#c8e6c9" : null);
-    if (vid) setVisitReview_(vid, op === "delete" ? "" : (op === "publish" ? REVIEW_STATUS_PUBLISHED : REVIEW_STATUS_PENDING));   // и в строке посетителя
+    if (vid) setVisitReview_(vid);   // и в строке посетителя (число отзывов и статус пересчитываются)
     SpreadsheetApp.flush();
     return jsonResponse_({ status: "ok", found: true });
   } finally {
