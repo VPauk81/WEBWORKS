@@ -10,7 +10,7 @@
 // ID своей Google Таблицы (из её ссылки:
 // https://docs.google.com/spreadsheets/d/ЭТОТ_ID/edit)
 // Версия кода: меняется при каждом обновлении — проверить развертывание: адрес веб-приложения + ?action=version
-const CODE_VERSION = "2026-12-09 users-pf10";
+const CODE_VERSION = "2026-12-09 users-pf11";
 const SPREADSHEET_ID = "1bF083S-JgnAWPtx_3f3_PAqDJgmBEAv5nFoEAeXHHhI";
 const SHEET_NAME = "Заявки";
 // Адрес владельца теперь берётся функцией getOwnerEmail_() (см. ниже): сначала из Свойства скрипта
@@ -2462,6 +2462,7 @@ function logVisit(data) {
     const nowText = visitorLocalTime(now, data.timezone) || Utilities.formatDate(now, APP_TIMEZONE, "dd.MM.yyyy HH:mm");
 
     let row = 0;
+    const wasOnline = !!cgs_("on:" + String(visitId || "").trim());   // до этого события от визита были сигналы (иначе — новый заход после паузы)
     markSeen_(visitId);                                   // пишет событие — значит, сейчас на сайте (🟢)
     markActive_(visitId, data);                           // с какого сайта (главный / портфолио) пришло событие
 
@@ -2525,7 +2526,9 @@ function logVisit(data) {
         // посетителю «переход» засчитывается, только если он уже был на главном сайте (прямой заход на портфолио — не переход)
         const canSwitch = rowIsDiag || !!cgs_("sm:" + visitId);
         const isReturn = isLeftText_(cur[0]);
-        const isTransition = canSwitch && oldKind !== newKind;
+        // новый заход: страницу открыли заново, а перед этим были «Покинул сайт» или долгая тишина (не обновление и не возврат во вкладку)
+        const newEntry = data.fresh === true && newKind === "main" && (isReturn || !wasOnline);
+        const isTransition = canSwitch && oldKind !== newKind && !newEntry;
         // Новый вход на главный сайт (страницу открыли заново или вернулись после выхода, не с портфолио) — всё начинается с нуля:
         // история визитов на портфолио, время на сайте, «заявка отправлена ✅» прошлого захода не переносятся
         const freshMain = (data.fresh === true || isReturn) && !isTransition && newKind === "main" && !newDiagEntry;
@@ -2567,7 +2570,7 @@ function logVisit(data) {
         if (!rowIsDiag && freshMain) {
           const pe = bParse_(oldB) || { n: 1, city: cityOfTz_(data.timezone), sent: 0 };
           // счётчик заходов: новая страница после выхода (не обновление и не возврат во вкладку) — ещё один заход
-          if (data.fresh === true && isReturn) pe.n += 1;
+          if (newEntry) pe.n += 1;
           bCell.setValue(bBuild_(pe, "вход", timeOnly_(nowText), ONLINE_MARK));
           sheet.getRange(row, VCOL.time + 1).setValue(nowText);
         }
