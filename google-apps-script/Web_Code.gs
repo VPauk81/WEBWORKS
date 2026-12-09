@@ -10,7 +10,7 @@
 // ID своей Google Таблицы (из её ссылки:
 // https://docs.google.com/spreadsheets/d/ЭТОТ_ID/edit)
 // Версия кода: меняется при каждом обновлении — проверить развертывание: адрес веб-приложения + ?action=version
-const CODE_VERSION = "2026-12-09 users-pf5";
+const CODE_VERSION = "2026-12-09 users-pf10";
 const SPREADSHEET_ID = "1bF083S-JgnAWPtx_3f3_PAqDJgmBEAv5nFoEAeXHHhI";
 const SHEET_NAME = "Заявки";
 // Адрес владельца теперь берётся функцией getOwnerEmail_() (см. ниже): сначала из Свойства скрипта
@@ -2054,7 +2054,7 @@ function isLeftText_(s) { return String(s || "").indexOf("Покинул") === 0
 function cgs_(k) { try { return CacheService.getScriptCache().get(k); } catch (e) { return null; } }
 function cps_(k, v) { try { CacheService.getScriptCache().put(k, String(v), 21600); } catch (e) {} }
 function cds_(k) { try { CacheService.getScriptCache().remove(k); } catch (e) {} }
-const PF_ABANDON_MS = 30 * 60 * 1000;     // с портфолио ушли и 30 минут тишины — считаем, что ушли совсем
+const PF_ABANDON_MS = 90 * 1000;      // с портфолио ушли и 1,5 минуты тишины — считаем, что ушли совсем
 // Портфолио в истории — ОДНА запись на заход: «💼 – время последнего ухода «сколько всего пробыл на портфолио»». Если вы несколько раз
 // переключались между главным и портфолио, времена складываются, а запись обновляется (а не растёт список повторов)
 function pfEntries_(id) {
@@ -2085,7 +2085,7 @@ function markKind_(visitId, kind) {
 // Новый заход: забываем всё, что накопилось у этого визита (история портфолио, время на главном, отметки)
 function resetDiagSession_(visitId) {
   const id = String(visitId || "").trim();
-  ["sk:", "sm:", "pfe:", "pfm:", "pfo:", "pft:", "pfx:", "mt:", "ok:", "vw:", "lc:", "ty:", "act:"].forEach(function(p){ cds_(p + id); });
+  ["sk:", "sm:", "pfe:", "pfm:", "pfo:", "pft:", "pfx:", "pfc:", "mt:", "ok:", "vw:", "lc:", "ty:", "act:"].forEach(function(p){ cds_(p + id); });
 }
 function addMainTime_(id, ms) { cps_("mt:" + id, (Number(cgs_("mt:" + id)) || 0) + ms); }
 function mainMs_(id, withCurrent) { return (Number(cgs_("mt:" + id)) || 0) + (withCurrent ? watchMs_(id) : 0); }
@@ -2095,7 +2095,7 @@ function diagSwitchText_(visitId, toPf, hhmm, spentMs) {
   const id = String(visitId || "").trim();
   if (toPf) {
     addMainTime_(id, spentMs);                            // сколько пробыли на главном до перехода
-    cds_("pfo:" + id); cds_("pfx:" + id);                 // начался новый заход на портфолио
+    cds_("pfo:" + id); cds_("pfx:" + id); cds_("pfc:" + id);   // начался новый заход на портфолио
     const t = "Перешёл 💼 – " + hhmm + " «" + fmtWatch_(mainMs_(id, false)) + "»";   // «сколько пробыл на главном сайте до перехода»
     cps_("pft:" + id, t);
     return t;
@@ -2115,7 +2115,7 @@ function recordPfLeft_(sheet, row, visitId, hhmm) {
   addPfEntry_(id, hhmm, watchMs_(id));
   const bText = String(sheet.getRange(row, VCOL.raw + 1).getValue() || "");
   if (curKind_(id, bText) === "pf") {
-    cps_("pfx:" + id, Date.now());                         // на портфолио: если тишина затянется — свернём в «Покинул 💼»
+    if (!(Number(cgs_("pfx:" + id)) > Date.now())) cps_("pfx:" + id, Date.now());   // на портфолио: если тишина затянется — итог «Покинул сайт …» (пример, открытый кликом, ждём дольше)
   } else {
     const cell = sheet.getRange(row, VCOL.event + 1);       // на главном уже «Смотрит сайт» (переход пришёл раньше) — дописываем историю
     if (String(cell.getValue() || "").indexOf("Смотрит сайт") === 0) cell.setValue(diagViewText_(id, false));
@@ -2131,10 +2131,12 @@ function sweepPfAbandoned_(sheet, last) {
       const c = String(r[0]), id = String(r[w - 1] || "").trim();
       if (!id || c.indexOf("Перешёл") !== 0) return;
       const px = Number(cgs_("pfx:" + id));
-      if (px && Date.now() - px > PF_ABANDON_MS) {
+      // отметки «ушли с портфолио» нет (закрыли вкладки, не успев её оставить) — тогда смотрим, давно ли от визита нет ни одного сигнала
+      if (px ? Date.now() - px > PF_ABANDON_MS : !cgs_("on:" + id)) {
         // закрыли и сайт, и портфолио: общий итог «Покинул сайт – 17:09 «02:00» 💼 – 17:08 «00:47»» (+ ✅, если отправили заявку)
         const pfLeft = cgs_("pfe:" + id) || timeOnly_(Utilities.formatDate(new Date(), APP_TIMEZONE, "dd.MM.yyyy HH:mm"));
         sheet.getRange(i + 2, VCOL.event + 1).setValue("Покинул сайт – " + pfLeft + " «" + fmtWatch_(mainMs_(id, false)) + "»" + pfHistText_(id) + (cgs_("ok:" + id) ? " ✅" : ""));
+        if (String(sheet.getRange(i + 2, VCOL.raw + 1).getValue() || "").indexOf("ДИАГНОСТИКА") !== 0) setLeftInB_(sheet, i + 2, pfLeft);   // у посетителя в B — «выход»
         cds_("pfx:" + id);
       }
     });
@@ -2190,12 +2192,21 @@ function isDiagRow_(sheet, row) {
 
 // Столбец B строки обычного посетителя: при выходе «Вход/Berlin - вход 16:45» становится «Вход/Berlin - выход 16:46»
 // (старые строки, где в B дата, не трогаем)
+// Столбец B посетителя: «2/Вход/Brussels - выход 18:22 «1»» — 2 = сколько раз заходил, «1» = сколько заявок отправил (счётчики хранятся прямо в тексте;
+// нет заявок — нет и «»)
+function bParse_(t) {
+  const m = String(t || "").match(/^(?:(\d+)\/)?Вход\/(.*?) - (вход|выход) (\d{1,2}:\d{2})(?: «(\d+)»)?/);
+  return m ? { n: Number(m[1]) || 1, city: m[2], kind: m[3], time: m[4], sent: Number(m[5]) || 0 } : null;
+}
+function bBuild_(p, kind, time, mark) {
+  return (p.n || 1) + "/Вход/" + p.city + " - " + kind + " " + time + (p.sent ? " «" + p.sent + "»" : "") + (mark || "");
+}
 function setLeftInB_(sheet, row, leftText) {
   const cell = sheet.getRange(row, VCOL.raw + 1);
   const cur = String(cell.getValue() || "");
-  const m = cur.match(/^Вход\/(.*?) - (?:вход|выход) /);
-  if (!m) { if (hasOnline_(cur)) cell.setValue(stripOnline_(cur)); return; }
-  cell.setValue("Вход/" + m[1] + " - выход " + timeOnly_(leftText));
+  const p = bParse_(cur);
+  if (!p) { if (hasOnline_(cur)) cell.setValue(stripOnline_(cur)); return; }
+  cell.setValue(bBuild_(p, "выход", timeOnly_(leftText), ""));
 }
 
 // Строка ДИАГНОСТИКА: «Дата/время» = время входа (12.11.2026 16:17), а при выходе в столбце B
@@ -2356,7 +2367,7 @@ function logVisit(data) {
           paintOnline_(hCell, hCur + ONLINE_MARK);
         }
         // обычный посетитель: шар и в столбце B
-        if (!hIsDiag && /^Вход\//.test(hBText) && !hasOnline_(hBText)) {
+        if (!hIsDiag && /^(?:\d+\/)?Вход\//.test(hBText) && !hasOnline_(hBText)) {
           hB.setValue(hBText + ONLINE_MARK);
           paintOnline_(hB, hBText + ONLINE_MARK);
         }
@@ -2373,6 +2384,7 @@ function logVisit(data) {
     // site_left, через секунду-две новая — «Я здесь». Ждём немного и смотрим, не пришёл ли сигнал с ДРУГОГО сайта
     const leftAt = Date.now();
     const leftKind = siteKind_(data);
+    cds_("hbk:" + String(data.visitId || "").trim() + ":" + leftKind);   // эту вкладку закрыли — её «я ещё здесь» больше не держит строку на старом месте
     if (movedToOtherSite_(data.visitId, leftKind, leftAt)) return;
     Utilities.sleep(LEFT_GRACE_MS);
     if (movedToOtherSite_(data.visitId, leftKind, leftAt)) return;
@@ -2386,7 +2398,16 @@ function logVisit(data) {
       const leftText0 = visitorLocalTime(new Date(), data.timezone) || Utilities.formatDate(new Date(), APP_TIMEZONE, "dd.MM.yyyy HH:mm");
       // Со страницы портфолио ушли (посетитель до этого был на главном сайте) — это не «Покинул сайт»: возможно, открыт пример в другой вкладке.
       // Пишем в историю. Кто пришёл на портфолио напрямую (не с главного) — для того «Покинул сайт», как раньше
-      if (leftKind === "pf" && (leftIsDiag || cgs_("sm:" + String(data.visitId || "").trim()))) { recordPfLeft_(lSheet, lRow, data.visitId, timeOnly_(leftText0)); SpreadsheetApp.flush(); return; }
+      const lid = String(data.visitId || "").trim();
+      if (leftKind === "pf" && (leftIsDiag || cgs_("sm:" + lid))) {
+        recordPfLeft_(lSheet, lRow, data.visitId, timeOnly_(leftText0));
+        cps_("pfc:" + lid, "1");                                       // портфолио закрыли
+        // Главный сайт не подаёт сигналов (за время ожидания он не вернулся) и открытого примера нет — закрыли обе вкладки: сразу «Покинул сайт …», без долгого ожидания
+        const holdDemo = Number(cgs_("pfx:" + lid)) > Date.now(), mainAlive = !!cgs_("hbk:" + lid + ":main");
+        if (holdDemo || mainAlive) { SpreadsheetApp.flush(); return; }
+      }
+      // Закрыли/свернули главный сайт, а портфолио ещё открыто — это не выход (выйдет, когда закроют и портфолио)
+      if (leftKind === "main" && curKind_(data.visitId, String(lSheet.getRange(lRow, VCOL.raw + 1).getValue() || "")) === "pf" && !cgs_("pfc:" + lid)) { SpreadsheetApp.flush(); return; }
       const pathCell = lSheet.getRange(lRow, VCOL.path + 1);
       const lSteps = String(pathCell.getValue() || "").split(" → ").filter(Boolean);
       if (lSteps[lSteps.length - 1] !== lLabel) lSteps.push(lLabel);
@@ -2515,14 +2536,17 @@ function logVisit(data) {
         if (newDiagEntry || isReturn || isTransition || freshMain) { setWatchStart_(visitId); clearViewing_(visitId); }
         if (data.event === "inquiry_started") setTypingStamp_(visitId);
         if (data.event === "inquiry_sent") { try { CacheService.getScriptCache().put("ok:" + visitId, "1", 21600); } catch (e) {} }   // заявку отправили — в конце «Покинул сайт … ✅»
-        if (data.event === "inquiry_sent" && !rowIsDiag) bCell.setBackground("#a5d6a7");   // посетитель отправил заявку — ячейка «Вход/выход» (B) становится зелёной
+        if (data.event === "inquiry_sent" && !rowIsDiag) {   // посетитель отправил заявку — ячейка «Вход/выход» (B) зелёная, в конце счётчик заявок «1»
+          const pq = bParse_(oldB);
+          if (pq) { pq.sent += 1; bCell.setValue(bBuild_(pq, pq.kind, pq.time, hasOnline_(oldB) ? ONLINE_MARK : "")); }
+          bCell.setBackground("#a5d6a7");
+        }
         const toPf = newKind === "pf";
         // на портфолио: переход, возврат после выхода или возврат в вкладку портфолио (повторное «Я здесь») — «Перешёл 💼 – 21:29»
         if (isTransition || (canSwitch && ((isReturn && toPf) || (toPf && data.event === "pageview" && !newDiagEntry)))) {
           setWatchStart_(visitId); setViewing_(visitId);
           eventText = diagSwitchText_(visitId, toPf, timeOnly_(nowText), isTransition ? spentMs : 0);
           eventMark = "";                                // текст уже с нужным значком: «Перешёл 💼 – 21:29» или «Смотрит сайт 🔵»
-          if (isTransition && toPf && data.event === "demo_view") cps_("pfx:" + visitId, Date.now());   // пример открыт в другой вкладке: если тишина затянется — итог «Покинул сайт …»
         }
         if (eventMark === ONLINE_MARK && (data.event === "language_view" || data.event === "demo_view") && newKind === "pf" && canSwitch && !isTransition) {
           eventText = diagViewText_(visitId, true); eventMark = "";   // на портфолио «Перешёл 💼 – …» держится, смена языка / ещё один пример его не затирают
@@ -2530,6 +2554,7 @@ function logVisit(data) {
           eventText = "Сменил язык";
           if (hasViewing_(visitId)) { eventMark = LANG_MARK; FLASH_PENDING = { id: visitId, row: row, stamp: setLangStamp_(visitId) }; }   // уже на сайте — красный шар на 3 секунды
         }
+        if (data.event === "demo_view" && newKind === "pf") cps_("pfx:" + visitId, Date.now() + 27 * 60 * 1000);   // пример открыт в другой вкладке: смотреть его можно долго — итог «Покинул сайт …» только через ~30 минут тишины
         if (rowIsDiag && !newDiagEntry) {                 // новый заход (newDiagEntry) пишет B ниже, в setDiagTime_
           // «ДИАГНОСТИКА – время 🌐»: время входа остаётся, пока вы на том же сайте; после выхода или перехода — текущее время
           const prevLeft = isLeftText_(cur[0]);
@@ -2540,7 +2565,10 @@ function logVisit(data) {
         }
         // Один посетитель (устройство) — одна строка: новый заход с того же устройства обновляет её (вход = сейчас), а не добавляет новую
         if (!rowIsDiag && freshMain) {
-          bCell.setValue("Вход/" + cityOfTz_(data.timezone) + " - вход " + timeOnly_(nowText) + ONLINE_MARK).setBackground(null);
+          const pe = bParse_(oldB) || { n: 1, city: cityOfTz_(data.timezone), sent: 0 };
+          // счётчик заходов: новая страница после выхода (не обновление и не возврат во вкладку) — ещё один заход
+          if (data.fresh === true && isReturn) pe.n += 1;
+          bCell.setValue(bBuild_(pe, "вход", timeOnly_(nowText), ONLINE_MARK));
           sheet.getRange(row, VCOL.time + 1).setValue(nowText);
         }
         markKind_(visitId, newKind);
@@ -2552,7 +2580,7 @@ function logVisit(data) {
       if (!newDiagEntry && !isDiagRow_(sheet, row)) {
         const vB = sheet.getRange(row, VCOL.raw + 1);
         const vBText = String(vB.getValue() || "");
-        if (/^Вход\//.test(vBText) && !hasOnline_(vBText)) { vB.setValue(vBText + ONLINE_MARK); paintOnline_(vB, vBText + ONLINE_MARK); }
+        if (/^(?:\d+\/)?Вход\//.test(vBText) && !hasOnline_(vBText)) { vB.setValue(vBText + ONLINE_MARK); paintOnline_(vB, vBText + ONLINE_MARK); }
       }
       if (demoKey) {
         const demosCell = sheet.getRange(row, VCOL.demos + 1);
@@ -2574,7 +2602,7 @@ function logVisit(data) {
         nowText,
         // заход с компьютера владельца: в столбце B вместо входа/выхода слово ДИАГНОСТИКА (такие строки не идут в статистику)
         // 🟢 и здесь: на телефоне виден в основном столбец B, а «Событие» уезжает за экран
-        data.diagnostic ? "ДИАГНОСТИКА – " + timeOnly_(nowText) + diagMark_(data) : "Вход/" + cityOfTz_(data.timezone) + " - вход " + timeOnly_(nowText) + ONLINE_MARK,
+        data.diagnostic ? "ДИАГНОСТИКА – " + timeOnly_(nowText) + diagMark_(data) : "1/Вход/" + cityOfTz_(data.timezone) + " - вход " + timeOnly_(nowText) + ONLINE_MARK,
         // Всё, что пришло из браузера, пишем через safeCell_ (значение на = + - @ не станет формулой) и с ограничением длины
         safeCell_(cut_(label, 60)) + ONLINE_MARK,
         demoKey ? demosCellText_([demoKey]) : "",   // Смотрели примеры
