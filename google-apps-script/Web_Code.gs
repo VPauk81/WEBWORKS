@@ -10,7 +10,7 @@
 // ID своей Google Таблицы (из её ссылки:
 // https://docs.google.com/spreadsheets/d/ЭТОТ_ID/edit)
 // Версия кода: меняется при каждом обновлении — проверить развертывание: адрес веб-приложения + ?action=version
-const CODE_VERSION = "2026-12-09 users-pf11";
+const CODE_VERSION = "2026-12-09 users-pf14";
 const SPREADSHEET_ID = "1bF083S-JgnAWPtx_3f3_PAqDJgmBEAv5nFoEAeXHHhI";
 const SHEET_NAME = "Заявки";
 // Адрес владельца теперь берётся функцией getOwnerEmail_() (см. ниже): сначала из Свойства скрипта
@@ -135,7 +135,8 @@ function doPost(e) {
 // забирает новые строки через ?action=reviews&key=REVIEWS_KEY, владелец одобряет их в кабинете.
 // ==========================================================
 const REVIEWS_SHEET_NAME = "Отзывы сайта";
-const REVIEWS_HEADERS = ["ID", "Дата", "Имя", "Должность / компания", "Оценка", "Текст", "Язык", "Приглашение", "Статус"];
+const REVIEWS_HEADERS = ["ID", "Дата", "Имя", "Должность / компания", "Оценка", "Текст", "Язык", "Приглашение", "Статус", "ID визита"];
+const REVIEW_STATUS_COL = 9;   // столбец «Статус» (1-based); «ID визита» — следующий: по нему отзыв связан со строкой посетителя в листе Visits
 const REVIEW_STATUS_PENDING = "⏳ На проверке";
 const REVIEW_STATUS_PUBLISHED = "✅ Опубликован ✓";
 const MAX_REVIEWS_PER_HOUR = 40;
@@ -148,7 +149,7 @@ function getReviewsSheet_() {
     sheet.getRange(1, 1, 1, REVIEWS_HEADERS.length).setValues([REVIEWS_HEADERS]).setFontWeight("bold");
     sheet.setFrozenRows(1);
   } else if (sheet.getRange(1, REVIEWS_HEADERS.length).getValue() !== REVIEWS_HEADERS[REVIEWS_HEADERS.length - 1]) {
-    // лист создан прежней версией (8 столбцов) — добавляем столбец «Статус»
+    // лист создан прежней версией — добавляем недостающие столбцы («Статус», «ID визита»)
     sheet.getRange(1, 1, 1, REVIEWS_HEADERS.length).setValues([REVIEWS_HEADERS]).setFontWeight("bold");
   }
   return sheet;
@@ -182,6 +183,8 @@ function handleReview_(data) {
   }
 
   const invite = /^[A-Za-z0-9_-]{10,40}$/.test(String(data.invite || "")) ? String(data.invite) : "";
+  let visitId = /^[A-Za-z0-9_-]{6,60}$/.test(String(data.visitId || "")) ? String(data.visitId) : "";   // номер визита (устройства) — для связи со строкой в Visits
+  if (!visitId) visitId = guessVisitForReview_(data.lang);   // сайт не прислал номер — ищем единственного, кто сейчас на сайте
   const lock = LockService.getScriptLock();
   let locked = false;
   try { lock.waitLock(10000); locked = true; } catch (e) { /* всё равно записываем */ }
@@ -190,14 +193,80 @@ function handleReview_(data) {
       Utilities.getUuid().replace(/-/g, "").slice(0, 12),
       new Date().toISOString(),
       safeCell_(name), safeCell_(role), rating, safeCell_(text),
-      safeCell_(cut_(String(data.lang || ""), 5)), invite, REVIEW_STATUS_PENDING
+      safeCell_(cut_(String(data.lang || ""), 5)), invite, REVIEW_STATUS_PENDING, visitId
     ]);
+    if (visitId) setVisitReview_(visitId, REVIEW_STATUS_PENDING);   // в строке посетителя (лист Visits) — «⏳ На проверке»
     SpreadsheetApp.flush();
   } finally {
     if (locked) lock.releaseLock();
   }
 
   return jsonResponse_({ status: "ok" });
+}
+
+// Отзыв пришёл без номера визита (страница открыта на старой версии сайта): автор — тот, кто прямо сейчас на сайте (подавал сигнал
+// за последние 2 минуты). Если таких несколько — тот, у кого язык сайта совпадает с языком отзыва; если и так неоднозначно — не связываем
+function guessVisitForReview_(lang) {
+  try {
+    const vs = getOrCreateVisitsSheet();
+    const last = vs.getLastRow();
+    if (last < 2) return "";
+    const from = Math.max(2, last - 199);
+    const rows = vs.getRange(from, VCOL.raw + 1, last - from + 1, VCOL.id - VCOL.raw + 1).getValues();
+    const cands = [];
+    rows.forEach(function(r){
+      const id = String(r[VCOL.id - VCOL.raw] || "").trim();
+      if (!id || String(r[0]).indexOf("ДИАГНОСТИКА") === 0) return;
+      cands.push({ id: id, lang: String(r[VCOL.siteLang - VCOL.raw] || "").trim() });
+    });
+    const alive = CacheService.getScriptCache().getAll(cands.map(function(c){ return "on:" + c.id; }));
+    let on = cands.filter(function(c){ return alive["on:" + c.id]; });
+    if (on.length > 1) on = on.filter(function(c){ return c.lang === String(lang || "").trim(); });
+    return on.length === 1 ? on[0].id : "";
+  } catch (e) { return ""; }
+}
+
+// Столбец «Отзыв» в строке посетителя (лист Visits): статус отзыва, оставленного с этого устройства; пусто — отзыва нет
+function setVisitReview_(visitId, text) {
+  const id = String(visitId || "").trim();
+  if (!id) return;
+  try {
+    const sheet = getOrCreateVisitsSheet();                       // заодно добавит столбец «Отзыв», если его ещё нет
+    const last = sheet.getLastRow();
+    if (last < 2) return;
+    const f = sheet.getRange(2, VCOL.id + 1, last - 1, 1).createTextFinder(id).matchEntireCell(true).findNext();
+    if (!f) return;
+    sheet.getRange(f.getRow(), VCOL.review + 1).setValue(text || "").setBackground(String(text).indexOf("✅") === 0 ? "#c8e6c9" : null);
+  } catch (e) { console.error("setVisitReview_: " + e); }
+}
+
+// Сверка: в столбце «Отзыв» листа Visits всегда то же, что в столбце «Статус» листа «Отзывы сайта» («⏳ На проверке», «✅ Опубликован ✓» и т.д.),
+// даже если статус поменяли вручную в таблице. Если у одного устройства несколько отзывов — показывается тот, что ждёт проверки (⏳), иначе последний.
+// Вызывается раз в минуту из updateOnlineMarks
+function syncVisitReviews_() {
+  try {
+    const ss = SpreadsheetApp.openById(SPREADSHEET_ID);
+    const rs = ss.getSheetByName(REVIEWS_SHEET_NAME), vs = ss.getSheetByName(VISITS_SHEET_NAME);
+    if (!rs || !vs) return;
+    const rl = rs.getLastRow(), vl = vs.getLastRow();
+    if (rl < 2 || vl < 2) return;
+    if (String(vs.getRange(1, VCOL.review + 1).getValue()) !== REVIEW_HEADER) return;   // столбец «Отзыв» ещё не добавлен
+    const want = {};
+    rs.getRange(2, REVIEW_STATUS_COL, rl - 1, 2).getValues().forEach(function(r){
+      const st = String(r[0] || ""), id = String(r[1] || "").trim();
+      if (!id) return;
+      if (!want[id] || st.indexOf("⏳") === 0 || want[id].indexOf("⏳") !== 0) want[id] = st;
+    });
+    const ids = vs.getRange(2, VCOL.id + 1, vl - 1, 1).getValues();
+    const cur = vs.getRange(2, VCOL.review + 1, vl - 1, 1).getValues();
+    ids.forEach(function(r, i){
+      const id = String(r[0] || "").trim();
+      if (!id || !(id in want)) return;
+      if (String(cur[i][0] || "") !== want[id]) {
+        vs.getRange(i + 2, VCOL.review + 1).setValue(want[id]).setBackground(want[id].indexOf("✅") === 0 ? "#c8e6c9" : null);
+      }
+    });
+  } catch (e) { console.error("syncVisitReviews_: " + e); }
 }
 
 // Отзывы для кабинета. Ключ — Свойство скрипта REVIEWS_KEY (Проект → Свойства скрипта); пока не задано — отдаём «unavailable»
@@ -234,10 +303,12 @@ function reviewSetStatus_(key, id, op) {
     const found = last > 1 ? sheet.getRange(2, 1, last - 1, 1).createTextFinder(id).matchEntireCell(true).findNext() : null;
     if (!found) return jsonResponse_({ status: "ok", found: false });
     const row = found.getRow();
+    const vid = String(sheet.getRange(row, REVIEW_STATUS_COL + 1).getValue() || "").trim();   // номер визита автора отзыва
     if (op === "delete") sheet.deleteRow(row);
-    else sheet.getRange(row, REVIEWS_HEADERS.length)
+    else sheet.getRange(row, REVIEW_STATUS_COL)
       .setValue(op === "publish" ? REVIEW_STATUS_PUBLISHED : REVIEW_STATUS_PENDING)
       .setBackground(op === "publish" ? "#c8e6c9" : null);
+    if (vid) setVisitReview_(vid, op === "delete" ? "" : (op === "publish" ? REVIEW_STATUS_PUBLISHED : REVIEW_STATUS_PENDING));   // и в строке посетителя
     SpreadsheetApp.flush();
     return jsonResponse_({ status: "ok", found: true });
   } finally {
@@ -1077,7 +1148,7 @@ const VISITS_SHEET_NAME = "Visits";
 // на него завязаны индексы VCOL ниже. Новые поля — только в конец.
 const VISITS_HEADERS = [
   "Дата/время", "Вход / выход", "Событие", "Смотрели примеры",
-  "Язык сайта", "Язык браузера", "Просмотр видео", "Часовой пояс (посетителя)",
+  "Язык сайта", "Язык браузера", "Просмотр видео", "Отзыв", "Часовой пояс (посетителя)",
   "Источник (домен)", "Referrer (полный)", "UTM Source", "UTM Medium",
   "UTM Campaign", "Устройство", "Разрешение экрана", "Страница",
   "User-Agent", "Страна (догадка по часовому поясу)",
@@ -1087,10 +1158,11 @@ const VISITS_HEADERS = [
 
 // Номера столбцов (0-based) листа "Visits"
 const VCOL = {
-  time: 0, raw: 1, event: 2, demos: 3, siteLang: 4, browserLang: 5, video: 6, timezone: 7,
-  domain: 8, device: 13, page: 15, ua: 16, country: 17,
-  localTime: 18, id: 19, path: 20, langs: 21, last: 22, rawKeep: 23
+  time: 0, raw: 1, event: 2, demos: 3, siteLang: 4, browserLang: 5, video: 6, review: 7, timezone: 8,
+  domain: 9, device: 14, page: 16, ua: 17, country: 18,
+  localTime: 19, id: 20, path: 21, langs: 22, last: 23, rawKeep: 24
 };
+const REVIEW_HEADER = "Отзыв";
 const DEMOS_HEADER = "Смотрели примеры";
 
 // Примеры работ: ключ (приходит с сайта) -> короткое имя в таблице. Порядок — как в портфолио
@@ -1723,7 +1795,7 @@ function getOrCreateVisitsSheet(force) {
   // Заголовки и служебные ячейки проверяем не на каждое событие, а раз в 6 часов (и при ручном запуске setupVisitsSheet) —
   // иначе каждый визит тратит время на лишние чтения листа, и строка обновляется с задержкой
   const cache = CacheService.getScriptCache();
-  if (!force && sheet && cache.get("visits:ready:v5")) return sheet;
+  if (!force && sheet && cache.get("visits:ready:v6")) return sheet;
 
   if (!sheet) {
     sheet = ss.insertSheet(VISITS_SHEET_NAME);
@@ -1746,6 +1818,11 @@ function getOrCreateVisitsSheet(force) {
     sheet.insertColumnAfter(VCOL.browserLang + 1);
   }
 
+  // Один раз вставляем столбец "Отзыв" после "Просмотр видео" (статус отзыва, оставленного с этого устройства)
+  if (hasAny && String(sheet.getRange(1, VCOL.review + 1).getValue()) !== REVIEW_HEADER) {
+    sheet.insertColumnAfter(VCOL.video + 1);
+  }
+
   const current = hasAny
     ? sheet.getRange(1, 1, 1, VISITS_HEADERS.length).getValues()[0]
     : [];
@@ -1761,6 +1838,7 @@ function getOrCreateVisitsSheet(force) {
     sheet.setColumnWidth(VCOL.event + 1, 190);
     sheet.setColumnWidth(VCOL.demos + 1, 260);
     sheet.setColumnWidth(VCOL.video + 1, 300);
+    sheet.setColumnWidth(VCOL.review + 1, 150);
     sheet.setColumnWidth(VCOL.raw + 1, 280);
     sheet.setColumnWidth(VCOL.timezone + 1, 170);
     sheet.setColumnWidth(VCOL.country + 1, 200);
@@ -1777,7 +1855,7 @@ function getOrCreateVisitsSheet(force) {
   colA.setNumberFormat("@");
   colA.setHorizontalAlignment("right");
 
-  try { cache.put("visits:ready:v5", "1", 21600); } catch (e) { /* без кэша — проверяем при каждом обращении */ }
+  try { cache.put("visits:ready:v6", "1", 21600); } catch (e) { /* без кэша — проверяем при каждом обращении */ }
 
   return sheet;
 }
@@ -1913,6 +1991,7 @@ function updateOnlineMarks() {
   if (!sheet) return;
   const last = sheet.getLastRow();
   if (last < 2) return;
+  syncVisitReviews_();                           // «Отзыв» в Visits = «Статус» в листе «Отзывы сайта»
   sweepPfAbandoned_(sheet, last);                // ДИАГНОСТИКА: с портфолио давно ушли — «Покинул 💼 …»
   // читаем со столбца B (там у ДИАГНОСТИКИ тоже стоит 🟢 — на телефоне виден только он) до столбца с ID визита
   const width = VCOL.id - VCOL.raw + 1;
@@ -2612,6 +2691,7 @@ function logVisit(data) {
         safeCell_(cut_(lang, 20)),
         safeCell_(cut_(data.browserLang, 40)),
         "",                                    // Просмотр видео — заполняется позже
+        "",                                    // Отзыв — «⏳ На проверке» / «✅ Опубликован ✓», если с этого устройства оставили отзыв
         safeCell_(cut_(data.timezone, 60)),
         safeCell_(safeDomain_(extractDomain(data.referrer))),
         safeCell_(cut_(data.referrer, 200)),
@@ -3069,14 +3149,15 @@ function archiveOldVisits() {
 // Срабатывают через уже установленный триггер checkStatusChanges
 // ("При редактировании") — отдельный триггер не нужен.
 // =======================
-const VISITS_CTRL = { keep: 25, all: 27, note: 29 };   // Y, AA, AC (после вставки «Смотрели примеры» сдвинулись на 1)
+// Галочки стоят правее последнего столбца таблицы (поэтому сами сдвигаются, когда в таблицу вставляют новый столбец, как «Отзыв»)
+const VISITS_CTRL = { keep: VISITS_HEADERS.length + 1, all: VISITS_HEADERS.length + 3, note: VISITS_HEADERS.length + 5 };
 const DASH_CTRL = { row: 3, keep: 1, all: 6 };         // A3, F3
 const CLEAR_NOTE_PROP = "VISITS_LAST_ACTION";
 
 function ensureVisitsControls_(sheet) {
 
-  if (sheet.getMaxColumns() < 30) {
-    sheet.insertColumnsAfter(sheet.getMaxColumns(), 30 - sheet.getMaxColumns());
+  if (sheet.getMaxColumns() < VISITS_CTRL.note + 1) {
+    sheet.insertColumnsAfter(sheet.getMaxColumns(), VISITS_CTRL.note + 1 - sheet.getMaxColumns());
   }
 
   if (String(sheet.getRange(1, VISITS_CTRL.keep, 1, 3).getValues()[0].join("")).trim() !== "") return;
