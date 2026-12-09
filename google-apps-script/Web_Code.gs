@@ -10,7 +10,7 @@
 // ID своей Google Таблицы (из её ссылки:
 // https://docs.google.com/spreadsheets/d/ЭТОТ_ID/edit)
 // Версия кода: меняется при каждом обновлении — проверить развертывание: адрес веб-приложения + ?action=version
-const CODE_VERSION = "2026-12-09 users-pf2";
+const CODE_VERSION = "2026-12-09 users-pf5";
 const SPREADSHEET_ID = "1bF083S-JgnAWPtx_3f3_PAqDJgmBEAv5nFoEAeXHHhI";
 const SHEET_NAME = "Заявки";
 // Адрес владельца теперь берётся функцией getOwnerEmail_() (см. ниже): сначала из Свойства скрипта
@@ -1972,6 +1972,7 @@ function diagMark_(data) {
 // Какой сайт прислал сигнал: "pf" — портфолио (vpauk81.github.io/WEBWORKS или локально :5501), "main" — главный сайт
 function siteKind_(data) {
   const url = String((data && data.pageUrl) || "");
+  if (data && data.event === "demo_view") return "pf";   // открыли пример (работа из портфолио / netlify) — это «💼», с какого бы сайта ни кликнули
   if (/github\.io\/WEBWORKS/i.test(url) || /:5501(\/|$)/.test(url)) return "pf";
   if (/:5500(\/|$)/.test(url) || /webworks-studio\.com/i.test(url)) return "main";
   return data && data.site === "main" ? "main" : "pf";
@@ -2095,7 +2096,7 @@ function diagSwitchText_(visitId, toPf, hhmm, spentMs) {
   if (toPf) {
     addMainTime_(id, spentMs);                            // сколько пробыли на главном до перехода
     cds_("pfo:" + id); cds_("pfx:" + id);                 // начался новый заход на портфолио
-    const t = "Перешёл 💼 – " + hhmm;
+    const t = "Перешёл 💼 – " + hhmm + " «" + fmtWatch_(mainMs_(id, false)) + "»";   // «сколько пробыл на главном сайте до перехода»
     cps_("pft:" + id, t);
     return t;
   }
@@ -2106,7 +2107,7 @@ function diagSwitchText_(visitId, toPf, hhmm, spentMs) {
 function diagViewText_(visitId, isPf) {
   const id = String(visitId || "").trim();
   if (isPf) { const t = cgs_("pft:" + id); if (t) return t; }
-  return "Смотрит сайт" + ONLINE_MARK + pfHistText_(id);
+  return "Смотрит сайт" + ONLINE_MARK;   // история портфолио в «Событии» не показывается — только в итоговом «Покинул сайт …»
 }
 // Со страницы портфолио ушли (закрыли, свернули, открыли пример в другой вкладке): «Событие» не меняем, пишем в историю
 function recordPfLeft_(sheet, row, visitId, hhmm) {
@@ -2131,8 +2132,9 @@ function sweepPfAbandoned_(sheet, last) {
       if (!id || c.indexOf("Перешёл") !== 0) return;
       const px = Number(cgs_("pfx:" + id));
       if (px && Date.now() - px > PF_ABANDON_MS) {
-        const a = pfEntries_(id);
-        sheet.getRange(i + 2, VCOL.event + 1).setValue("Покинул " + (a.length ? a[a.length - 1] : "💼"));
+        // закрыли и сайт, и портфолио: общий итог «Покинул сайт – 17:09 «02:00» 💼 – 17:08 «00:47»» (+ ✅, если отправили заявку)
+        const pfLeft = cgs_("pfe:" + id) || timeOnly_(Utilities.formatDate(new Date(), APP_TIMEZONE, "dd.MM.yyyy HH:mm"));
+        sheet.getRange(i + 2, VCOL.event + 1).setValue("Покинул сайт – " + pfLeft + " «" + fmtWatch_(mainMs_(id, false)) + "»" + pfHistText_(id) + (cgs_("ok:" + id) ? " ✅" : ""));
         cds_("pfx:" + id);
       }
     });
@@ -2513,15 +2515,17 @@ function logVisit(data) {
         if (newDiagEntry || isReturn || isTransition || freshMain) { setWatchStart_(visitId); clearViewing_(visitId); }
         if (data.event === "inquiry_started") setTypingStamp_(visitId);
         if (data.event === "inquiry_sent") { try { CacheService.getScriptCache().put("ok:" + visitId, "1", 21600); } catch (e) {} }   // заявку отправили — в конце «Покинул сайт … ✅»
+        if (data.event === "inquiry_sent" && !rowIsDiag) bCell.setBackground("#a5d6a7");   // посетитель отправил заявку — ячейка «Вход/выход» (B) становится зелёной
         const toPf = newKind === "pf";
         // на портфолио: переход, возврат после выхода или возврат в вкладку портфолио (повторное «Я здесь») — «Перешёл 💼 – 21:29»
         if (isTransition || (canSwitch && ((isReturn && toPf) || (toPf && data.event === "pageview" && !newDiagEntry)))) {
           setWatchStart_(visitId); setViewing_(visitId);
           eventText = diagSwitchText_(visitId, toPf, timeOnly_(nowText), isTransition ? spentMs : 0);
-          eventMark = "";                                // текст уже с нужным значком: «Перешёл 💼 – 21:29» или «Смотрит сайт 🔵 …»
+          eventMark = "";                                // текст уже с нужным значком: «Перешёл 💼 – 21:29» или «Смотрит сайт 🔵»
+          if (isTransition && toPf && data.event === "demo_view") cps_("pfx:" + visitId, Date.now());   // пример открыт в другой вкладке: если тишина затянется — итог «Покинул сайт …»
         }
-        if (eventMark === ONLINE_MARK && data.event === "language_view" && newKind === "pf" && canSwitch && !isTransition) {
-          eventText = diagViewText_(visitId, true); eventMark = "";   // на портфолио «Перешёл 💼 – …» держится, смена языка его не затирает
+        if (eventMark === ONLINE_MARK && (data.event === "language_view" || data.event === "demo_view") && newKind === "pf" && canSwitch && !isTransition) {
+          eventText = diagViewText_(visitId, true); eventMark = "";   // на портфолио «Перешёл 💼 – …» держится, смена языка / ещё один пример его не затирают
         } else if (eventMark === ONLINE_MARK && data.event === "language_view") {
           eventText = "Сменил язык";
           if (hasViewing_(visitId)) { eventMark = LANG_MARK; FLASH_PENDING = { id: visitId, row: row, stamp: setLangStamp_(visitId) }; }   // уже на сайте — красный шар на 3 секунды
@@ -2533,6 +2537,11 @@ function logVisit(data) {
           const bTime = (tm && !prevLeft && !freshMain && oldMark === newMark) ? tm[1] : timeOnly_(nowText);
           bCell.setValue("ДИАГНОСТИКА – " + bTime + newMark);
           highlightDiag_(sheet, row);
+        }
+        // Один посетитель (устройство) — одна строка: новый заход с того же устройства обновляет её (вход = сейчас), а не добавляет новую
+        if (!rowIsDiag && freshMain) {
+          bCell.setValue("Вход/" + cityOfTz_(data.timezone) + " - вход " + timeOnly_(nowText) + ONLINE_MARK).setBackground(null);
+          sheet.getRange(row, VCOL.time + 1).setValue(nowText);
         }
         markKind_(visitId, newKind);
       }
