@@ -10,7 +10,7 @@
 // ID своей Google Таблицы (из её ссылки:
 // https://docs.google.com/spreadsheets/d/ЭТОТ_ID/edit)
 // Версия кода: меняется при каждом обновлении — проверить развертывание: адрес веб-приложения + ?action=version
-const CODE_VERSION = "2026-12-11 users-pf19";
+const CODE_VERSION = "2026-12-11 users-pf20";
 const SPREADSHEET_ID = "1bF083S-JgnAWPtx_3f3_PAqDJgmBEAv5nFoEAeXHHhI";
 const SHEET_NAME = "Заявки";
 // Адрес владельца теперь берётся функцией getOwnerEmail_() (см. ниже): сначала из Свойства скрипта
@@ -138,7 +138,7 @@ function doPost(e) {
 // забирает новые строки через ?action=reviews&key=REVIEWS_KEY, владелец одобряет их в кабинете.
 // ==========================================================
 const REVIEWS_SHEET_NAME = "Отзывы сайта";
-const REVIEWS_HEADERS = ["ID", "Дата", "Имя", "Должность / компания", "Оценка", "Текст", "Язык", "Приглашение", "Статус", "ID визита"];
+const REVIEWS_HEADERS = ["ID", "Дата", "Имя", "Должность / компания", "Оценка", "Текст", "Язык", "Приглашение", "Статус", "ID визита", "Клиент"];
 const REVIEW_STATUS_COL = 9;   // столбец «Статус» (1-based); «ID визита» — следующий: по нему отзыв связан со строкой посетителя в листе Visits
 const REVIEW_STATUS_PENDING = "⏳ На проверке";
 const REVIEW_STATUS_PUBLISHED = "✅ Опубликован ✓";
@@ -220,7 +220,7 @@ function handleReview_(data) {
       nextReviewId_(rvSheet),
       new Date().toISOString(),
       safeCell_(name), safeCell_(role), starsOf_(rating), safeCell_(text),
-      safeCell_(cut_(String(data.lang || ""), 5)), invite, REVIEW_STATUS_PENDING, visitId
+      safeCell_(cut_(String(data.lang || ""), 5)), invite, REVIEW_STATUS_PENDING, visitId, invite ? "✓ Проверенный клиент" : ""
     ]);
     rvSheet.getRange(rvSheet.getLastRow(), 5).setFontColor("#f5a623").setHorizontalAlignment("center");   // звёзды золотые
     if (visitId) setVisitReview_(visitId);   // в строке посетителя (лист Visits) — «1/⏳ На проверке» (сколько отзывов / статус)
