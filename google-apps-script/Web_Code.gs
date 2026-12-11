@@ -10,7 +10,7 @@
 // ID своей Google Таблицы (из её ссылки:
 // https://docs.google.com/spreadsheets/d/ЭТОТ_ID/edit)
 // Версия кода: меняется при каждом обновлении — проверить развертывание: адрес веб-приложения + ?action=version
-const CODE_VERSION = "2026-12-09 users-pf15";
+const CODE_VERSION = "2026-12-11 users-pf16";
 const SPREADSHEET_ID = "1bF083S-JgnAWPtx_3f3_PAqDJgmBEAv5nFoEAeXHHhI";
 const SHEET_NAME = "Заявки";
 // Адрес владельца теперь берётся функцией getOwnerEmail_() (см. ниже): сначала из Свойства скрипта
@@ -141,6 +141,28 @@ const REVIEW_STATUS_PENDING = "⏳ На проверке";
 const REVIEW_STATUS_PUBLISHED = "✅ Опубликован ✓";
 const MAX_REVIEWS_PER_HOUR = 40;
 
+// Оценка в таблице — звёзды, как на сайте: 4 → «★★★★☆» (золотые). Кабинет получает из них число (ratingOf_)
+function starsOf_(n) { n = Math.max(0, Math.min(5, Math.round(Number(n) || 0))); return "★★★★★".slice(0, n) + "☆☆☆☆☆".slice(0, 5 - n); }
+function ratingOf_(v) {
+  if (typeof v === "number") return v;
+  const t = String(v || "");
+  const filled = (t.match(/★/g) || []).length;
+  return filled ? filled : Number(t);
+}
+// Старые отзывы с оценкой-числом превращаем в звёзды (один раз; уже готовые не трогаем)
+function starRatings_(sheet) {
+  try {
+    const last = sheet.getLastRow();
+    if (last < 2) return;
+    const rng = sheet.getRange(2, 5, last - 1, 1);
+    const vals = rng.getValues();
+    if (!vals.some(function(r){ return typeof r[0] === "number"; })) return;
+    rng.setValues(vals.map(function(r){ return [typeof r[0] === "number" ? starsOf_(r[0]) : r[0]]; }));
+    rng.setFontColor("#f5a623").setHorizontalAlignment("center");
+    sheet.setColumnWidth(5, 90);
+  } catch (e) { console.error("starRatings_: " + e); }
+}
+
 function getReviewsSheet_() {
   const ss = SpreadsheetApp.openById(SPREADSHEET_ID);
   let sheet = ss.getSheetByName(REVIEWS_SHEET_NAME);
@@ -152,6 +174,7 @@ function getReviewsSheet_() {
     // лист создан прежней версией — добавляем недостающие столбцы («Статус», «ID визита»)
     sheet.getRange(1, 1, 1, REVIEWS_HEADERS.length).setValues([REVIEWS_HEADERS]).setFontWeight("bold");
   }
+  starRatings_(sheet);
   return sheet;
 }
 
@@ -189,12 +212,14 @@ function handleReview_(data) {
   let locked = false;
   try { lock.waitLock(10000); locked = true; } catch (e) { /* всё равно записываем */ }
   try {
-    getReviewsSheet_().appendRow([
+    const rvSheet = getReviewsSheet_();
+    rvSheet.appendRow([
       Utilities.getUuid().replace(/-/g, "").slice(0, 12),
       new Date().toISOString(),
-      safeCell_(name), safeCell_(role), rating, safeCell_(text),
+      safeCell_(name), safeCell_(role), starsOf_(rating), safeCell_(text),
       safeCell_(cut_(String(data.lang || ""), 5)), invite, REVIEW_STATUS_PENDING, visitId
     ]);
+    rvSheet.getRange(rvSheet.getLastRow(), 5).setFontColor("#f5a623").setHorizontalAlignment("center");   // звёзды золотые
     if (visitId) setVisitReview_(visitId);   // в строке посетителя (лист Visits) — «1/⏳ На проверке» (сколько отзывов / статус)
     SpreadsheetApp.flush();
   } finally {
@@ -293,7 +318,7 @@ function reviewsForCabinet_(key) {
   return jsonResponse_({
     status: "ok",
     reviews: rows.map(function(r){
-      return { id: String(r[0]), date: String(r[1]), name: String(r[2]), role: String(r[3]), rating: Number(r[4]),
+      return { id: String(r[0]), date: String(r[1]), name: String(r[2]), role: String(r[3]), rating: ratingOf_(r[4]),
                text: String(r[5]), lang: String(r[6]), invite: String(r[7]) };
     })
   });
