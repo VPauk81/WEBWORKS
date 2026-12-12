@@ -77,7 +77,7 @@
 <script>
 (function(){
   if (window.__wwGated) return;
-  var PAGE_BUILD = 92;
+  var PAGE_BUILD = 93;
   try {
     fetch("../version.json?_=" + Date.now(), { cache: "no-store" })
       .then(function(r){ return r.ok ? r.text() : null; })
@@ -241,7 +241,7 @@
 <noscript><link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&amp;family=Inter:wght@400;500;600&amp;family=Unbounded:wght@800&amp;display=swap" rel="stylesheet"></noscript>
 
 <link rel="stylesheet" href="../css/style.css?v=126">
-<link rel="stylesheet" href="../css/gallery.css?v=2">
+<link rel="stylesheet" href="../css/gallery.css?v=3">
 </head>
 <body>
 
@@ -522,11 +522,27 @@
       </div>
     </details>
 
-    <!-- EXAMPLES GALLERY — six demo sites (demos/*) as a 3D carousel, like on the main site.
+    <!-- EXAMPLES GALLERY — the live Firmware Studio, six demo sites (demos/*) and "your site could be here" as a 3D carousel, like on the main site.
          Card ids project1…project6 are the targets of the demos' "Back" buttons. Script: js/gallery.js,
          look: css/gallery.css. Without JavaScript the cards are a plain grid. -->
     <div class="gal" id="gal">
       <div class="gal-stage">
+        <article class="gal-card" id="gal-live" style="--g1:#0b3b37;--g2:#3ee6b4">
+          <a class="gal-link" href="https://luminous-profiterole.netlify.app/" target="_blank" rel="noopener" draggable="false">
+            <span class="gal-art">
+              <img draggable="false" src="../images/arduino-studio-demo.jpg?v=1" alt="Arduino / ESP32 Firmware Studio – Live-Website" data-i18n-alt="alt_featured" width="960" height="600" loading="lazy" decoding="async">
+              <span class="gal-badge gal-badge--live" data-i18n="featured_badge">Live-Projekt — kein Beispiel</span>
+              <span class="gal-shine" aria-hidden="true"></span>
+            </span>
+            <span class="gal-info">
+              <span class="gal-cat">Arduino / ESP32</span>
+              <span class="gal-name">Firmware Studio</span>
+              <span class="gal-title" data-i18n="ga_title">Website für Firmware-Bestellungen</span>
+              <span class="gal-go" aria-hidden="true">→</span>
+            </span>
+          </a>
+          <span class="gal-dim" aria-hidden="true"></span>
+        </article>
         <article class="gal-card" id="project1" style="--g1:#0f2a6b;--g2:#38bdf8">
           <a class="gal-link" href="../demos/autoservice/index.html" target="_blank" rel="noopener" draggable="false">
             <span class="gal-art">
@@ -623,6 +639,24 @@
           </a>
           <span class="gal-dim" aria-hidden="true"></span>
         </article>
+        <article class="gal-card gal-card--yours" id="gal-yours" style="--g1:#2a1a66;--g2:#b8ff5c">
+          <a class="gal-link" href="#contact" draggable="false">
+            <span class="gal-art gy">
+              <span class="gy-aurora" aria-hidden="true"></span>
+              <span class="gy-site" aria-hidden="true"><i></i><b class="gy-nav"></b><b class="gy-h1"></b><b class="gy-h2"></b><b class="gy-cta"></b><b class="gy-pic"></b><b class="gy-c1"></b><b class="gy-c2"></b><b class="gy-c3"></b></span>
+              <span class="gy-big" data-i18n="gy_name">Hier könnte Ihre Website sein</span>
+              <span class="gal-badge" data-i18n="gy_badge">Nächstes Projekt</span>
+              <span class="gal-shine" aria-hidden="true"></span>
+            </span>
+            <span class="gal-info">
+              <span class="gal-cat" data-i18n="gy_cat">Ihr Unternehmen</span>
+              <span class="gal-name" data-i18n="gy_title">Ein Design nur für Sie</span>
+              <span class="gal-title" data-i18n="nav_cta">Projekt starten</span>
+              <span class="gal-go" aria-hidden="true">→</span>
+            </span>
+          </a>
+          <span class="gal-dim" aria-hidden="true"></span>
+        </article>
       </div>
       <div class="gal-controls">
         <button type="button" class="gal-arrow gal-prev">‹</button>
@@ -631,6 +665,17 @@
       </div>
       <p class="gal-hint"></p>
       <div class="gal-panels">
+      <div class="gal-panel" style="--g1:#0b3b37;--g2:#3ee6b4">
+        <div>
+          <p class="desc" data-i18n="featured_desc">Eine echte, funktionierende Bestellseite: Optionen wählen, der Preis wird automatisch berechnet, und die Bestellung geht direkt an den Betreiber. So eine Seite baue ich auch für Ihr Unternehmen.</p>
+          <ul class="gal-feats">
+            <li data-i18n="case_sol_1">Konfigurator: Arduino ⇄ ESP32, Controller, Displays, LEDs und 4 Modulkategorien</li>
+            <li data-i18n="case_sol_2">Live-Preis in PLN plus aktueller EUR-Kurs</li>
+            <li data-i18n="case_sol_3">Preise kommen aus einer Google-Sheets-Preisliste — dort ändern, und die Website ist sofort aktuell</li>
+          </ul>
+        </div>
+        <a class="gal-btn" href="https://luminous-profiterole.netlify.app/" target="_blank" rel="noopener" data-i18n="featured_cta">Live-Seite öffnen →</a>
+      </div>
       <div class="gal-panel" style="--g1:#0f2a6b;--g2:#38bdf8">
         <div>
           <p class="desc" data-i18n="p1_desc">Eine komplette Website für eine Kfz-Werkstatt: Leistungen mit Preisen, Preisliste, Bewertungen, FAQ und Online-Terminbuchung.</p>
@@ -693,15 +738,27 @@
       </div>
       <div class="gal-panel" style="--g1:#5a1159;--g2:#ff6bcb">
         <div>
-          <p class="desc" data-i18n="p6_desc">Eine komplette Website für ein Frauen-Beautystudio: Leistungen mit Preisen, Nagelfarben-Auswahl, Meisterinnen, Online-Buchung in vier Schritten und die E-Mails an Sie und Ihre Kundin.</p>
+          <p class="desc" data-i18n="p6_desc">Eine komplette Website für ein Frauen-Beautystudio: Leistungen mit Preisen, Nagelfarben-Auswahl, Stylistinnen, Online-Buchung in vier Schritten und die E-Mails an Sie und Ihre Kundin.</p>
           <ul class="gal-feats">
           <li data-i18n="p6_feat_1">7 Sprachen: EN / PL / DE / FR / IT / ES / RU</li>
           <li data-i18n="p6_feat_2">Nagelfarbe ausprobieren und zur Buchung hinzufügen</li>
-          <li data-i18n="p6_feat_3">Meisterin, Tag und Uhrzeit wählen und bestätigen</li>
+          <li data-i18n="p6_feat_3">Stylistin, Tag und Uhrzeit wählen und bestätigen</li>
           <li data-i18n="p6_feat_4">Funktioniert auf Smartphones, Tablets und Computern</li>
         </ul>
         </div>
         <a class="gal-btn" href="../demos/women/index.html" target="_blank" rel="noopener" data-i18n="p6_cta">Beautysalon-Beispiel öffnen</a>
+      </div>
+      <div class="gal-panel gal-panel--yours" style="--g1:#2a1a66;--g2:#b8ff5c">
+        <div>
+          <p class="desc" data-i18n="gy_desc">Erzählen Sie mir von Ihrem Unternehmen, und ich gestalte und baue eine Website wie diese oder etwas ganz Eigenes: in Ihren Farben, in den Sprachen Ihrer Kunden und mit allem, was Sie für Aufträge brauchen.</p>
+          <ul class="gal-feats">
+            <li data-i18n="gy_f1">Ein einzigartiges Design für Ihre Marke</li>
+            <li data-i18n="gy_f2">Bis zu 7 Sprachen</li>
+            <li data-i18n="gy_f3">Buchung, Preisrechner, Bestellungen</li>
+            <li data-i18n="gy_f4">Perfekt auf Smartphone, Tablet und Computer</li>
+          </ul>
+        </div>
+        <a class="gal-btn gal-btn--yours" href="#contact" data-i18n="nav_cta">Projekt starten</a>
       </div>
       </div>
     </div>
@@ -970,8 +1027,9 @@
 </footer>
 
 <script src="../js/emblem.js?v=1" defer></script>
-<script src="../js/script.js?v=132" defer></script>
-<script src="../js/gallery.js?v=1" defer></script>
+<script src="../js/script.js?v=133" defer></script>
+<script src="../js/gallery.js?v=2" defer></script>
+<script src="../js/gallery-fx.js?v=1" defer></script>
 <!-- Кнопка перехода на главный сайт https://webworks-studio.com: видна в портфолио всегда (кроме окна-iframe на самом сайте).
      Логотип WebWorks в шапке ведёт туда же. В примерах такой кнопки нет: из примера — в портфолио, оттуда — на главный. -->
 <script>

@@ -48,6 +48,9 @@
     });
   }
 
+  var start = Math.max(0, cards.map(function (c) { return c.id; }).indexOf("project1"));
+  var yours = gal.querySelector(".gal-card--yours"), shown = -1;   // effects: js/gallery-fx.js
+
   function go(to) {
     idx = (to % n + n) % n;
     cards.forEach(function (card, i) {
@@ -57,6 +60,15 @@
     panels.forEach(function (p, i) { p.classList.toggle("is-active", i === idx); });
     dots.forEach(function (d, i) { d.classList.toggle("active", i === idx); });
     gal.style.setProperty("--g2", cards[idx].style.getPropertyValue("--g2"));
+    var isYours = cards[idx] === yours;
+    gal.classList.toggle("is-yours", isYours);
+    if (shown !== idx) {
+      var step = ((idx - shown) % n + n) % n;
+      gal.dispatchEvent(new CustomEvent("gal:change", { detail: {
+        dir: shown < 0 ? 0 : (step <= n / 2 ? 1 : -1), yours: isYours, color: cards[idx].style.getPropertyValue("--g2")
+      } }));
+    }
+    shown = idx;
     render();
   }
 
@@ -120,7 +132,7 @@
   }
 
   gal.classList.add("is-3d");
-  go(0);
+  go(start);
   fit();
   if (window.ResizeObserver) new ResizeObserver(fit).observe(cards[0]);
   window.addEventListener("resize", fit);

@@ -77,7 +77,7 @@
 <script>
 (function(){
   if (window.__wwGated) return;
-  var PAGE_BUILD = 92;
+  var PAGE_BUILD = 93;
   try {
     fetch("../version.json?_=" + Date.now(), { cache: "no-store" })
       .then(function(r){ return r.ok ? r.text() : null; })
@@ -241,7 +241,7 @@
 <noscript><link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&amp;family=Inter:wght@400;500;600&amp;family=Unbounded:wght@800&amp;display=swap" rel="stylesheet"></noscript>
 
 <link rel="stylesheet" href="../css/style.css?v=126">
-<link rel="stylesheet" href="../css/gallery.css?v=2">
+<link rel="stylesheet" href="../css/gallery.css?v=3">
 </head>
 <body>
 
@@ -501,7 +501,7 @@
           <h4 data-i18n="case_solution_t">Решение</h4>
           <ul class="case-list">
             <li data-i18n="case_sol_1">Конфигуратор: Arduino ⇄ ESP32, контроллер, дисплеи, светодиоды и 4 категории модулей</li>
-            <li data-i18n="case_sol_2">Цена считается на лету в PLN плюс актуальный курс EUR</li>
+            <li data-i18n="case_sol_2">Цена в PLN считается сразу, плюс актуальный курс EUR</li>
             <li data-i18n="case_sol_3">Цены берутся из прайс-листа в Google Sheets — достаточно изменить их там, и сайт обновится</li>
             <li data-i18n="case_sol_4">Заказы попадают в таблицу с номером и статусом; клиент получает письмо на своём языке при каждой смене статуса</li>
           </ul>
@@ -522,11 +522,27 @@
       </div>
     </details>
 
-    <!-- EXAMPLES GALLERY — six demo sites (demos/*) as a 3D carousel, like on the main site.
+    <!-- EXAMPLES GALLERY — the live Firmware Studio, six demo sites (demos/*) and "your site could be here" as a 3D carousel, like on the main site.
          Card ids project1…project6 are the targets of the demos' "Back" buttons. Script: js/gallery.js,
          look: css/gallery.css. Without JavaScript the cards are a plain grid. -->
     <div class="gal" id="gal">
       <div class="gal-stage">
+        <article class="gal-card" id="gal-live" style="--g1:#0b3b37;--g2:#3ee6b4">
+          <a class="gal-link" href="https://luminous-profiterole.netlify.app/" target="_blank" rel="noopener" draggable="false">
+            <span class="gal-art">
+              <img draggable="false" src="../images/arduino-studio-demo.jpg?v=1" alt="Arduino / ESP32 Firmware Studio — работающий сайт" data-i18n-alt="alt_featured" width="960" height="600" loading="lazy" decoding="async">
+              <span class="gal-badge gal-badge--live" data-i18n="featured_badge">Реальный проект — не пример</span>
+              <span class="gal-shine" aria-hidden="true"></span>
+            </span>
+            <span class="gal-info">
+              <span class="gal-cat">Arduino / ESP32</span>
+              <span class="gal-name">Firmware Studio</span>
+              <span class="gal-title" data-i18n="ga_title">Сайт заказа прошивок</span>
+              <span class="gal-go" aria-hidden="true">→</span>
+            </span>
+          </a>
+          <span class="gal-dim" aria-hidden="true"></span>
+        </article>
         <article class="gal-card" id="project1" style="--g1:#0f2a6b;--g2:#38bdf8">
           <a class="gal-link" href="../demos/autoservice/index.html" target="_blank" rel="noopener" draggable="false">
             <span class="gal-art">
@@ -623,6 +639,24 @@
           </a>
           <span class="gal-dim" aria-hidden="true"></span>
         </article>
+        <article class="gal-card gal-card--yours" id="gal-yours" style="--g1:#2a1a66;--g2:#b8ff5c">
+          <a class="gal-link" href="#contact" draggable="false">
+            <span class="gal-art gy">
+              <span class="gy-aurora" aria-hidden="true"></span>
+              <span class="gy-site" aria-hidden="true"><i></i><b class="gy-nav"></b><b class="gy-h1"></b><b class="gy-h2"></b><b class="gy-cta"></b><b class="gy-pic"></b><b class="gy-c1"></b><b class="gy-c2"></b><b class="gy-c3"></b></span>
+              <span class="gy-big" data-i18n="gy_name">Здесь может быть ваш сайт</span>
+              <span class="gal-badge" data-i18n="gy_badge">Следующий проект</span>
+              <span class="gal-shine" aria-hidden="true"></span>
+            </span>
+            <span class="gal-info">
+              <span class="gal-cat" data-i18n="gy_cat">Ваш бизнес</span>
+              <span class="gal-name" data-i18n="gy_title">Дизайн, созданный именно для вас</span>
+              <span class="gal-title" data-i18n="nav_cta">Начать проект</span>
+              <span class="gal-go" aria-hidden="true">→</span>
+            </span>
+          </a>
+          <span class="gal-dim" aria-hidden="true"></span>
+        </article>
       </div>
       <div class="gal-controls">
         <button type="button" class="gal-arrow gal-prev">‹</button>
@@ -631,6 +665,17 @@
       </div>
       <p class="gal-hint"></p>
       <div class="gal-panels">
+      <div class="gal-panel" style="--g1:#0b3b37;--g2:#3ee6b4">
+        <div>
+          <p class="desc" data-i18n="featured_desc">Настоящий, работающий сайт для заказов: выбираете опции, цена считается автоматически, а заказ сразу уходит владельцу. Сделаю такой же для вашего бизнеса.</p>
+          <ul class="gal-feats">
+            <li data-i18n="case_sol_1">Конфигуратор: Arduino ⇄ ESP32, контроллер, дисплеи, светодиоды и 4 категории модулей</li>
+            <li data-i18n="case_sol_2">Цена в PLN считается сразу, плюс актуальный курс EUR</li>
+            <li data-i18n="case_sol_3">Цены берутся из прайс-листа в Google Sheets — достаточно изменить их там, и сайт обновится</li>
+          </ul>
+        </div>
+        <a class="gal-btn" href="https://luminous-profiterole.netlify.app/" target="_blank" rel="noopener" data-i18n="featured_cta">Открыть рабочий сайт →</a>
+      </div>
       <div class="gal-panel" style="--g1:#0f2a6b;--g2:#38bdf8">
         <div>
           <p class="desc" data-i18n="p1_desc">Полноценный сайт автосервиса: услуги с ценами, прайс, отзывы, FAQ и онлайн-запись.</p>
@@ -681,7 +726,7 @@
       </div>
       <div class="gal-panel" style="--g1:#0c3b4d;--g2:#67e8f9">
         <div>
-          <p class="desc" data-i18n="p5_desc">Полноценный сайт о контактных формах: проверка на лету, поле телефона с выбором страны, входящие и письма, которые получаете вы и ваш клиент.</p>
+          <p class="desc" data-i18n="p5_desc">Полноценный сайт о контактных формах: мгновенная проверка, поле телефона с выбором страны, входящие и письма, которые получаете вы и ваш клиент.</p>
           <ul class="gal-feats">
           <li data-i18n="p5_feat_1">7 языков: EN / PL / DE / FR / IT / ES / RU</li>
           <li data-i18n="p5_feat_2">Рабочий пример: отправьте сообщение и посмотрите входящие</li>
@@ -702,6 +747,18 @@
         </ul>
         </div>
         <a class="gal-btn" href="../demos/women/index.html" target="_blank" rel="noopener" data-i18n="p6_cta">Открыть пример салона красоты</a>
+      </div>
+      <div class="gal-panel gal-panel--yours" style="--g1:#2a1a66;--g2:#b8ff5c">
+        <div>
+          <p class="desc" data-i18n="gy_desc">Расскажите о своём деле — и я спроектирую и сделаю сайт вроде этих или совершенно свой: в ваших цветах, на языках ваших клиентов и со всем необходимым, чтобы получать заказы.</p>
+          <ul class="gal-feats">
+            <li data-i18n="gy_f1">Уникальный дизайн под ваш бренд</li>
+            <li data-i18n="gy_f2">До 7 языков</li>
+            <li data-i18n="gy_f3">Онлайн-запись, калькулятор цен, заказы</li>
+            <li data-i18n="gy_f4">Отлично выглядит на телефонах, планшетах и компьютерах</li>
+          </ul>
+        </div>
+        <a class="gal-btn gal-btn--yours" href="#contact" data-i18n="nav_cta">Начать проект</a>
       </div>
       </div>
     </div>
@@ -970,8 +1027,9 @@
 </footer>
 
 <script src="../js/emblem.js?v=1" defer></script>
-<script src="../js/script.js?v=132" defer></script>
-<script src="../js/gallery.js?v=1" defer></script>
+<script src="../js/script.js?v=133" defer></script>
+<script src="../js/gallery.js?v=2" defer></script>
+<script src="../js/gallery-fx.js?v=1" defer></script>
 <!-- Кнопка перехода на главный сайт https://webworks-studio.com: видна в портфолио всегда (кроме окна-iframe на самом сайте).
      Логотип WebWorks в шапке ведёт туда же. В примерах такой кнопки нет: из примера — в портфолио, оттуда — на главный. -->
 <script>
