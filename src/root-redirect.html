@@ -3,13 +3,34 @@
 <html lang="en" translate="no">
 <head>
 <meta charset="UTF-8">
+<!-- ENTRY THROUGH THE MAIN SITE (owner's rule): a direct link to the portfolio opens https://webworks-studio.com/,
+     and the visitor chooses the portfolio there. Let through: arrivals from the main site (?from=site or referrer),
+     moving between portfolio pages, the preview frame, search-engine crawlers, local testing. Must stay the first script. -->
+<script>
+(function(){
+  try {
+    if (location.hostname !== "vpauk81.github.io" || window.top !== window) return;
+    var ref = document.referrer || "", ok = false;
+    try { ok = sessionStorage.getItem("ww_gate_ok") === "1"; } catch (e) {}
+    ok = ok || /[?&]from=site(&|$)/.test(location.search)
+      || /^https?:\/\/(www\.)?webworks-studio\.com(\/|$)/i.test(ref)
+      || ref.indexOf(location.origin + "/WEBWORKS/") === 0
+      || /bot\b|bot\/|crawl|spider|slurp|mediapartners|google-inspectiontool|bingpreview|lighthouse|pagespeed/i.test(navigator.userAgent);
+    if (ok) { try { sessionStorage.setItem("ww_gate_ok", "1"); } catch (e) {} return; }
+    window.__wwGated = true;
+    document.documentElement.style.display = "none";
+    if (window.stop) window.stop();
+    location.replace("https://webworks-studio.com/");
+  } catch (e) { /* never block the page */ }
+})();
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <!-- The site lives in seven language folders (en/ pl/ de/ fr/ it/ es/ ru/).
      This root address always opens the English page — no language detection, nothing saved.
      The #hash is kept, so old links like .../WEBWORKS/#project1 (demo "Back" buttons,
      shared links) still open the right card on the English page. -->
-<script>location.replace("en/" + location.search + location.hash);</script>
-<meta http-equiv="refresh" content="0; url=en/">
+<script>if (!window.__wwGated) location.replace("en/" + location.search + location.hash);</script>
+<noscript><meta http-equiv="refresh" content="0; url=en/"></noscript>
 <link rel="canonical" href="{{BASE}}en/">
 <meta name="robots" content="noindex, follow">
 <title>Web Development &amp; Business Solutions | WEBWORKS</title>

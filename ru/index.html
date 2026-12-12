@@ -4,6 +4,27 @@
 <html lang="ru" translate="no">
 <head>
 <meta charset="UTF-8">
+<!-- ENTRY THROUGH THE MAIN SITE (owner's rule): a direct link to the portfolio opens https://webworks-studio.com/,
+     and the visitor chooses the portfolio there. Let through: arrivals from the main site (?from=site or referrer),
+     moving between portfolio pages, the preview frame, search-engine crawlers, local testing. Must stay the first script. -->
+<script>
+(function(){
+  try {
+    if (location.hostname !== "vpauk81.github.io" || window.top !== window) return;
+    var ref = document.referrer || "", ok = false;
+    try { ok = sessionStorage.getItem("ww_gate_ok") === "1"; } catch (e) {}
+    ok = ok || /[?&]from=site(&|$)/.test(location.search)
+      || /^https?:\/\/(www\.)?webworks-studio\.com(\/|$)/i.test(ref)
+      || ref.indexOf(location.origin + "/WEBWORKS/") === 0
+      || /bot\b|bot\/|crawl|spider|slurp|mediapartners|google-inspectiontool|bingpreview|lighthouse|pagespeed/i.test(navigator.userAgent);
+    if (ok) { try { sessionStorage.setItem("ww_gate_ok", "1"); } catch (e) {} return; }
+    window.__wwGated = true;
+    document.documentElement.style.display = "none";
+    if (window.stop) window.stop();
+    location.replace("https://webworks-studio.com/");
+  } catch (e) { /* never block the page */ }
+})();
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <!-- LANGUAGE ON LOAD — the site always opens in English. A language page (pl/, de/, …) keeps its language only when
      the visitor has just picked it with the flags (same tab), comes back with Back/Forward, arrives from a search
@@ -26,7 +47,7 @@
   window.__wwLangDecide = decide;
   try {
     var lang = document.documentElement.getAttribute("lang") || "en";
-    if (lang === "en") return;
+    if (lang === "en" || window.__wwGated) return;
     var pn = window.performance || {}, nav = pn.getEntriesByType ? pn.getEntriesByType("navigation")[0] : null;
     var type = nav ? nav.type : (pn.navigation ? ["navigate", "reload", "back_forward"][pn.navigation.type] || "navigate" : "navigate");
     var pickedAt = 0, okPath = "";
@@ -55,7 +76,8 @@
 <script>try{var n=navigator,c=n.connection||{};if((n.hardwareConcurrency&&n.hardwareConcurrency<=4)||(n.deviceMemory&&n.deviceMemory<=4)||c.saveData){document.documentElement.className+=' perf-lite'}}catch(e){}</script>
 <script>
 (function(){
-  var PAGE_BUILD = 89;
+  if (window.__wwGated) return;
+  var PAGE_BUILD = 90;
   try {
     fetch("../version.json?_=" + Date.now(), { cache: "no-store" })
       .then(function(r){ return r.ok ? r.text() : null; })
