@@ -23,6 +23,39 @@
   } catch (e) { /* never block the page */ }
 })();
 </script>
+<!-- BACK GOES TO THE PORTFOLIO FIRST (owner's rule): an example opened from outside the portfolio (main site, new tab)
+     gets one extra history step, so the browser's Back button / phone gesture opens the portfolio card of this example. -->
+<script>
+(function(){
+  try {
+    if (window.__wwGated || window.top !== window) return;
+    var local = location.protocol === "file:" || /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
+    if (location.hostname !== "vpauk81.github.io" && !(local && /\/demos\//.test(location.pathname))) return;
+    function card() {   // portfolio card of this example, in the language chosen here (or on the main site)
+      var ok = /^(en|pl|de|fr|it|es|ru)$/, l = (document.documentElement.getAttribute("lang") || "").slice(0, 2),
+          m = /[?&]lang=([a-z]{2})(&|$)/.exec(location.search);
+      if (!ok.test(l)) l = m && ok.test(m[1]) ? m[1] : "en";
+      return local ? "../../" + l + "/index.html?lang=" + l + "#project1"
+        : "https://vpauk81.github.io/WEBWORKS/" + l + "/?lang=" + l + "&from=site#project1";
+    }
+    ["pointerdown", "click", "auxclick", "contextmenu"].forEach(function (type) {   // the "Back" links of the page
+      document.addEventListener(type, function (e) {
+        var a = e.target.closest && e.target.closest('a[href*="/WEBWORKS/"], a[data-pf]');
+        if (a) { a.setAttribute("data-pf", ""); a.href = card(); }
+      }, true);
+    });
+    if (!(history.state && history.state.ww === "page")) {
+      if ((document.referrer || "").indexOf(location.origin + "/WEBWORKS/") === 0) return;   // Back already leads there
+      history.replaceState({ ww: "back" }, "");
+      history.pushState({ ww: "page" }, "");
+    }
+    addEventListener("popstate", function (e) {
+      if (!e.state || e.state.ww !== "back") return;
+      location.replace(card());
+    });
+  } catch (e) { /* never block the page */ }
+})();
+</script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231d4ed8'/%3E%3Ctext x='32' y='44' font-family='Arial,sans-serif' font-size='34' font-weight='700' fill='white' text-anchor='middle'%3EA%3C/text%3E%3C/svg%3E" />
     <!-- Own EN/PL/DE/RU switcher — phones must not machine-translate the page -->

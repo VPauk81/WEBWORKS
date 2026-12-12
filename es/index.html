@@ -77,7 +77,7 @@
 <script>
 (function(){
   if (window.__wwGated) return;
-  var PAGE_BUILD = 91;
+  var PAGE_BUILD = 92;
   try {
     fetch("../version.json?_=" + Date.now(), { cache: "no-store" })
       .then(function(r){ return r.ok ? r.text() : null; })
@@ -241,6 +241,7 @@
 <noscript><link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&amp;family=Inter:wght@400;500;600&amp;family=Unbounded:wght@800&amp;display=swap" rel="stylesheet"></noscript>
 
 <link rel="stylesheet" href="../css/style.css?v=126">
+<link rel="stylesheet" href="../css/gallery.css?v=2">
 </head>
 <body>
 
@@ -253,6 +254,7 @@
     <a href="#top" class="brand" aria-label="WEBWORKS"><i class="brand-mark" data-emblem aria-hidden="true"></i>Web<span>Works</span></a>
 
     <nav class="nav-links" aria-label="Menú principal" data-i18n-aria="aria_nav_main">
+      <a class="nav-back" href="https://webworks-studio.com/?back=1" hidden>← Back</a>
       <a href="#services" data-i18n="nav_services">Servicios</a>
       <a href="#projects" data-i18n="nav_projects">Proyectos</a>
       <a href="#process" data-i18n="nav_process">Proceso</a>
@@ -520,228 +522,189 @@
       </div>
     </details>
 
-    <!-- PROJECT 1 — Auto Service / full demo website.
-         The complete site lives in demos/autoservice/ (its own index.html,
-         css/ and js/) and opens in a new tab; the card shows a real
-         screenshot of it, same frame style as the featured project. -->
-    <details class="project-toggle" id="project1">
-      <summary class="project-summary">
-        <span class="project-summary-text">
-          <span class="project-category" data-i18n="p1_category">Taller mecánico</span>
-          <span class="project-summary-line">
-            <span class="project-summary-title" data-i18n="p1_title">Sitio para un taller</span>
-            <span class="tag" data-i18n="project_demo_tag">Ejemplo</span>
-          </span>
-        </span>
-        <span class="fold-cta" aria-hidden="true"><span class="fold-hint fold-hint--show" data-label="Mostrar" data-i18n-label="fold_show"></span><span class="fold-hint fold-hint--hide" data-label="Ocultar" data-i18n-label="fold_hide"></span><span class="case-chevron fold-chevron"></span></span>
-      </summary>
-    <div class="project">
-      <div class="project-mock">
-        <a class="featured-frame" href="../demos/autoservice/index.html" target="_blank" rel="noopener">
-          <div class="mock-window">
-            <span class="mock-dot"></span><span class="mock-dot"></span><span class="mock-dot"></span>
-            <span class="mock-url">AutoService — <span data-i18n="mock_demo">ejemplo</span></span>
-          </div>
-          <img src="../images/autoservice-demo.jpg?v=9" alt="AutoService — sitio de ejemplo de un taller mecánico" data-i18n-alt="alt_p1" width="960" height="600" loading="lazy" decoding="async">
-        </a>
+    <!-- EXAMPLES GALLERY — six demo sites (demos/*) as a 3D carousel, like on the main site.
+         Card ids project1…project6 are the targets of the demos' "Back" buttons. Script: js/gallery.js,
+         look: css/gallery.css. Without JavaScript the cards are a plain grid. -->
+    <div class="gal" id="gal">
+      <div class="gal-stage">
+        <article class="gal-card" id="project1" style="--g1:#0f2a6b;--g2:#38bdf8">
+          <a class="gal-link" href="../demos/autoservice/index.html" target="_blank" rel="noopener" draggable="false">
+            <span class="gal-art">
+              <img draggable="false" src="../images/autoservice-demo.jpg?v=9" alt="AutoService — sitio de ejemplo de un taller mecánico" data-i18n-alt="alt_p1" width="960" height="600" loading="lazy" decoding="async">
+              <span class="gal-badge" data-i18n="project_demo_tag">Ejemplo</span>
+              <span class="gal-shine" aria-hidden="true"></span>
+            </span>
+            <span class="gal-info">
+              <span class="gal-cat" data-i18n="p1_category">Taller mecánico</span>
+              <span class="gal-name">AutoService</span>
+              <span class="gal-title" data-i18n="p1_title">Sitio para un taller</span>
+              <span class="gal-go" aria-hidden="true">→</span>
+            </span>
+          </a>
+          <span class="gal-dim" aria-hidden="true"></span>
+        </article>
+        <article class="gal-card" id="project2" style="--g1:#2e1d0c;--g2:#f59e0b">
+          <a class="gal-link" href="../demos/barbershop/index.html" target="_blank" rel="noopener" draggable="false">
+            <span class="gal-art">
+              <img draggable="false" src="../images/barbershop-demo.jpg?v=9" alt="Crown &amp; Blade — sitio de ejemplo de una barbería" data-i18n-alt="alt_p2" width="960" height="600" loading="lazy" decoding="async">
+              <span class="gal-badge" data-i18n="project_demo_tag">Ejemplo</span>
+              <span class="gal-shine" aria-hidden="true"></span>
+            </span>
+            <span class="gal-info">
+              <span class="gal-cat" data-i18n="p2_category">Barbería</span>
+              <span class="gal-name">Crown &amp; Blade</span>
+              <span class="gal-title" data-i18n="p2_title">Sitio de reservas</span>
+              <span class="gal-go" aria-hidden="true">→</span>
+            </span>
+          </a>
+          <span class="gal-dim" aria-hidden="true"></span>
+        </article>
+        <article class="gal-card" id="project3" style="--g1:#24205e;--g2:#a78bfa">
+          <a class="gal-link" href="../demos/electronics/index.html" target="_blank" rel="noopener" draggable="false">
+            <span class="gal-art">
+              <img draggable="false" src="../images/electronics-demo.jpg?v=9" alt="VoltForge — sitio de ejemplo de electrónica" data-i18n-alt="alt_p3" width="960" height="600" loading="lazy" decoding="async">
+              <span class="gal-badge" data-i18n="project_demo_tag">Ejemplo</span>
+              <span class="gal-shine" aria-hidden="true"></span>
+            </span>
+            <span class="gal-info">
+              <span class="gal-cat" data-i18n="p3_category">Electrónica</span>
+              <span class="gal-name">VoltForge</span>
+              <span class="gal-title" data-i18n="p3_title">Configurador de producto</span>
+              <span class="gal-go" aria-hidden="true">→</span>
+            </span>
+          </a>
+          <span class="gal-dim" aria-hidden="true"></span>
+        </article>
+        <article class="gal-card" id="project4" style="--g1:#123d22;--g2:#a3e635">
+          <a class="gal-link" href="../demos/business-tools/index.html" target="_blank" rel="noopener" draggable="false">
+            <span class="gal-art">
+              <img draggable="false" src="../images/business-tools-demo.jpg?v=9" alt="OrderFlow — ejemplo de gestión de pedidos" data-i18n-alt="alt_p4" width="960" height="600" loading="lazy" decoding="async">
+              <span class="gal-badge" data-i18n="project_demo_tag">Ejemplo</span>
+              <span class="gal-shine" aria-hidden="true"></span>
+            </span>
+            <span class="gal-info">
+              <span class="gal-cat" data-i18n="p4_category">Herramientas de empresa</span>
+              <span class="gal-name">OrderFlow</span>
+              <span class="gal-title" data-i18n="p4_title">Gestión de pedidos</span>
+              <span class="gal-go" aria-hidden="true">→</span>
+            </span>
+          </a>
+          <span class="gal-dim" aria-hidden="true"></span>
+        </article>
+        <article class="gal-card" id="project5" style="--g1:#0c3b4d;--g2:#67e8f9">
+          <a class="gal-link" href="../demos/contact-forms/index.html" target="_blank" rel="noopener" draggable="false">
+            <span class="gal-art">
+              <img draggable="false" src="../images/contact-forms-demo.jpg?v=9" alt="ClearForm — ejemplo de formulario de contacto" data-i18n-alt="alt_p5" width="960" height="600" loading="lazy" decoding="async">
+              <span class="gal-badge" data-i18n="project_demo_tag">Ejemplo</span>
+              <span class="gal-shine" aria-hidden="true"></span>
+            </span>
+            <span class="gal-info">
+              <span class="gal-cat" data-i18n="p5_category">Formularios de contacto</span>
+              <span class="gal-name">ClearForm</span>
+              <span class="gal-title" data-i18n="p5_title">Formulario de contacto claro</span>
+              <span class="gal-go" aria-hidden="true">→</span>
+            </span>
+          </a>
+          <span class="gal-dim" aria-hidden="true"></span>
+        </article>
+        <article class="gal-card" id="project6" style="--g1:#5a1159;--g2:#ff6bcb">
+          <a class="gal-link" href="../demos/women/index.html" target="_blank" rel="noopener" draggable="false">
+            <span class="gal-art">
+              <img draggable="false" src="../images/women-demo.jpg?v=1" alt="Bloom — sitio de ejemplo de un salón de belleza" data-i18n-alt="alt_p6" width="960" height="600" loading="lazy" decoding="async">
+              <span class="gal-badge" data-i18n="project_demo_tag">Ejemplo</span>
+              <span class="gal-shine" aria-hidden="true"></span>
+            </span>
+            <span class="gal-info">
+              <span class="gal-cat" data-i18n="p6_category">Salón de belleza</span>
+              <span class="gal-name">Bloom</span>
+              <span class="gal-title" data-i18n="p6_title">Sitio para un estudio de belleza</span>
+              <span class="gal-go" aria-hidden="true">→</span>
+            </span>
+          </a>
+          <span class="gal-dim" aria-hidden="true"></span>
+        </article>
       </div>
-      <div>
-        <p class="desc" data-i18n="p1_desc">Un sitio completo para un taller: servicios con precios, tarifas, opiniones, preguntas frecuentes y cita en línea.</p>
-        <ul class="case-list project-features">
+      <div class="gal-controls">
+        <button type="button" class="gal-arrow gal-prev">‹</button>
+        <div class="gal-dots"></div>
+        <button type="button" class="gal-arrow gal-next">›</button>
+      </div>
+      <p class="gal-hint"></p>
+      <div class="gal-panels">
+      <div class="gal-panel" style="--g1:#0f2a6b;--g2:#38bdf8">
+        <div>
+          <p class="desc" data-i18n="p1_desc">Un sitio completo para un taller: servicios con precios, tarifas, opiniones, preguntas frecuentes y cita en línea.</p>
+          <ul class="gal-feats">
           <li data-i18n="p1_feat_1">7 idiomas: EN / PL / DE / FR / IT / ES / RU</li>
           <li data-i18n="p1_feat_2">Cita en línea: marca, modelo, año y tipo de motor</li>
           <li data-i18n="p1_feat_3">Tarifas por pestañas y consentimiento RGPD en el formulario</li>
           <li data-i18n="p1_feat_4">Funciona en móviles, tabletas y ordenadores</li>
         </ul>
-        <a class="btn btn--primary cta-btn" href="../demos/autoservice/index.html" target="_blank" rel="noopener" data-i18n="p1_cta">Abrir el ejemplo del taller</a>
+        </div>
+        <a class="gal-btn" href="../demos/autoservice/index.html" target="_blank" rel="noopener" data-i18n="p1_cta">Abrir el ejemplo del taller</a>
       </div>
-    </div>
-    </details>
-
-    <!-- PROJECT 2 — Barbershop / full demo website.
-         The complete site lives in demos/barbershop/ (its own index.html,
-         css/ and js/) and opens in a new tab; same frame style as Project 1. -->
-    <details class="project-toggle" id="project2">
-      <summary class="project-summary">
-        <span class="project-summary-text">
-          <span class="project-category" data-i18n="p2_category">Barbería</span>
-          <span class="project-summary-line">
-            <span class="project-summary-title" data-i18n="p2_title">Sitio de reservas</span>
-            <span class="tag" data-i18n="project_demo_tag">Ejemplo</span>
-          </span>
-        </span>
-        <span class="fold-cta" aria-hidden="true"><span class="fold-hint fold-hint--show" data-label="Mostrar" data-i18n-label="fold_show"></span><span class="fold-hint fold-hint--hide" data-label="Ocultar" data-i18n-label="fold_hide"></span><span class="case-chevron fold-chevron"></span></span>
-      </summary>
-    <div class="project">
-      <div class="project-mock">
-        <a class="featured-frame" href="../demos/barbershop/index.html" target="_blank" rel="noopener">
-          <div class="mock-window">
-            <span class="mock-dot"></span><span class="mock-dot"></span><span class="mock-dot"></span>
-            <span class="mock-url">Crown &amp; Blade — <span data-i18n="mock_demo">ejemplo</span></span>
-          </div>
-          <img src="../images/barbershop-demo.jpg?v=9" alt="Crown &amp; Blade — sitio de ejemplo de una barbería" data-i18n-alt="alt_p2" width="960" height="600" loading="lazy" decoding="async">
-        </a>
-      </div>
-      <div>
-        <p class="desc" data-i18n="p2_desc">Un sitio completo para una barbería: servicios y precios, barberos, opiniones, preguntas frecuentes y reserva en línea en 4 pasos.</p>
-        <ul class="case-list project-features">
+      <div class="gal-panel" style="--g1:#2e1d0c;--g2:#f59e0b">
+        <div>
+          <p class="desc" data-i18n="p2_desc">Un sitio completo para una barbería: servicios y precios, barberos, opiniones, preguntas frecuentes y reserva en línea en 4 pasos.</p>
+          <ul class="gal-feats">
           <li data-i18n="p2_feat_1">7 idiomas: EN / PL / DE / FR / IT / ES / RU</li>
           <li data-i18n="p2_feat_2">Reserva: servicios, barbero, día y hora libre</li>
           <li data-i18n="p2_feat_3">Confirmación con código de reserva y archivo para el calendario</li>
           <li data-i18n="p2_feat_4">Funciona en móviles, tabletas y ordenadores</li>
         </ul>
-        <a class="btn btn--primary cta-btn" href="../demos/barbershop/index.html" target="_blank" rel="noopener" data-i18n="p2_cta">Abrir el ejemplo de la barbería</a>
+        </div>
+        <a class="gal-btn" href="../demos/barbershop/index.html" target="_blank" rel="noopener" data-i18n="p2_cta">Abrir el ejemplo de la barbería</a>
       </div>
-    </div>
-    </details>
-
-    <!-- PROJECT 3 — Electronics / full demo website.
-         The complete site lives in demos/electronics/ (its own index.html,
-         css/ and js/) and opens in a new tab; same frame style as Project 1. -->
-    <details class="project-toggle" id="project3">
-      <summary class="project-summary">
-        <span class="project-summary-text">
-          <span class="project-category" data-i18n="p3_category">Electrónica</span>
-          <span class="project-summary-line">
-            <span class="project-summary-title" data-i18n="p3_title">Configurador de producto</span>
-            <span class="tag" data-i18n="project_demo_tag">Ejemplo</span>
-          </span>
-        </span>
-        <span class="fold-cta" aria-hidden="true"><span class="fold-hint fold-hint--show" data-label="Mostrar" data-i18n-label="fold_show"></span><span class="fold-hint fold-hint--hide" data-label="Ocultar" data-i18n-label="fold_hide"></span><span class="case-chevron fold-chevron"></span></span>
-      </summary>
-    <div class="project">
-      <div class="project-mock">
-        <a class="featured-frame" href="../demos/electronics/index.html" target="_blank" rel="noopener">
-          <div class="mock-window">
-            <span class="mock-dot"></span><span class="mock-dot"></span><span class="mock-dot"></span>
-            <span class="mock-url">VoltForge — <span data-i18n="mock_demo">ejemplo</span></span>
-          </div>
-          <img src="../images/electronics-demo.jpg?v=9" alt="VoltForge — sitio de ejemplo de electrónica" data-i18n-alt="alt_p3" width="960" height="600" loading="lazy" decoding="async">
-        </a>
-      </div>
-      <div>
-        <p class="desc" data-i18n="p3_desc">Un sitio completo para dispositivos Arduino / ESP32 a medida: configurador con precio y plazo en directo, kits listos y solicitud de presupuesto con los correos que recibís tú y tu cliente.</p>
-        <ul class="case-list project-features">
+      <div class="gal-panel" style="--g1:#24205e;--g2:#a78bfa">
+        <div>
+          <p class="desc" data-i18n="p3_desc">Un sitio completo para dispositivos Arduino / ESP32 a medida: configurador con precio y plazo en directo, kits listos y solicitud de presupuesto con los correos que recibís tú y tu cliente.</p>
+          <ul class="gal-feats">
           <li data-i18n="p3_feat_1">7 idiomas: EN / PL / DE / FR / IT / ES / RU</li>
           <li data-i18n="p3_feat_2">Configurador funcional: elige las piezas y ve precio y plazo</li>
           <li data-i18n="p3_feat_3">Kits listos y solicitud de presupuesto para probar</li>
           <li data-i18n="p3_feat_4">Funciona en móviles, tabletas y ordenadores</li>
         </ul>
-        <a class="btn btn--primary cta-btn" href="../demos/electronics/index.html" target="_blank" rel="noopener" data-i18n="p3_cta">Abrir el ejemplo de electrónica</a>
+        </div>
+        <a class="gal-btn" href="../demos/electronics/index.html" target="_blank" rel="noopener" data-i18n="p3_cta">Abrir el ejemplo de electrónica</a>
       </div>
-    </div>
-    </details>
-
-    <!-- PROJECT 4 — Business Tools / full demo website.
-         The complete site lives in demos/business-tools/ (its own index.html,
-         css/ and js/) and opens in a new tab; same frame style as Project 1. -->
-    <details class="project-toggle" id="project4">
-      <summary class="project-summary">
-        <span class="project-summary-text">
-          <span class="project-category" data-i18n="p4_category">Herramientas de empresa</span>
-          <span class="project-summary-line">
-            <span class="project-summary-title" data-i18n="p4_title">Gestión de pedidos</span>
-            <span class="tag" data-i18n="project_demo_tag">Ejemplo</span>
-          </span>
-        </span>
-        <span class="fold-cta" aria-hidden="true"><span class="fold-hint fold-hint--show" data-label="Mostrar" data-i18n-label="fold_show"></span><span class="fold-hint fold-hint--hide" data-label="Ocultar" data-i18n-label="fold_hide"></span><span class="case-chevron fold-chevron"></span></span>
-      </summary>
-    <div class="project">
-      <div class="project-mock">
-        <a class="featured-frame" href="../demos/business-tools/index.html" target="_blank" rel="noopener">
-          <div class="mock-window">
-            <span class="mock-dot"></span><span class="mock-dot"></span><span class="mock-dot"></span>
-            <span class="mock-url">OrderFlow — <span data-i18n="mock_demo">ejemplo</span></span>
-          </div>
-          <img src="../images/business-tools-demo.jpg?v=9" alt="OrderFlow — ejemplo de gestión de pedidos" data-i18n-alt="alt_p4" width="960" height="600" loading="lazy" decoding="async">
-        </a>
-      </div>
-      <div>
-        <p class="desc" data-i18n="p4_desc">Un sitio completo para gestionar pedidos: formulario, vista de Google Sheets, panel de estados y el correo que recibe el cliente.</p>
-        <ul class="case-list project-features">
+      <div class="gal-panel" style="--g1:#123d22;--g2:#a3e635">
+        <div>
+          <p class="desc" data-i18n="p4_desc">Un sitio completo para gestionar pedidos: formulario, vista de Google Sheets, panel de estados y el correo que recibe el cliente.</p>
+          <ul class="gal-feats">
           <li data-i18n="p4_feat_1">7 idiomas: EN / PL / DE / FR / IT / ES / RU</li>
           <li data-i18n="p4_feat_2">Ejemplo funcional: haz un pedido y cambia su estado</li>
           <li data-i18n="p4_feat_3">Vista previa del correo automático en cada cambio de estado</li>
           <li data-i18n="p4_feat_4">Funciona en móviles, tabletas y ordenadores</li>
         </ul>
-        <a class="btn btn--primary cta-btn" href="../demos/business-tools/index.html" target="_blank" rel="noopener" data-i18n="p4_cta">Abrir el ejemplo de herramientas de negocio</a>
+        </div>
+        <a class="gal-btn" href="../demos/business-tools/index.html" target="_blank" rel="noopener" data-i18n="p4_cta">Abrir el ejemplo de herramientas de negocio</a>
       </div>
-    </div>
-    </details>
-
-    <!-- PROJECT 5 — Contact Forms / full demo website.
-         The complete site lives in demos/contact-forms/ (its own index.html,
-         css/ and js/) and opens in a new tab; same frame style as Project 1. -->
-    <details class="project-toggle" id="project5">
-      <summary class="project-summary">
-        <span class="project-summary-text">
-          <span class="project-category" data-i18n="p5_category">Formularios de contacto</span>
-          <span class="project-summary-line">
-            <span class="project-summary-title" data-i18n="p5_title">Formulario de contacto claro</span>
-            <span class="tag" data-i18n="project_demo_tag">Ejemplo</span>
-          </span>
-        </span>
-        <span class="fold-cta" aria-hidden="true"><span class="fold-hint fold-hint--show" data-label="Mostrar" data-i18n-label="fold_show"></span><span class="fold-hint fold-hint--hide" data-label="Ocultar" data-i18n-label="fold_hide"></span><span class="case-chevron fold-chevron"></span></span>
-      </summary>
-    <div class="project">
-      <div class="project-mock">
-        <a class="featured-frame" href="../demos/contact-forms/index.html" target="_blank" rel="noopener">
-          <div class="mock-window">
-            <span class="mock-dot"></span><span class="mock-dot"></span><span class="mock-dot"></span>
-            <span class="mock-url">ClearForm — <span data-i18n="mock_demo">ejemplo</span></span>
-          </div>
-          <img src="../images/contact-forms-demo.jpg?v=9" alt="ClearForm — ejemplo de formulario de contacto" data-i18n-alt="alt_p5" width="960" height="600" loading="lazy" decoding="async">
-        </a>
-      </div>
-      <div>
-        <p class="desc" data-i18n="p5_desc">Un sitio completo sobre formularios de contacto: comprobación en directo, campo de teléfono con selector de país, bandeja de entrada y los correos que recibís tú y tu cliente.</p>
-        <ul class="case-list project-features">
+      <div class="gal-panel" style="--g1:#0c3b4d;--g2:#67e8f9">
+        <div>
+          <p class="desc" data-i18n="p5_desc">Un sitio completo sobre formularios de contacto: comprobación en directo, campo de teléfono con selector de país, bandeja de entrada y los correos que recibís tú y tu cliente.</p>
+          <ul class="gal-feats">
           <li data-i18n="p5_feat_1">7 idiomas: EN / PL / DE / FR / IT / ES / RU</li>
           <li data-i18n="p5_feat_2">Ejemplo funcional: envía un mensaje y mira la bandeja de entrada</li>
           <li data-i18n="p5_feat_3">Comprobación del teléfono por país, del correo y del nombre</li>
           <li data-i18n="p5_feat_4">Funciona en móviles, tabletas y ordenadores</li>
         </ul>
-        <a class="btn btn--primary cta-btn" href="../demos/contact-forms/index.html" target="_blank" rel="noopener" data-i18n="p5_cta">Abrir el ejemplo del formulario de contacto</a>
+        </div>
+        <a class="gal-btn" href="../demos/contact-forms/index.html" target="_blank" rel="noopener" data-i18n="p5_cta">Abrir el ejemplo del formulario de contacto</a>
       </div>
-    </div>
-    </details>
-
-    <!-- PROJECT 6 — Beauty Salon (women) / full demo website.
-         The complete site lives in demos/women/ (its own index.html,
-         css/ and js/) and opens in a new tab; same frame style as Project 1. -->
-    <details class="project-toggle" id="project6">
-      <summary class="project-summary">
-        <span class="project-summary-text">
-          <span class="project-category" data-i18n="p6_category">Salón de belleza</span>
-          <span class="project-summary-line">
-            <span class="project-summary-title" data-i18n="p6_title">Sitio para un estudio de belleza</span>
-            <span class="tag" data-i18n="project_demo_tag">Ejemplo</span>
-          </span>
-        </span>
-        <span class="fold-cta" aria-hidden="true"><span class="fold-hint fold-hint--show" data-label="Mostrar" data-i18n-label="fold_show"></span><span class="fold-hint fold-hint--hide" data-label="Ocultar" data-i18n-label="fold_hide"></span><span class="case-chevron fold-chevron"></span></span>
-      </summary>
-    <div class="project">
-      <div class="project-mock">
-        <a class="featured-frame" href="../demos/women/index.html" target="_blank" rel="noopener">
-          <div class="mock-window">
-            <span class="mock-dot"></span><span class="mock-dot"></span><span class="mock-dot"></span>
-            <span class="mock-url">Bloom — <span data-i18n="mock_demo">ejemplo</span></span>
-          </div>
-          <img src="../images/women-demo.jpg?v=1" alt="Bloom — sitio de ejemplo de un salón de belleza" data-i18n-alt="alt_p6" width="960" height="600" loading="lazy" decoding="async">
-        </a>
-      </div>
-      <div>
-        <p class="desc" data-i18n="p6_desc">Un sitio completo para un estudio de belleza femenino: servicios con precios, selector de color de uñas, profesionales, reserva en línea en cuatro pasos y los correos que recibís tú y tu clienta.</p>
-        <ul class="case-list project-features">
+      <div class="gal-panel" style="--g1:#5a1159;--g2:#ff6bcb">
+        <div>
+          <p class="desc" data-i18n="p6_desc">Un sitio completo para un estudio de belleza femenino: servicios con precios, selector de color de uñas, profesionales, reserva en línea en cuatro pasos y los correos que recibís tú y tu clienta.</p>
+          <ul class="gal-feats">
           <li data-i18n="p6_feat_1">7 idiomas: EN / PL / DE / FR / IT / ES / RU</li>
           <li data-i18n="p6_feat_2">Prueba un color de uñas y añádelo a tu reserva</li>
           <li data-i18n="p6_feat_3">Elige profesional, día y hora, y confirma</li>
           <li data-i18n="p6_feat_4">Funciona en móviles, tabletas y ordenadores</li>
         </ul>
-        <a class="btn btn--primary cta-btn" href="../demos/women/index.html" target="_blank" rel="noopener" data-i18n="p6_cta">Abrir el ejemplo del salón de belleza</a>
+        </div>
+        <a class="gal-btn" href="../demos/women/index.html" target="_blank" rel="noopener" data-i18n="p6_cta">Abrir el ejemplo del salón de belleza</a>
+      </div>
       </div>
     </div>
-    </details>
 
   </div>
 </section>
@@ -1008,6 +971,7 @@
 
 <script src="../js/emblem.js?v=1" defer></script>
 <script src="../js/script.js?v=132" defer></script>
+<script src="../js/gallery.js?v=1" defer></script>
 <!-- Кнопка перехода на главный сайт https://webworks-studio.com: видна в портфолио всегда (кроме окна-iframe на самом сайте).
      Логотип WebWorks в шапке ведёт туда же. В примерах такой кнопки нет: из примера — в портфолио, оттуда — на главный. -->
 <script>
@@ -1016,6 +980,7 @@
   if (window.top !== window) return;
   var T = { en: "Main site", pl: "Strona główna", de: "Zur Hauptseite", fr: "Site principal",
             it: "Sito principale", es: "Sitio principal", ru: "Главный сайт" };
+  var BACK = { en: "Back", pl: "Wstecz", de: "Zurück", fr: "Retour", it: "Indietro", es: "Atrás", ru: "Назад" };
   var GLOBE = '<svg viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="wwb-gLT" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b8ff5c"/><stop offset="1" stop-color="#5cffc8"/></linearGradient><linearGradient id="wwb-gRain" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b8ff5c"/><stop offset=".35" stop-color="#5cffc8"/><stop offset=".7" stop-color="#7c5cff"/><stop offset="1" stop-color="#ff6bcb"/></linearGradient><linearGradient id="wwb-gVio" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a2150"/><stop offset="1" stop-color="#110f22"/></linearGradient><radialGradient id="wwb-gCore" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#3b2f7a"/><stop offset="1" stop-color="#0f0d1e"/></radialGradient><radialGradient id="wwb-gGlobe" cx=".38" cy=".32" r=".78"><stop offset="0" stop-color="#5a46d6"/><stop offset=".55" stop-color="#241a63"/><stop offset="1" stop-color="#0c0a1f"/></radialGradient><radialGradient id="wwb-gSheen" cx=".78" cy=".85" r=".6"><stop offset="0" stop-color="#ff6bcb" stop-opacity=".55"/><stop offset="1" stop-color="#ff6bcb" stop-opacity="0"/></radialGradient><radialGradient id="wwb-gTeal" cx=".2" cy=".25" r=".5"><stop offset="0" stop-color="#5cffc8" stop-opacity=".35"/><stop offset="1" stop-color="#5cffc8" stop-opacity="0"/></radialGradient><linearGradient id="wwb-gW" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f4ffe4"/><stop offset=".45" stop-color="#b8ff5c"/><stop offset="1" stop-color="#5cffc8"/></linearGradient><linearGradient id="wwb-gLand" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c8ff7a"/><stop offset=".5" stop-color="#5cffc8"/><stop offset="1" stop-color="#2fb98f"/></linearGradient><radialGradient id="wwb-gShade" cx=".36" cy=".32" r=".72"><stop offset=".45" stop-color="#0c0a1f" stop-opacity="0"/><stop offset="1" stop-color="#0c0a1f" stop-opacity=".62"/></radialGradient><linearGradient id="wwb-gVP" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7c5cff"/><stop offset="1" stop-color="#ff6bcb"/></linearGradient></defs><g transform="translate(0 3.5) rotate(-24 32 32)"><path class="wwb-flow" d="M3 32 A29 6.5 0 0 1 61 32" fill="none" stroke="url(#wwb-gRain)" stroke-width="1.3" stroke-opacity=".55" stroke-dasharray="4.5 3" stroke-linecap="round"/></g><g transform="translate(0 3.5) rotate(24 32 32)"><path d="M3 32 A29 6.5 0 0 1 61 32" fill="none" stroke="url(#wwb-gVP)" stroke-width="1.6" stroke-opacity=".5"/><g><circle r="2.3" fill="#ff6bcb"/><circle r="5" fill="#ff6bcb" opacity=".2"/><animateMotion dur="8s" repeatCount="indefinite" path="M61 32 A29 6.5 0 1 0 3 32 A29 6.5 0 1 0 61 32"/><animate attributeName="opacity" values="1;1;0;0;1" keyTimes="0;.46;.54;.96;1" dur="8s" repeatCount="indefinite"/></g></g><circle cx="32" cy="32" r="18.5" fill="url(#wwb-gGlobe)"/><circle cx="32" cy="32" r="18.5" fill="url(#wwb-gSheen)"/><circle cx="32" cy="32" r="18.5" fill="url(#wwb-gTeal)"/><path class="wwb-land" d="M22.9 23.3L24.5 22.8L25.9 21.1L29.9 20.9L30.1 21.9L32.6 22.5L33.9 22.2L35.8 22.5L36.5 23.3L38.0 26.3L39.6 28.2L41.9 28.2L41.9 28.8L40.4 31.4L39.2 32.6L38.8 35.2L38.7 37.1L36.9 39.5L36.2 41.0L34.7 42.1L32.5 42.6L32.0 41.8L31.1 40.4L30.2 37.4L30.4 35.2L30.1 33.6L29.1 32.3L29.1 30.7L27.9 30.4L25.7 30.4L23.9 30.7L22.6 29.4L21.7 27.5L22.1 25.4ZM41.5 36.8L40.1 39.8L39.5 38.9L39.9 36.2ZM25.9 19.4L27.4 19.1L27.2 18.3L28.8 17.6L30.1 17.0L30.4 16.5L29.8 16.3L30.0 15.7L31.5 14.8L32.2 14.6L33.0 14.5L33.6 14.7L34.7 15.0L35.0 14.8L36.4 14.7L36.3 14.3L36.8 14.3L36.1 14.0L36.7 14.1A18.5 18.5 0 0 1 49.8 26.9L49.8 26.9L49.8 26.9A18.5 18.5 0 0 1 50.1 28.4L50.2 29.1L50.1 28.8L49.9 27.8L50.1 29.4L50.4 31.7L50.3 31.0L50.0 29.4L49.5 26.9L49.3 26.9L48.5 25.1L48.1 25.1L47.8 27.2L47.7 29.4L46.6 26.9L46.0 25.4L44.7 24.2L43.4 24.2L42.5 23.9L42.4 24.5L43.3 25.1L41.9 26.9L40.2 27.8L39.6 27.2L38.1 25.1L36.8 23.3L36.4 22.5L36.7 21.4L35.1 21.1L34.3 20.9L34.0 20.1L33.2 20.1L33.3 20.9L32.8 20.6L32.2 19.6L31.1 18.9L31.5 19.6L32.0 20.1L31.5 20.6L31.3 20.1L30.6 19.6L30.1 19.1L29.5 19.1L28.5 19.4L27.6 20.4L26.9 20.9L25.9 21.1L25.3 20.9ZM28.6 17.6L28.9 17.2L28.5 16.7L28.5 16.3L28.0 16.3L27.9 16.8L28.1 17.0L27.5 17.4L27.4 17.8ZM27.4 17.4L27.7 16.8L27.3 16.8L26.7 17.4ZM50.4 32.6L50.4 33.9L50.4 33.3L50.2 31.7L50.0 30.4ZM23.3 15.7L23.3 15.7L22.8 16.0L21.6 16.8L21.1 17.4L19.7 18.5L18.8 19.1L18.3 19.6L18.0 19.9A18.5 18.5 0 0 1 23.3 15.7ZM28.3 13.9L29.5 13.7L30.3 13.6L30.0 13.8L28.5 14.4L27.7 14.6L25.4 15.2L23.8 16.0L23.9 15.7L25.2 15.0L26.5 14.4L27.6 14.0L28.1 13.9A18.5 18.5 0 0 1 28.3 13.9ZM13.9 28.2L13.9 28.2L14.1 28.5L14.1 29.4L14.7 30.4L14.8 32.0L15.7 32.6L17.3 33.6L17.4 34.9L17.0 36.8L17.3 38.9L16.8 40.1L17.1 41.0L17.5 42.3L17.3 42.6L17.9 43.4L17.8 43.6L18.4 44.4L19.5 45.5L20.1 46.2L20.6 46.6L21.4 47.2L21.1 47.0L21.1 47.0A18.5 18.5 0 0 1 16.6 42.3L16.0 41.2L14.4 37.7L14.3 37.3A18.5 18.5 0 0 1 13.9 28.2ZM25.2 49.2L24.1 48.6L27.8 49.6L30.0 49.4L33.4 49.3L36.8 49.0L39.2 48.9L39.3 49.0A18.5 18.5 0 0 1 25.2 49.2Z" fill="url(#wwb-gLand)"/><circle cx="32" cy="32" r="18.5" fill="url(#wwb-gShade)"/><g fill="none" stroke="url(#wwb-gRain)" stroke-opacity=".32" stroke-width=".9"><g class="wwb-mer"><path d="M32 13.5A5.72 18.5 0 0 0 32 50.5" opacity="1.00"/><path d="M32 13.5A3.85 18.5 0 0 1 32 50.5" opacity="1.00"/><path d="M32 13.5A12.38 18.5 0 0 1 32 50.5" opacity="1.00"/><path d="M32 13.5A17.59 18.5 0 0 1 32 50.5" opacity="0.53"/><path d="M32 13.5A18.10 18.5 0 0 0 32 50.5" opacity="0.35"/><path d="M32 13.5A13.75 18.5 0 0 0 32 50.5" opacity="1.00"/></g><path d="M13.5 32h37M16 23h32M16 41h32"/></g><ellipse cx="25.5" cy="22.5" rx="6.5" ry="3.6" fill="#fff" opacity=".14" transform="rotate(-32 25.5 22.5)"/><circle cx="32" cy="32" r="18.5" fill="none" stroke="url(#wwb-gRain)" stroke-width="2.4"/><path d="M23 26 26.6 38.5 32 29.5 37.4 38.5 41 26" fill="none" stroke="#0b0b10" stroke-opacity=".45" stroke-width="5.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M23 26 26.6 38.5 32 29.5 37.4 38.5 41 26" fill="none" stroke="url(#wwb-gW)" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"/><g transform="translate(0 3.5) rotate(24 32 32)"><path d="M61 32 A29 6.5 0 0 1 3 32" fill="none" stroke="url(#wwb-gVP)" stroke-width="1.8"/><g><circle r="2.3" fill="#ff6bcb"/><circle r="5" fill="#ff6bcb" opacity=".2"/><animateMotion dur="8s" repeatCount="indefinite" path="M61 32 A29 6.5 0 1 0 3 32 A29 6.5 0 1 0 61 32"/><animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;.46;.54;.96;1" dur="8s" repeatCount="indefinite"/></g></g><g transform="translate(0 3.5) rotate(-24 32 32)"><path class="wwb-flow" d="M61 32 A29 6.5 0 0 1 3 32" fill="none" stroke="url(#wwb-gRain)" stroke-width="1.5" stroke-dasharray="4.5 3" stroke-linecap="round"/><g><circle r="6" fill="#b8ff5c" opacity=".22"/><circle r="3" fill="#b8ff5c"/><circle r="1.2" fill="#fff"/><animateMotion dur="6s" repeatCount="indefinite" path="M61 32 A29 6.5 0 1 1 3 32 A29 6.5 0 1 1 61 32"/><animate attributeName="opacity" values="1;1;.12;.12;1" keyTimes="0;.46;.54;.96;1" dur="6s" repeatCount="indefinite"/></g></g><g fill="#fff"><path class="wwb-pulse" d="M0 -3.2 .9 -.9 3.2 0 .9 .9 0 3.2 -.9 .9 -3.2 0 -.9 -.9Z" transform="translate(9 11) scale(.8)"/><path class="wwb-pulse" style="animation-delay:-.6s" d="M0 -3.2 .9 -.9 3.2 0 .9 .9 0 3.2 -.9 .9 -3.2 0 -.9 -.9Z" transform="translate(56 9) scale(.6)" fill="#5cffc8"/><path class="wwb-pulse" style="animation-delay:-1.2s" d="M0 -3.2 .9 -.9 3.2 0 .9 .9 0 3.2 -.9 .9 -3.2 0 -.9 -.9Z" transform="translate(55 55) scale(.7)" fill="#ff6bcb"/></g></svg>';
   var css = document.createElement("style");
   css.textContent = ".ww-back{position:fixed;left:max(14px,env(safe-area-inset-left));bottom:max(96px,14vh);z-index:2147483000;" +
@@ -1058,9 +1023,11 @@
     a.innerHTML = "<i>" + GLOBE + "</i><span><small>WebWorks</small><b>" + T[l] + "</b></span><em>→</em>";
     a.title = "WebWorks — " + T[l];
     a.setAttribute("aria-label", "WebWorks — " + T[l]);
-    // логотип WebWorks в шапке — тоже на главный сайт
-    var links = document.querySelectorAll("a.brand");
+    // логотип WebWorks и «Назад» в меню — тоже на главный сайт
+    var links = document.querySelectorAll("a.brand, a.nav-back");
     for (var i = 0; i < links.length; i++) { links[i].href = url; links[i].title = T[l]; links[i].removeAttribute("target"); }
+    var back = document.querySelector("a.nav-back");
+    if (back) { back.textContent = "← " + BACK[l]; back.hidden = false; }
   }
   function mount() {
     document.head.appendChild(css); update(); document.body.appendChild(a); setInterval(update, 700);
