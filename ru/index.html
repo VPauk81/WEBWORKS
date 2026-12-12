@@ -77,7 +77,7 @@
 <script>
 (function(){
   if (window.__wwGated) return;
-  var PAGE_BUILD = 94;
+  var PAGE_BUILD = 95;
   try {
     fetch("../version.json?_=" + Date.now(), { cache: "no-store" })
       .then(function(r){ return r.ok ? r.text() : null; })
@@ -940,7 +940,7 @@
       <label class="inquiry-consent" id="inquiryConsentField">
         <input type="checkbox" id="inquiryConsent">
         <span class="inquiry-consent__box" aria-hidden="true"></span>
-        <span class="inquiry-consent__text"><span data-i18n="inquiry_consent">Я согласен(на) на обработку моих данных для ответа на заявку в соответствии с </span><a href="privacy/" target="_blank" rel="noopener" data-i18n="inquiry_consent_link">политикой конфиденциальности</a><span data-i18n="inquiry_consent_after"></span></span>
+        <span class="inquiry-consent__text"><span data-i18n="inquiry_consent">Я согласен(на) на обработку моих данных для ответа на заявку в соответствии с </span><!-- the policy of the main site: this site's own xx/privacy/ pages are unfinished drafts and not published (_config.yml) --><a href="https://webworks-studio.com/privacy.html" target="_blank" rel="noopener" data-i18n="inquiry_consent_link">политикой конфиденциальности</a><span data-i18n="inquiry_consent_after"></span></span>
       </label>
 
       <p class="inquiry-form-error" id="inquiryFormError" role="alert"></p>
