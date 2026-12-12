@@ -134,7 +134,7 @@
   gal.classList.add("is-3d");
   go(start);
   fit();
-  if (window.ResizeObserver) new ResizeObserver(fit).observe(cards[0]);
+  if (window.ResizeObserver) new ResizeObserver(function () { requestAnimationFrame(fit); }).observe(cards[0]);
   window.addEventListener("resize", fit);
   if (window.IntersectionObserver) {
     new IntersectionObserver(function (es) { visible = es[0].isIntersecting; auto(); }, { threshold: 0.35 }).observe(stage);
