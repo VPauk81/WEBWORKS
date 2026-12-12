@@ -7,7 +7,7 @@
       panels = [].slice.call(gal.querySelectorAll(".gal-panel")),
       dotsBox = gal.querySelector(".gal-dots"),
       prev = gal.querySelector(".gal-prev"), next = gal.querySelector(".gal-next"),
-      n = cards.length, idx = 0, timer = 0, touched = false, visible = false;
+      n = cards.length, idx = 0, timer = 0, touched = false, visible = false, teased = false;
   var still = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   var T = {   // hint, previous, next
@@ -28,7 +28,7 @@
     var b = document.createElement("button");
     b.type = "button";
     b.setAttribute("aria-label", card.querySelector(".gal-name").textContent);
-    b.addEventListener("click", function () { user(); go(i); });
+    b.addEventListener("click", function () { go(i); user(); });
     dotsBox.appendChild(b);
     return b;
   });
@@ -78,24 +78,34 @@
     render();
   }
 
-  // slow self-turning until the visitor takes over
-  function user() { touched = true; clearInterval(timer); }
-  function auto() {
-    clearInterval(timer);
-    if (!touched && !still && visible) timer = setInterval(function () { go(idx + 1); }, 4500);
+  // Self-turning: the first step from the opening example goes straight to the
+  // "your website could be here" card, which stays long enough to be read; then
+  // round the circle. After the visitor's own action it waits longer and resumes.
+  var SHOW = 4500, READ = 12000, IDLE = 10000;
+  function plan(wait) {
+    clearTimeout(timer);
+    if (still || !visible || x0 !== null) return;
+    if (!wait) wait = touched ? IDLE : SHOW;
+    if (cards[idx] === yours) wait = Math.max(wait, READ);
+    timer = setTimeout(function () {
+      var first = !touched && !teased && yours;
+      teased = true; touched = false;
+      go(first ? cards.indexOf(yours) : idx + 1);
+      plan();
+    }, wait);
   }
+  function user() { touched = true; plan(); }
 
-  prev.addEventListener("click", function () { user(); go(idx - 1); });
-  next.addEventListener("click", function () { user(); go(idx + 1); });
-  gal.addEventListener("pointerenter", function () { clearInterval(timer); });
-  gal.addEventListener("pointerleave", auto);
+  prev.addEventListener("click", function () { go(idx - 1); user(); });
+  next.addEventListener("click", function () { go(idx + 1); user(); });
+  gal.addEventListener("pointermove", function () { plan(); });   // a moving pointer restarts the countdown
   gal.addEventListener("focusin", user);
   gal.addEventListener("keydown", function (e) {
-    if (e.key === "ArrowLeft") { user(); go(idx - 1); }
-    if (e.key === "ArrowRight") { user(); go(idx + 1); }
+    if (e.key === "ArrowLeft") { go(idx - 1); user(); }
+    if (e.key === "ArrowRight") { go(idx + 1); user(); }
   });
   cards.forEach(function (card, i) {       // a side card only comes to the front
-    card.querySelector(".gal-dim").addEventListener("click", function () { user(); go(i); });
+    card.querySelector(".gal-dim").addEventListener("click", function () { go(i); user(); });
   });
 
   // drag with the mouse / swipe with a finger
@@ -114,6 +124,7 @@
     if (x0 === null) return;
     x0 = null; stage.classList.remove("is-drag");
     if (Math.abs(dx) > 40) go(idx + (dx < 0 ? 1 : -1)); else render();
+    user();
   }
   window.addEventListener("pointerup", drop);
   window.addEventListener("pointercancel", drop);
@@ -125,7 +136,7 @@
   function fromHash() {
     var m = /^#project([1-6])$/.exec(location.hash);
     if (!m) return;
-    cards.forEach(function (c, i) { if (c.id === "project" + m[1]) { user(); go(i); } });
+    cards.forEach(function (c, i) { if (c.id === "project" + m[1]) { go(i); user(); } });
     var align = function () { gal.scrollIntoView({ block: "start" }); };
     align();
     setTimeout(align, 400);                            // sections above are rendered lazily
@@ -137,7 +148,7 @@
   if (window.ResizeObserver) new ResizeObserver(function () { requestAnimationFrame(fit); }).observe(cards[0]);
   window.addEventListener("resize", fit);
   if (window.IntersectionObserver) {
-    new IntersectionObserver(function (es) { visible = es[0].isIntersecting; auto(); }, { threshold: 0.35 }).observe(stage);
+    new IntersectionObserver(function (es) { visible = es[0].isIntersecting; plan(); }, { threshold: 0.35 }).observe(stage);
   }
   window.addEventListener("hashchange", fromHash);
   fromHash();

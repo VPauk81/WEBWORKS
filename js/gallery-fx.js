@@ -25,7 +25,7 @@
   }
 
   if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  var lite = /perf-lite/.test(document.documentElement.className);
+  var lite = /perf-lite/.test(document.documentElement.className), slow = 0, frames = 0, tick = 0;
 
   // the chosen card leans towards the mouse, with a glare
   if (window.matchMedia && window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
@@ -56,7 +56,7 @@
   var b = back.getContext("2d"), f = front.getContext("2d");
   if (!b || !f) return;
 
-  var W = 0, H = 0, dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+  var W = 0, H = 0, dpr = 1;
   var stars = [], sparks = [], rings = [], confetti = [], sweep = null, speed = 0, color = "#38bdf8", yours = false;
   var visible = false, raf = 0, last = 0, nextShot = 0, timers = [];
   var RAINBOW = ["#b8ff5c", "#5cffc8", "#7c5cff", "#ff6bcb", "#ffd166", "#67e8f9", "#ffffff"];
@@ -88,11 +88,12 @@
   function show() {                      // the big moment
     if (!visible) return;
     var p = center(), w = Math.min(W * 0.36, 380);
-    firework(p.x, p.y, 520, 120);
+    firework(p.x, p.y, 520, 80);
     rings.push({ x: p.x, y: p.y, r: 40, v: 900, life: 1, c: "#ffffff", w: 4 });
-    rain(W < 620 ? 70 : 150);
-    [[-1, -0.5, 260], [1, -0.4, 520], [-0.7, 0.3, 780], [0.8, 0.2, 1040], [0, -0.8, 1300]].forEach(function (s) {
-      timers.push(setTimeout(function () { firework(p.x + s[0] * w, p.y + s[1] * 150, 310, 70); }, s[2]));
+    rain(W < 620 ? 45 : 90);
+    var shots = lite ? 2 : 4;
+    [[-1, -0.5, 300], [1, -0.4, 650], [-0.7, 0.3, 1000], [0.8, 0.2, 1350]].slice(0, shots).forEach(function (s) {
+      timers.push(setTimeout(function () { firework(p.x + s[0] * w, p.y + s[1] * 150, 310, 45); }, s[2]));
     });
     nextShot = performance.now() + 2600;
   }
@@ -119,7 +120,19 @@
 
   function frame(now) {
     raf = requestAnimationFrame(frame);
-    var dt = Math.min((now - last) / 1000 || 0.016, 0.05); last = now;
+    // a device that cannot keep up gets fewer stars and smaller fireworks
+    if (!lite) {
+      if (tick && now - tick > 30) slow++;
+      tick = now;
+      if (++frames === 90) {
+        if (slow > 20) { lite = true; size(); }
+        frames = slow = 0;
+      }
+    }
+    // only the quiet star field is left to draw: half the frames are enough
+    var quiet = !yours && !sweep && !rings.length && !sparks.length && !confetti.length && Math.abs(speed) < 20;
+    if (quiet && now - last < 30) return;
+    var dt = Math.max(0, Math.min((now - last) / 1000 || 0.016, 0.05)); last = now;   // the first frame's time can precede run()
     b.clearRect(0, 0, W, H); f.clearRect(0, 0, W, H);
     speed *= Math.pow(0.04, dt);
 
@@ -164,7 +177,7 @@
       var a = Math.min(1, s.life * 1.6) * (s.life < 0.3 && Math.random() < 0.4 ? 0.2 : 1);   // twinkle out
       f.globalAlpha = a; f.strokeStyle = s.c; f.lineWidth = s.r; f.lineCap = "round";
       f.beginPath(); f.moveTo(px - s.vx * 0.035, py - s.vy * 0.035); f.lineTo(s.x, s.y); f.stroke();
-      glow(f, s.x, s.y, s.r * 2.6, s.c, a * 0.18);
+      if (!lite) glow(f, s.x, s.y, s.r * 2.6, s.c, a * 0.18);
       return true;
     });
     f.globalCompositeOperation = "source-over";
@@ -179,11 +192,11 @@
 
     if (yours) {                                     // while the card stays: twinkles around it and a rocket now and then
       var p = center();
-      if (sparks.length < 500 && Math.random() < dt * 14)
+      if (sparks.length < 260 && Math.random() < dt * 9)
         sparks.push({ x: p.x + rnd(-330, 330) * Math.min(1, W / 800), y: p.y + rnd(-190, 190), vx: rnd(-12, 12), vy: rnd(-70, -20), life: rnd(0.5, 1), fade: 0.8, c: pick(), r: rnd(1, 2.6) });
       if (now > nextShot) {
-        firework(p.x + (Math.random() < 0.5 ? -1 : 1) * rnd(W * 0.22, W * 0.4), p.y + rnd(-160, 60), 260, 55);
-        nextShot = now + rnd(1500, 2400);
+        firework(p.x + (Math.random() < 0.5 ? -1 : 1) * rnd(W * 0.22, W * 0.4), p.y + rnd(-160, 60), 260, 32);
+        nextShot = now + rnd(2000, 3200);
       }
     }
     f.globalAlpha = b.globalAlpha = 1;
@@ -192,7 +205,7 @@
   function run() {
     var on = visible && !document.hidden;
     if (on && !raf) { last = performance.now(); raf = requestAnimationFrame(frame); }
-    if (!on && raf) { cancelAnimationFrame(raf); raf = 0; }
+    if (!on && raf) { cancelAnimationFrame(raf); raf = 0; tick = 0; }
   }
 
   size();
