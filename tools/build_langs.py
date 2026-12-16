@@ -190,6 +190,10 @@ def build_page(tpl, scan, lang, dicts):
 
     page = page.replace("{{BASE}}", SITE)
 
+    # the gallery shows each example in the language of the page (the live project has ru / pl / en / de)
+    page = re.sub(r"(images/shots/([a-z-]+))-en\.jpg",
+                  lambda m: "%s-%s.jpg" % (m.group(1), "en" if m.group(2) == "arduino" and lang not in ("ru", "pl", "de") else lang), page)
+
     # shared resources live one level up
     page = re.sub(r'((?:src|href)=")(?=(?:%s)/)' % SHARED_DIRS, r"\1../", page)
     page = page.replace('fetch("version.json', 'fetch("../version.json')

@@ -77,7 +77,7 @@
 <script>
 (function(){
   if (window.__wwGated) return;
-  var PAGE_BUILD = 96;
+  var PAGE_BUILD = 99;
   try {
     fetch("../version.json?_=" + Date.now(), { cache: "no-store" })
       .then(function(r){ return r.ok ? r.text() : null; })
@@ -241,7 +241,7 @@
 <noscript><link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&amp;family=Inter:wght@400;500;600&amp;family=Unbounded:wght@800&amp;display=swap" rel="stylesheet"></noscript>
 
 <link rel="stylesheet" href="../css/style.css?v=127">
-<link rel="stylesheet" href="../css/gallery.css?v=5">
+<link rel="stylesheet" href="../css/gallery.css?v=8">
 <link rel="stylesheet" href="../css/inquiry.css?v=1">
 </head>
 <body>
@@ -448,33 +448,18 @@
       <p class="section-intro" data-i18n="projects_intro">Un projet réel en ligne et six projets d'exemple qui montrent à quoi peut ressembler un site terminé et comment il fonctionne.</p>
     </div>
 
-    <!-- FEATURED — real, deployed project (not a mockup). Kept visually
-         separate from the demo cards below via .featured-project so it
-         reads as proof-of-work, not "just another concept card". -->
-    <div class="featured-project">
-      <div>
-        <span class="featured-badge"><span class="dot"></span><span data-i18n="featured_badge">Projet en ligne — pas un exemple</span></span>
-        <h3 data-i18n="featured_title">Arduino / ESP32 Firmware Studio</h3>
-        <p class="desc" data-i18n="featured_desc">Un vrai site de commande qui fonctionne : choisissez les options, le prix se calcule automatiquement et la commande arrive directement chez le propriétaire. Je peux en créer un semblable pour votre entreprise.</p>
-        <a class="btn btn--primary cta-btn featured-cta" href="https://luminous-profiterole.netlify.app/" target="_blank" rel="noopener" data-i18n="featured_cta">Ouvrir le site en ligne →</a>
-        <p class="featured-devices">
-          <span class="featured-device"><span class="check" aria-hidden="true">✓</span> <span data-i18n="featured_device_mobile">Fonctionne très bien sur téléphone</span><span class="visually-hidden">,</span></span>
-          <span class="featured-device"><span class="check" aria-hidden="true">✓</span> <span data-i18n="featured_device_tablet">sur tablette</span></span>
-          <span class="featured-device"><span class="check" aria-hidden="true">✓</span> <span data-i18n="featured_device_desktop">et sur ordinateur</span><span class="visually-hidden">.</span></span>
-        </p>
-      </div>
-      <!-- Real screenshot (via the free WordPress mshots service) instead of an
-           iframe — some hosts block embedding via X-Frame-Options, a screenshot
-           always renders, loads faster, and the whole frame is a real link
-           through to the live site either way. -->
-      <a class="featured-frame" href="https://luminous-profiterole.netlify.app/" target="_blank" rel="noopener">
-        <div class="mock-window">
-          <span class="mock-dot"></span><span class="mock-dot"></span><span class="mock-dot"></span>
-          <span class="mock-url">luminous-profiterole.netlify.app</span>
-        </div>
-        <img src="https://s0.wp.com/mshots/v1/https%3A%2F%2Fluminous-profiterole.netlify.app%2F?w=1200" alt="Arduino / ESP32 Firmware Studio — site en ligne" data-i18n-alt="alt_featured" loading="lazy">
-      </a>
-    </div>
+    <!-- FEATURED — the real, deployed project: one icon turning round its vertical axis, a link to the live site.
+         Look: .ar-* in css/gallery.css. -->
+    <a class="ar" href="https://luminous-profiterole.netlify.app/" target="_blank" rel="noopener">
+      <span class="ar-stage" aria-hidden="true">
+        <span class="ar-coin">
+          <span class="ar-face"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><rect x="16" y="16" width="32" height="32" rx="6"/><rect x="25" y="25" width="14" height="14" rx="2"/><path d="M25 8v8M25 48v8M8 25h8M48 25h8"/><path d="M32 8v8M32 48v8M8 32h8M48 32h8"/><path d="M39 8v8M39 48v8M8 39h8M48 39h8"/></svg></span>
+          <span class="ar-face ar-face--back"><b>ESP32</b></span>
+        </span>
+      </span>
+      <span class="ar-name" data-i18n="featured_title">Arduino / ESP32 Firmware Studio</span>
+      <span class="ar-go" data-i18n="featured_cta">Ouvrir le site en ligne →</span>
+    </a>
 
     <!-- CASE STUDY of the live project above — only facts that can be
          checked on the live site / in its code, no invented metrics. -->
@@ -531,7 +516,7 @@
         <article class="gal-card" id="gal-live" style="--g1:#0b3b37;--g2:#3ee6b4">
           <a class="gal-link" href="https://luminous-profiterole.netlify.app/" target="_blank" rel="noopener" draggable="false">
             <span class="gal-art">
-              <img draggable="false" src="../images/arduino-studio-demo.jpg?v=1" alt="Arduino / ESP32 Firmware Studio — site en ligne" data-i18n-alt="alt_featured" width="960" height="600" loading="lazy" decoding="async">
+              <img draggable="false" src="../images/shots/arduino-en.jpg?v=1" alt="Arduino / ESP32 Firmware Studio — site en ligne" data-i18n-alt="alt_featured" width="800" height="600" loading="lazy" decoding="async">
               <span class="gal-badge gal-badge--live" data-i18n="featured_badge">Projet en ligne — pas un exemple</span>
               <span class="gal-shine" aria-hidden="true"></span>
             </span>
@@ -547,7 +532,7 @@
         <article class="gal-card" id="project1" style="--g1:#0f2a6b;--g2:#38bdf8">
           <a class="gal-link" href="../demos/autoservice/index.html" target="_blank" rel="noopener" draggable="false">
             <span class="gal-art">
-              <img draggable="false" src="../images/autoservice-demo.jpg?v=9" alt="AutoService — site d&#x27;exemple d&#x27;un garage automobile" data-i18n-alt="alt_p1" width="960" height="600" loading="lazy" decoding="async">
+              <img draggable="false" src="../images/shots/autoservice-fr.jpg?v=1" alt="AutoService — site d&#x27;exemple d&#x27;un garage automobile" data-i18n-alt="alt_p1" width="800" height="600" loading="lazy" decoding="async">
               <span class="gal-badge" data-i18n="project_demo_tag">Exemple</span>
               <span class="gal-shine" aria-hidden="true"></span>
             </span>
@@ -563,7 +548,7 @@
         <article class="gal-card" id="project2" style="--g1:#2e1d0c;--g2:#f59e0b">
           <a class="gal-link" href="../demos/barbershop/index.html" target="_blank" rel="noopener" draggable="false">
             <span class="gal-art">
-              <img draggable="false" src="../images/barbershop-demo.jpg?v=9" alt="Crown &amp; Blade — site d&#x27;exemple d&#x27;un barbier" data-i18n-alt="alt_p2" width="960" height="600" loading="lazy" decoding="async">
+              <img draggable="false" src="../images/shots/barbershop-fr.jpg?v=1" alt="Crown &amp; Blade — site d&#x27;exemple d&#x27;un barbier" data-i18n-alt="alt_p2" width="800" height="600" loading="lazy" decoding="async">
               <span class="gal-badge" data-i18n="project_demo_tag">Exemple</span>
               <span class="gal-shine" aria-hidden="true"></span>
             </span>
@@ -579,7 +564,7 @@
         <article class="gal-card" id="project3" style="--g1:#24205e;--g2:#a78bfa">
           <a class="gal-link" href="../demos/electronics/index.html" target="_blank" rel="noopener" draggable="false">
             <span class="gal-art">
-              <img draggable="false" src="../images/electronics-demo.jpg?v=9" alt="VoltForge — site d&#x27;exemple d&#x27;électronique" data-i18n-alt="alt_p3" width="960" height="600" loading="lazy" decoding="async">
+              <img draggable="false" src="../images/shots/electronics-fr.jpg?v=1" alt="VoltForge — site d&#x27;exemple d&#x27;électronique" data-i18n-alt="alt_p3" width="800" height="600" loading="lazy" decoding="async">
               <span class="gal-badge" data-i18n="project_demo_tag">Exemple</span>
               <span class="gal-shine" aria-hidden="true"></span>
             </span>
@@ -595,7 +580,7 @@
         <article class="gal-card" id="project4" style="--g1:#123d22;--g2:#a3e635">
           <a class="gal-link" href="../demos/business-tools/index.html" target="_blank" rel="noopener" draggable="false">
             <span class="gal-art">
-              <img draggable="false" src="../images/business-tools-demo.jpg?v=9" alt="OrderFlow — exemple de gestion des commandes" data-i18n-alt="alt_p4" width="960" height="600" loading="lazy" decoding="async">
+              <img draggable="false" src="../images/shots/business-tools-fr.jpg?v=1" alt="OrderFlow — exemple de gestion des commandes" data-i18n-alt="alt_p4" width="800" height="600" loading="lazy" decoding="async">
               <span class="gal-badge" data-i18n="project_demo_tag">Exemple</span>
               <span class="gal-shine" aria-hidden="true"></span>
             </span>
@@ -611,7 +596,7 @@
         <article class="gal-card" id="project5" style="--g1:#0c3b4d;--g2:#67e8f9">
           <a class="gal-link" href="../demos/contact-forms/index.html" target="_blank" rel="noopener" draggable="false">
             <span class="gal-art">
-              <img draggable="false" src="../images/contact-forms-demo.jpg?v=9" alt="ClearForm — exemple de formulaire de contact" data-i18n-alt="alt_p5" width="960" height="600" loading="lazy" decoding="async">
+              <img draggable="false" src="../images/shots/contact-forms-fr.jpg?v=1" alt="ClearForm — exemple de formulaire de contact" data-i18n-alt="alt_p5" width="800" height="600" loading="lazy" decoding="async">
               <span class="gal-badge" data-i18n="project_demo_tag">Exemple</span>
               <span class="gal-shine" aria-hidden="true"></span>
             </span>
@@ -627,7 +612,7 @@
         <article class="gal-card" id="project6" style="--g1:#5a1159;--g2:#ff6bcb">
           <a class="gal-link" href="../demos/women/index.html" target="_blank" rel="noopener" draggable="false">
             <span class="gal-art">
-              <img draggable="false" src="../images/women-demo.jpg?v=1" alt="Bloom — site d&#x27;exemple d&#x27;un institut de beauté" data-i18n-alt="alt_p6" width="960" height="600" loading="lazy" decoding="async">
+              <img draggable="false" src="../images/shots/women-fr.jpg?v=1" alt="Bloom — site d&#x27;exemple d&#x27;un institut de beauté" data-i18n-alt="alt_p6" width="800" height="600" loading="lazy" decoding="async">
               <span class="gal-badge" data-i18n="project_demo_tag">Exemple</span>
               <span class="gal-shine" aria-hidden="true"></span>
             </span>
@@ -1035,8 +1020,8 @@
 
 <script src="../js/emblem.js?v=1" defer></script>
 <script src="../js/script.js?v=134" defer></script>
-<script src="../js/gallery.js?v=4" defer></script>
-<script src="../js/gallery-fx.js?v=3" defer></script>
+<script src="../js/gallery.js?v=6" defer></script>
+<script src="../js/gallery-fx.js?v=4" defer></script>
 <!-- Кнопка перехода на главный сайт https://webworks-studio.com: видна в портфолио всегда (кроме окна-iframe на самом сайте).
      Логотип WebWorks в шапке ведёт туда же. В примерах такой кнопки нет: из примера — в портфолио, оттуда — на главный. -->
 <script>

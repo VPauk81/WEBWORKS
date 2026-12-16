@@ -1,5 +1,5 @@
-/* Examples gallery effects: star field that rushes when you flip, light sweep, 3D tilt, and the show for
-   "your website could be here" (letters, fireworks, confetti). Listens to "gal:change" from js/gallery.js. */
+/* Examples gallery effects: 3D tilt under the mouse and the show for "your website could be here"
+   (letters, fireworks, confetti). Listens to "gal:change" from js/gallery.js. */
 (function () {
   var gal = document.getElementById("gal");
   if (!gal || !gal.classList.contains("is-3d")) return;
@@ -25,7 +25,7 @@
   }
 
   if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  var lite = /perf-lite/.test(document.documentElement.className), slow = 0, frames = 0, tick = 0;
+  var lite = /perf-lite/.test(document.documentElement.className);
 
   // the chosen card leans towards the mouse, with a glare
   if (window.matchMedia && window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
@@ -45,31 +45,22 @@
     gal.addEventListener("gal:change", level);
   }
 
-  function layer(cls) {
-    var c = document.createElement("canvas");
-    c.className = cls; c.setAttribute("aria-hidden", "true");
-    return c;
-  }
-  var back = layer("gal-fx gal-fx--back"), front = layer("gal-fx gal-fx--front");
-  gal.insertBefore(back, gal.firstChild);
-  gal.appendChild(front);
-  var b = back.getContext("2d"), f = front.getContext("2d");
-  if (!b || !f) return;
+  var canvas = document.createElement("canvas");
+  canvas.className = "gal-fx"; canvas.setAttribute("aria-hidden", "true");
+  gal.appendChild(canvas);
+  var f = canvas.getContext("2d");
+  if (!f) return;
 
-  var W = 0, H = 0, dpr = 1;
-  var stars = [], sparks = [], rings = [], confetti = [], sweep = null, speed = 0, color = "#38bdf8", yours = false;
+  var W = 0, H = 0;
+  var sparks = [], rings = [], confetti = [], yours = false;
   var visible = false, raf = 0, last = 0, nextShot = 0, timers = [];
-  var RAINBOW = ["#b8ff5c", "#5cffc8", "#7c5cff", "#ff6bcb", "#ffd166", "#67e8f9", "#ffffff"];
+  var BRIGHT = ["#7c3aed", "#ec4899", "#f59e0b", "#0ea5e9", "#10b981", "#ef4444", "#84cc16"];   // readable on the light page
 
   function rnd(a, z) { return a + Math.random() * (z - a); }
-  function pick() { return RAINBOW[(Math.random() * RAINBOW.length) | 0]; }
+  function pick() { return BRIGHT[(Math.random() * BRIGHT.length) | 0]; }
   function size() {
     W = gal.clientWidth; H = gal.clientHeight;
-    [back, front].forEach(function (c) { c.width = W * dpr; c.height = H * dpr; });
-    b.setTransform(dpr, 0, 0, dpr, 0, 0); f.setTransform(dpr, 0, 0, dpr, 0, 0);
-    var want = lite ? 50 : W < 620 ? 90 : 190;
-    stars = [];
-    for (var i = 0; i < want; i++) stars.push({ x: rnd(0, W), y: rnd(0, H), z: rnd(0.25, 1), t: rnd(0, 6.3), c: Math.random() < 0.3 });
+    canvas.width = W; canvas.height = H;
   }
   function center() { return { x: stage.offsetLeft + stage.offsetWidth / 2, y: stage.offsetTop + stage.offsetHeight * 0.45 }; }
 
@@ -77,7 +68,7 @@
     var main = pick(), n = lite ? count >> 1 : count;
     for (var i = 0; i < n; i++) {
       var a = rnd(0, 6.283), v = rnd(0.25, 1) * power;
-      sparks.push({ x: x, y: y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, life: 1, fade: rnd(0.55, 1), c: Math.random() < 0.7 ? main : pick(), r: rnd(1.2, 3) });
+      sparks.push({ x: x, y: y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, life: 1, fade: rnd(0.55, 1), c: Math.random() < 0.7 ? main : pick(), r: rnd(1.6, 3.4) });
     }
     rings.push({ x: x, y: y, r: 6, v: power * 0.9, life: 0.8, c: main, w: 2 });
   }
@@ -87,80 +78,30 @@
   }
   function show() {                      // the big moment
     if (!visible) return;
+    size();
     var p = center(), w = Math.min(W * 0.36, 380);
     firework(p.x, p.y, 520, 80);
-    rings.push({ x: p.x, y: p.y, r: 40, v: 900, life: 1, c: "#ffffff", w: 4 });
+    rings.push({ x: p.x, y: p.y, r: 40, v: 900, life: 1, c: "#7c3aed", w: 4 });
     rain(W < 620 ? 45 : 90);
-    var shots = lite ? 2 : 4;
-    [[-1, -0.5, 300], [1, -0.4, 650], [-0.7, 0.3, 1000], [0.8, 0.2, 1350]].slice(0, shots).forEach(function (s) {
-      timers.push(setTimeout(function () { firework(p.x + s[0] * w, p.y + s[1] * 150, 310, 45); }, s[2]));
+    [[-1, -0.5, 300], [1, -0.4, 650], [-0.7, 0.3, 1000], [0.8, 0.2, 1350]].slice(0, lite ? 2 : 4).forEach(function (s) {
+      timers.push(setTimeout(function () { firework(p.x + s[0] * w, p.y + s[1] * 150, 310, 45); run(); }, s[2]));
     });
     nextShot = performance.now() + 2600;
+    run();
   }
 
   gal.addEventListener("gal:change", function (e) {
-    var d = e.detail;
-    color = d.color || color;
-    if (d.dir) {
-      speed = -d.dir * (lite ? 900 : 2200);
-      sweep = { dir: d.dir, t: 0, c: color };
-      var p = center();
-      rings.push({ x: p.x, y: p.y, r: 120, v: 620, life: 0.5, c: color, w: 2 });
-    }
     timers.forEach(clearTimeout); timers = [];
-    yours = d.yours;
+    yours = e.detail.yours;
     if (yours) timers.push(setTimeout(show, 280));
     else confetti = [];
   });
 
-  function glow(ctx, x, y, r, c, a) {
-    ctx.globalAlpha = a; ctx.fillStyle = c;
-    ctx.beginPath(); ctx.arc(x, y, r, 0, 6.283); ctx.fill();
-  }
-
   function frame(now) {
-    raf = requestAnimationFrame(frame);
-    // a device that cannot keep up gets fewer stars and smaller fireworks
-    if (!lite) {
-      if (tick && now - tick > 30) slow++;
-      tick = now;
-      if (++frames === 90) {
-        if (slow > 20) { lite = true; size(); }
-        frames = slow = 0;
-      }
-    }
-    // only the quiet star field is left to draw: half the frames are enough
-    var quiet = !yours && !sweep && !rings.length && !sparks.length && !confetti.length && Math.abs(speed) < 20;
-    if (quiet && now - last < 30) return;
+    raf = 0;
     var dt = Math.max(0, Math.min((now - last) / 1000 || 0.016, 0.05)); last = now;   // the first frame's time can precede run()
-    b.clearRect(0, 0, W, H); f.clearRect(0, 0, W, H);
-    speed *= Math.pow(0.04, dt);
+    f.clearRect(0, 0, W, H);
 
-    b.globalCompositeOperation = "lighter";
-    stars.forEach(function (s) {
-      var vx = (8 + speed) * s.z;
-      s.x += vx * dt; s.y -= 4 * s.z * dt; s.t += dt * 2.4;
-      if (s.x < -60) s.x += W + 100; if (s.x > W + 60) s.x -= W + 100;
-      if (s.y < -5) s.y = H + 5;
-      var a = 0.25 + 0.55 * s.z * (0.6 + 0.4 * Math.sin(s.t)), len = Math.min(Math.abs(vx) * 0.045, 90), c = s.c ? color : "#cfd3ff";
-      if (len > 3) {
-        b.globalAlpha = a; b.strokeStyle = c; b.lineWidth = s.z * 2;
-        b.beginPath(); b.moveTo(s.x, s.y); b.lineTo(s.x - (vx > 0 ? len : -len), s.y); b.stroke();
-      } else glow(b, s.x, s.y, s.z * 1.5, c, a);
-    });
-    if (sweep) {
-      sweep.t += dt * 1.6;
-      if (sweep.t >= 1) sweep = null;
-      else {
-        var x = sweep.dir > 0 ? W * (1.3 - 1.6 * sweep.t) : W * (-0.3 + 1.6 * sweep.t);
-        var g = b.createLinearGradient(x - 180, 0, x + 180, 0);
-        g.addColorStop(0, "rgba(0,0,0,0)"); g.addColorStop(0.5, sweep.c); g.addColorStop(1, "rgba(0,0,0,0)");
-        b.globalAlpha = 0.28 * Math.sin(sweep.t * 3.14); b.fillStyle = g;
-        b.fillRect(x - 180, 0, 360, H);
-      }
-    }
-
-    f.globalCompositeOperation = "lighter";
     rings = rings.filter(function (r) {
       r.r += r.v * dt; r.life -= dt * 1.4;
       if (r.life <= 0) return false;
@@ -168,19 +109,18 @@
       f.beginPath(); f.arc(r.x, r.y, r.r, 0, 6.283); f.stroke();
       return true;
     });
+    f.lineCap = "round";
     sparks = sparks.filter(function (s) {
       s.life -= dt * s.fade;
       if (s.life <= 0) return false;
       var px = s.x, py = s.y;
       s.vx *= Math.pow(0.22, dt); s.vy = s.vy * Math.pow(0.22, dt) + 150 * dt;
       s.x += s.vx * dt; s.y += s.vy * dt;
-      var a = Math.min(1, s.life * 1.6) * (s.life < 0.3 && Math.random() < 0.4 ? 0.2 : 1);   // twinkle out
-      f.globalAlpha = a; f.strokeStyle = s.c; f.lineWidth = s.r; f.lineCap = "round";
+      f.globalAlpha = Math.min(1, s.life * 1.6) * (s.life < 0.3 && Math.random() < 0.4 ? 0.2 : 1);   // twinkle out
+      f.strokeStyle = s.c; f.lineWidth = s.r;
       f.beginPath(); f.moveTo(px - s.vx * 0.035, py - s.vy * 0.035); f.lineTo(s.x, s.y); f.stroke();
-      if (!lite) glow(f, s.x, s.y, s.r * 2.6, s.c, a * 0.18);
       return true;
     });
-    f.globalCompositeOperation = "source-over";
     confetti = confetti.filter(function (c) {
       c.y += c.vy * dt; c.a += c.va * dt; c.x += Math.sin(c.a * 0.6) * c.sway * dt;
       if (c.y > H + 20) return false;
@@ -189,23 +129,21 @@
       f.restore();
       return true;
     });
+    f.globalAlpha = 1;
 
-    if (yours) {                                     // while the card stays: twinkles around it and a rocket now and then
+    if (yours && now > nextShot) {                   // while the card stays: a rocket now and then
       var p = center();
-      if (sparks.length < 260 && Math.random() < dt * 9)
-        sparks.push({ x: p.x + rnd(-330, 330) * Math.min(1, W / 800), y: p.y + rnd(-190, 190), vx: rnd(-12, 12), vy: rnd(-70, -20), life: rnd(0.5, 1), fade: 0.8, c: pick(), r: rnd(1, 2.6) });
-      if (now > nextShot) {
-        firework(p.x + (Math.random() < 0.5 ? -1 : 1) * rnd(W * 0.22, W * 0.4), p.y + rnd(-160, 60), 260, 32);
-        nextShot = now + rnd(2000, 3200);
-      }
+      firework(p.x + (Math.random() < 0.5 ? -1 : 1) * rnd(W * 0.22, W * 0.4), p.y + rnd(-160, 60), 260, 32);
+      nextShot = now + rnd(2000, 3200);
     }
-    f.globalAlpha = b.globalAlpha = 1;
+    run();
   }
 
+  // frames are drawn only while there is something to show
   function run() {
-    var on = visible && !document.hidden;
-    if (on && !raf) { last = performance.now(); raf = requestAnimationFrame(frame); }
-    if (!on && raf) { cancelAnimationFrame(raf); raf = 0; tick = 0; }
+    var on = visible && !document.hidden && (yours || sparks.length || rings.length || confetti.length);
+    if (on && !raf) { raf = requestAnimationFrame(frame); }
+    if (!on && raf) { cancelAnimationFrame(raf); raf = 0; }
   }
 
   size();
@@ -217,5 +155,5 @@
       visible = es[0].isIntersecting; run();
       if (visible && !was && yours) show();
     }, { threshold: 0.25 }).observe(stage);
-  } else { visible = true; run(); }
+  } else { visible = true; }
 })();
