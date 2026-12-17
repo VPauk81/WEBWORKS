@@ -10,7 +10,7 @@
 // ID своей Google Таблицы (из её ссылки:
 // https://docs.google.com/spreadsheets/d/ЭТОТ_ID/edit)
 // Версия кода: меняется при каждом обновлении — проверить развертывание: адрес веб-приложения + ?action=version
-const CODE_VERSION = "2026-12-17 city-pf23";
+const CODE_VERSION = "2026-12-17 lock-pf24";
 const SPREADSHEET_ID = "1bF083S-JgnAWPtx_3f3_PAqDJgmBEAv5nFoEAeXHHhI";
 const SHEET_NAME = "Заявки";
 // Адрес владельца теперь берётся функцией getOwnerEmail_() (см. ниже): сначала из Свойства скрипта
@@ -2071,6 +2071,32 @@ function forgetSeen_(visitId) {
 
 // Снимает 🟢 у всех, от кого больше ONLINE_TIMEOUT_SEC не было сигнала (вызывается триггером раз в минуту)
 function updateOnlineMarks() {
+  const lk = acquireVisitsLock_();   // строки не должны переезжать, пока идёт обход
+  try { updateOnlineMarksLocked_(); } finally { releaseVisitsLock_(lk); }
+}
+
+// Посетитель ушёл, а «Покинул сайт» не пришёл (закрыл вкладку на телефоне, пропал интернет): сигналов нет дольше ONLINE_TIMEOUT_SEC —
+// пишем «Покинул сайт – время последнего сигнала «сколько смотрел»» сами. Возвращает true, если записали
+function markLeftByTimeout_(sheet, row, id, label, bText) {
+  try {
+    if (!id || isLeftText_(label) || bText.indexOf("ДИАГНОСТИКА") === 0 || label.indexOf("Перешёл") === 0) return false;
+    const lastText = String(sheet.getRange(row, VCOL.last + 1).getValue() || "").trim();
+    if (!/\d{1,2}:\d{2}/.test(lastText)) return false;
+    const leftAt = timeOnly_(lastText);
+    let watched = "";
+    try {
+      const st = Number(cgs_("st:" + id));
+      const d = Utilities.parseDate(lastText, APP_TIMEZONE, "dd.MM.yyyy HH:mm");
+      if (st && hasViewing_(id)) watched = " «" + fmtWatch_(Math.max(0, d.getTime() - st)) + "»";
+    } catch (e) {}
+    const gotPf = pfHistText_(id);
+    sheet.getRange(row, VCOL.event + 1).setValue("Покинул сайт – " + leftAt + watched + gotPf + (cgs_("ok:" + id) ? " ✅" : ""));
+    setLeftInB_(sheet, row, lastText);
+    return true;
+  } catch (e) { console.error("markLeftByTimeout_: " + e); return false; }
+}
+
+function updateOnlineMarksLocked_() {
   const sheet = SpreadsheetApp.openById(SPREADSHEET_ID).getSheetByName(VISITS_SHEET_NAME);
   if (!sheet) return;
   const last = sheet.getLastRow();
@@ -2095,6 +2121,7 @@ function updateOnlineMarks() {
   } catch (e) { return; }                 // кэш недоступен — лучше ничего не снимать, чем снять у всех
   online.forEach(function(o){
     if (!o.id || !alive["on:" + o.id]) {
+      if (markLeftByTimeout_(sheet, o.row, o.id, o.label, o.b)) return;
       if (hasOnline_(o.label)) sheet.getRange(o.row, VCOL.event + 1).setValue(stripOnline_(o.label));
       if (hasOnline_(o.b)) sheet.getRange(o.row, VCOL.raw + 1).setValue(stripOnline_(o.b));
     } else {
@@ -2327,11 +2354,17 @@ function finishLangFlash_() {
     const cache = CacheService.getScriptCache();
     if (String(cache.get("lc:" + f.id) || "") !== f.stamp) return;          // позже был ещё один выбор языка — вернёт он
     const sheet = SpreadsheetApp.openById(SPREADSHEET_ID).getSheetByName(VISITS_SHEET_NAME);
-    const cell = sheet.getRange(f.row, VCOL.event + 1);
-    if (String(cell.getValue() || "").indexOf("Сменил язык") !== 0) return;   // уже ушли или событие другое — не трогаем
-    const isPf = curKind_(f.id, String(sheet.getRange(f.row, VCOL.raw + 1).getValue() || "")) === "pf";
-    cell.setValue(diagViewText_(f.id, isPf));
-    SpreadsheetApp.flush();
+    const lk = acquireVisitsLock_();
+    try {
+      // за 3 секунды строки могли переехать — номер строки заново находим по ID визита
+      const row = findVisitRowWithRetry_(sheet, f.id, 1) || 0;
+      if (!row) return;
+      const cell = sheet.getRange(row, VCOL.event + 1);
+      if (String(cell.getValue() || "").indexOf("Сменил язык") !== 0) return;   // уже ушли или событие другое — не трогаем
+      const isPf = curKind_(f.id, String(sheet.getRange(row, VCOL.raw + 1).getValue() || "")) === "pf";
+      cell.setValue(diagViewText_(f.id, isPf));
+      SpreadsheetApp.flush();
+    } finally { releaseVisitsLock_(lk); }
   } catch (e) { console.error("finishLangFlash_: " + e); }
 }
 function langFlashActive_(visitId) {
@@ -2482,7 +2515,39 @@ function moveDiagToEnd_(sheet) {
 
 }
 
+// Строки листа Visits теперь переезжают (новый посетитель, рост числа заходов, ДИАГНОСТИКА — вниз), а «быстрые» события
+// (сигнал «я ещё здесь», «сайт показан», «Покинул сайт», видео, смена языка → «Смотрит сайт») раньше писали в строку по её
+// номеру БЕЗ блокировки: пока они работали, строку могли сдвинуть, и запись попадала в чужую строку или терялась
+// («Сменил язык» не возвращался, «Покинул сайт» не появлялся). Теперь такое событие сначала ждёт (без блокировки), пока строка
+// появится, затем берёт блокировку скрипта, заново находит строку и пишет; блокировка снимается в конце logVisit.
+let HELD_VISITS_LOCK = null;
+function acquireVisitsLock_() {
+  try {
+    const lk = LockService.getScriptLock();
+    lk.waitLock(10000);
+    return lk;
+  } catch (e) { return null; }   // не дождались — всё равно пишем, как раньше
+}
+function releaseVisitsLock_(lk) {
+  if (!lk) return;
+  try { lk.releaseLock(); } catch (e) { console.error("releaseVisitsLock_: " + e); }
+}
+function findVisitRowLocked_(sheet, visitId, attempts) {
+  if (!findVisitRowWithRetry_(sheet, visitId, attempts)) return 0;    // ждём появления строки без блокировки
+  if (!HELD_VISITS_LOCK) HELD_VISITS_LOCK = acquireVisitsLock_();
+  return findVisitRowWithRetry_(sheet, visitId, 1);                   // под блокировкой строка не сдвинется
+}
+
 function logVisit(data) {
+  try {
+    return logVisitInner_(data);
+  } finally {
+    releaseVisitsLock_(HELD_VISITS_LOCK);
+    HELD_VISITS_LOCK = null;
+  }
+}
+
+function logVisitInner_(data) {
 
   if (isBotUserAgent_(data.userAgent)) return;
 
@@ -2490,7 +2555,7 @@ function logVisit(data) {
   // правится одна ячейка, поэтому статус в таблице появляется сразу
   if (data.event === "video_progress") {
     const vSheet = SpreadsheetApp.openById(SPREADSHEET_ID).getSheetByName(VISITS_SHEET_NAME);
-    const vRow = findVisitRowWithRetry_(vSheet, data.visitId);
+    const vRow = findVisitRowLocked_(vSheet, data.visitId);
     if (vRow) {
       writeVideoCell_(vSheet, vRow, data);
       SpreadsheetApp.flush();
@@ -2502,7 +2567,7 @@ function logVisit(data) {
   // снова становятся «Смотрит сайт 🔵» (у каждого посетителя в своей строке)
   if (data.event === "inquiry_idle" || data.event === "inquiry_form_closed") {
     const fSheet = SpreadsheetApp.openById(SPREADSHEET_ID).getSheetByName(VISITS_SHEET_NAME);
-    const fRow = findVisitRowWithRetry_(fSheet, data.visitId, 3);
+    const fRow = findVisitRowLocked_(fSheet, data.visitId, 3);
     if (fRow) {
       const fCell = fSheet.getRange(fRow, VCOL.event + 1);
       const fCur = String(fCell.getValue() || "");
@@ -2519,7 +2584,7 @@ function logVisit(data) {
   // «Сайт показан» (заставка и приветствие прошли): в «Событии» посетителя «Смотрит сайт 🔵» (в своей строке у каждого)
   if (data.event === "site_view") {
     const svSheet = SpreadsheetApp.openById(SPREADSHEET_ID).getSheetByName(VISITS_SHEET_NAME);
-    const svRow = findVisitRowWithRetry_(svSheet, data.visitId, 3);
+    const svRow = findVisitRowLocked_(svSheet, data.visitId, 3);
     if (svRow) {
       const svCell = svSheet.getRange(svRow, VCOL.event + 1);
       if (isLeftText_(svCell.getValue())) return;   // уже ушли — «Покинул сайт» не перекрываем
@@ -2536,7 +2601,7 @@ function logVisit(data) {
   if (data.event === "heartbeat") {
     markSeen_(data.visitId);
     const hSheet = SpreadsheetApp.openById(SPREADSHEET_ID).getSheetByName(VISITS_SHEET_NAME);
-    const hRow = findVisitRowWithRetry_(hSheet, data.visitId, 1);
+    const hRow = findVisitRowLocked_(hSheet, data.visitId, 1);
     if (hRow) {
       const hCell = hSheet.getRange(hRow, VCOL.event + 1);
       const hCur = String(hCell.getValue() || "");
@@ -2613,7 +2678,7 @@ function logVisit(data) {
 
     const lSheet = SpreadsheetApp.openById(SPREADSHEET_ID).getSheetByName(VISITS_SHEET_NAME);
     forgetSeen_(data.visitId);
-    const lRow = findVisitRowWithRetry_(lSheet, data.visitId, 3);   // 3 попытки: вместе с ожиданием 6 с выход пишется не позже ~10 с
+    const lRow = findVisitRowLocked_(lSheet, data.visitId, 3);   // 3 попытки: вместе с ожиданием 6 с выход пишется не позже ~10 с
     if (lRow) {
       const lLabel = eventLabel("site_left");
       const leftIsDiag = data.diagnostic || isDiagRow_(lSheet, lRow);
