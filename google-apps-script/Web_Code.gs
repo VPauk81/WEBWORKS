@@ -10,7 +10,7 @@
 // ID своей Google Таблицы (из её ссылки:
 // https://docs.google.com/spreadsheets/d/ЭТОТ_ID/edit)
 // Версия кода: меняется при каждом обновлении — проверить развертывание: адрес веб-приложения + ?action=version
-const CODE_VERSION = "2026-12-17 files-pf21";
+const CODE_VERSION = "2026-12-17 city-pf23";
 const SPREADSHEET_ID = "1bF083S-JgnAWPtx_3f3_PAqDJgmBEAv5nFoEAeXHHhI";
 const SHEET_NAME = "Заявки";
 // Адрес владельца теперь берётся функцией getOwnerEmail_() (см. ниже): сначала из Свойства скрипта
@@ -241,7 +241,7 @@ function guessVisitForReview_(lang) {
     const vs = getOrCreateVisitsSheet();
     const last = vs.getLastRow();
     if (last < 2) return "";
-    const from = Math.max(2, last - 199);
+    const from = Math.max(2, last - 599);   // строки отсортированы по числу заходов, а не по времени — смотрим с запасом
     const rows = vs.getRange(from, VCOL.raw + 1, last - from + 1, VCOL.id - VCOL.raw + 1).getValues();
     const cands = [];
     rows.forEach(function(r){
@@ -2007,6 +2007,15 @@ function cityOfTz_(tz) {
   return s.split("/").pop().replace(/_/g, " ");
 }
 
+// Город в «1/Вход/Город»: из часового пояса браузера. Некоторые браузеры (Chrome с нераспознанным поясом, режимы приватности)
+// отдают «Etc/Unknown», «UTC» или пусто — тогда вместо «Unknown» пишем страну по языку браузера / сайта (или «?»)
+function cityOfData_(data) {
+  const city = cityOfTz_(data && data.timezone);
+  if (city !== "?" && !/^(unknown|utc|gmt|undefined|null|universal|zulu|uct)$/i.test(city) && !/^(etc|gmt)\//i.test(String(data.timezone))) return city;
+  const country = countryKey(guessCountry(data && data.timezone, data && data.browserLang, data && data.siteLang));
+  return country && country !== "Не определено" ? country : "?";
+}
+
 // "12.11.2026 16:30" -> "16:30"
 function timeOnly_(text) {
   return String(text || "").split(" ").pop();
@@ -2384,6 +2393,65 @@ function setDiagTime_(sheet, row, startText, endText, mark) {
 
 }
 
+// Порядок листа Visits: чем больше заходов у посетителя («5/Вход/…»), тем ниже его строка; самая нижняя — ДИАГНОСТИКА.
+// Внутри одного числа заходов — по дате входа (новее — ниже). Ставит строку row на своё место и возвращает её новый номер.
+// Вызывается для новой строки посетителя (1 заход) и когда у посетителя стало больше заходов
+function placeVisitRow_(sheet, row) {
+  try {
+    const last = sheet.getLastRow();
+    if (row < 2 || row > last) return row;
+    const bs = sheet.getRange(2, VCOL.raw + 1, last - 1, 1).getValues();
+    const entriesOf = function(t) {
+      const text = String(t || "");
+      if (text.indexOf("ДИАГНОСТИКА") === 0) return Infinity;
+      const p = bParse_(stripOnline_(text));
+      return p ? p.n : 1;
+    };
+    const mine = entriesOf(bs[row - 2][0]);
+    if (mine === Infinity) return row;
+    let target = 1;                               // после какой строки встать (1 = сразу под заголовком)
+    for (let r = 2; r <= last; r++) {
+      if (r === row) continue;
+      if (entriesOf(bs[r - 2][0]) <= mine) target = r;
+    }
+    if (target === row || target + 1 === row) return row;   // уже на своём месте
+    sheet.moveRows(sheet.getRange(row, 1, 1, VISITS_HEADERS.length), target + 1);
+    return target > row ? target : target + 1;
+  } catch (e) {
+    console.error("placeVisitRow_: " + e);   // порядок — только удобство, на запись визита не влияет
+    return row;
+  }
+}
+
+// ОДИН РАЗ вручную (выбрать функцию в редакторе → ▶ Выполнить): расставляет уже существующие строки листа Visits
+// в том же порядке: 1/Вход… сверху, затем 2/…, 3/… и т. д., внутри — по дате входа; ДИАГНОСТИКА — внизу
+function sortVisitsByEntries() {
+  const sheet = getOrCreateVisitsSheet();
+  const last = sheet.getLastRow();
+  if (last < 3) return "нечего сортировать";
+  const data = sheet.getRange(2, 1, last - 1, VCOL.raw + 1).getValues();
+  const keyOf = function(r, i) {
+    const b = String(r[VCOL.raw] || "");
+    const diag = b.indexOf("ДИАГНОСТИКА") === 0;
+    const p = diag ? null : bParse_(stripOnline_(b));
+    const m = String(r[VCOL.time] || "").match(/(\d{1,2})\.(\d{1,2})\.(\d{4}) (\d{1,2}):(\d{2})/);
+    const t = m ? Date.UTC(Number(m[3]), Number(m[2]) - 1, Number(m[1]), Number(m[4]), Number(m[5])) : 0;
+    return { row: i + 2, n: diag ? 1e9 : (p ? p.n : 1), t: t, i: i };
+  };
+  const want = data.map(keyOf).sort(function(a, b){ return a.n - b.n || a.t - b.t || a.i - b.i; }).map(function(k){ return k.row; });
+  const cur = data.map(function(r, i){ return i + 2; });
+  let moved = 0;
+  for (let i = 0; i < want.length; i++) {
+    if (cur[i] === want[i]) continue;
+    const j = cur.indexOf(want[i]);
+    sheet.moveRows(sheet.getRange(j + 2, 1, 1, VISITS_HEADERS.length), i + 2);
+    cur.splice(i, 0, cur.splice(j, 1)[0]);
+    moved++;
+  }
+  SpreadsheetApp.flush();
+  return "готово, перенесено строк: " + moved;
+}
+
 // Ячейка «ДИАГНОСТИКА» всегда подсвечена (жёлтый фон, красный жирный текст) — ставится заново при КАЖДОЙ записи,
 // поэтому цвет возвращается, даже если раньше потерялся
 function highlightDiag_(sheet, row) {
@@ -2652,6 +2720,8 @@ function logVisit(data) {
 
     }
 
+    let placeRow = 0;   // строка посетителя, которую нужно поставить на место (по числу заходов) в конце
+
     if (row) {
 
       // ---- тот же посетитель: обновляем строку ----
@@ -2722,9 +2792,9 @@ function logVisit(data) {
         }
         // Один посетитель (устройство) — одна строка: новый заход с того же устройства обновляет её (вход = сейчас), а не добавляет новую
         if (!rowIsDiag && freshMain) {
-          const pe = bParse_(oldB) || { n: 1, city: cityOfTz_(data.timezone), sent: 0 };
+          const pe = bParse_(oldB) || { n: 1, city: cityOfData_(data), sent: 0 };
           // счётчик заходов: новая страница после выхода (не обновление и не возврат во вкладку) — ещё один заход
-          if (newEntry) pe.n += 1;
+          if (newEntry) { pe.n += 1; placeRow = row; }
           bCell.setValue(bBuild_(pe, "вход", timeOnly_(nowText), ONLINE_MARK));
           sheet.getRange(row, VCOL.time + 1).setValue(nowText);
         }
@@ -2759,7 +2829,7 @@ function logVisit(data) {
         nowText,
         // заход с компьютера владельца: в столбце B вместо входа/выхода слово ДИАГНОСТИКА (такие строки не идут в статистику)
         // 🟢 и здесь: на телефоне виден в основном столбец B, а «Событие» уезжает за экран
-        data.diagnostic ? "ДИАГНОСТИКА – " + timeOnly_(nowText) + diagMark_(data) : "1/Вход/" + cityOfTz_(data.timezone) + " - вход " + timeOnly_(nowText) + ONLINE_MARK,
+        data.diagnostic ? "ДИАГНОСТИКА – " + timeOnly_(nowText) + diagMark_(data) : "1/Вход/" + cityOfData_(data) + " - вход " + timeOnly_(nowText) + ONLINE_MARK,
         // Всё, что пришло из браузера, пишем через safeCell_ (значение на = + - @ не станет формулой) и с ограничением длины
         safeCell_(cut_(label, 60)) + ONLINE_MARK,
         demoKey ? demosCellText_([demoKey]) : "",   // Смотрели примеры
@@ -2787,6 +2857,7 @@ function logVisit(data) {
       ]);
 
       const lastRow = sheet.getLastRow();
+      if (!data.diagnostic) placeRow = lastRow;
       markKind_(visitId, siteKind_(data));                  // с какого сайта начался визит (главный / портфолио)
 
       // ячейка «ДИАГНОСТИКА» — другого цвета, чтобы тестовые заходы сразу бросались в глаза
@@ -2808,6 +2879,10 @@ function logVisit(data) {
 
     // ДИАГНОСТИКА всегда последняя строка листа: опускается в самый низ и при новом заходе владельца,
     // и когда ниже неё появился новый посетитель
+    if (placeRow) {
+      const newRow = placeVisitRow_(sheet, placeRow);
+      if (FLASH_PENDING && FLASH_PENDING.row === placeRow) FLASH_PENDING.row = newRow;
+    }
     if (newDiagEntry || (!data.diagnostic && !row)) moveDiagToEnd_(sheet);
 
     SpreadsheetApp.flush();
