@@ -10,7 +10,7 @@
 // ID своей Google Таблицы (из её ссылки:
 // https://docs.google.com/spreadsheets/d/ЭТОТ_ID/edit)
 // Версия кода: меняется при каждом обновлении — проверить развертывание: адрес веб-приложения + ?action=version
-const CODE_VERSION = "2026-12-11 users-pf20";
+const CODE_VERSION = "2026-12-17 files-pf21";
 const SPREADSHEET_ID = "1bF083S-JgnAWPtx_3f3_PAqDJgmBEAv5nFoEAeXHHhI";
 const SHEET_NAME = "Заявки";
 // Адрес владельца теперь берётся функцией getOwnerEmail_() (см. ниже): сначала из Свойства скрипта
@@ -121,7 +121,9 @@ function doPost(e) {
     // Отзыв клиента с главного сайта: пишется на закрытый лист «Отзывы сайта» (на сайт сам не попадает — одобряете в кабинете)
     if (data.type === "review") return handleReview_(data);
 
-    return handleInquiry(data);
+    // Вложения (фото / видео / архив) приходят отдельным полем "files" (JSON-массив {name,type,b64}) — не в "data",
+    // чтобы лимит MAX_REQUEST_CHARS по-прежнему относился только к тексту заявки
+    return handleInquiry(data, e && e.parameter ? e.parameter.files : "");
 
   } catch (err) {
 
@@ -793,12 +795,41 @@ function visitFloodExceeded_() {
   }
 }
 
-function handleInquiry(data) {
+// Вложения заявки: до FILES_MAX файлов, всего до FILES_MAX_BYTES (письмо Gmail до 25 МБ), только фото / видео / архивы.
+// -> { ok: true, blobs: [Blob] } | { ok: false }. Пустое поле — вложений нет
+const FILES_MAX = 6;
+const FILES_MAX_BYTES = 15 * 1024 * 1024;
+const FILES_EXT_RE = /\.(jpe?g|png|gif|webp|heic|heif|bmp|mp4|mov|m4v|webm|avi|mkv|3gp|zip|rar|7z)$/i;
+function parseInquiryFiles_(raw) {
+  if (typeof raw !== "string" || !raw) return { ok: true, blobs: [] };
+  let list;
+  try { list = JSON.parse(raw); } catch (e) { return { ok: false }; }
+  if (!Array.isArray(list) || list.length > FILES_MAX) return { ok: false };
+  const blobs = [];
+  let total = 0;
+  for (let i = 0; i < list.length; i++) {
+    const f = list[i];
+    if (!f || typeof f.b64 !== "string" || !f.b64 || typeof f.name !== "string") return { ok: false };
+    // имя файла — без путей и управляющих символов (оно попадает только в название вложения)
+    const name = cleanLine_(f.name).replace(/[\\\/:*?"<>|]/g, "_").slice(0, 100) || ("file" + (i + 1));
+    if (!FILES_EXT_RE.test(name)) return { ok: false };
+    let bytes;
+    try { bytes = Utilities.base64Decode(f.b64); } catch (e) { return { ok: false }; }
+    total += bytes.length;
+    if (!bytes.length || total > FILES_MAX_BYTES) return { ok: false };
+    blobs.push(Utilities.newBlob(bytes, "application/octet-stream", name));
+  }
+  return { ok: true, blobs: blobs };
+}
+
+function handleInquiry(data, filesRaw) {
 
   // 1. Проверка данных
   const checked = validateInquiry_(data);
   if (!checked.ok) return jsonResponse_({ status: "error", code: checked.code });
   const v = checked.v;
+  const files = parseInquiryFiles_(filesRaw);
+  if (!files.ok) return jsonResponse_({ status: "error", code: "bad_files" });
 
   // 2. Повтор / ограничение частоты
   const slot = reserveInquiry_(v);
@@ -897,8 +928,10 @@ function handleInquiry(data) {
           "WhatsApp: " + (v.whatsapp ? "да" : "нет") + "\n" +
           "Viber: " + (v.viber ? "да" : "нет") + "\n" +
           "Telegram: " + (v.telegram ? "да" : "нет") + "\n" +
-          "Язык сайта: " + v.language + "\n\n" +
-          v.message
+          "Язык сайта: " + v.language + "\n" +
+          (files.blobs.length ? "Вложений: " + files.blobs.length + " (во вложении письма)\n" : "") + "\n" +
+          v.message,
+        attachments: files.blobs
       }, null, null);
     });
 
