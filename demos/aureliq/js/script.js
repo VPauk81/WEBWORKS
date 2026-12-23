@@ -626,7 +626,8 @@
   const setBack = () => {
     const local = /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
     const base = local ? location.origin : "https://webworks-studio.com";
-    const href = `${base}${["en", "uk"].includes(lang) ? "/" : `/${lang}/`}#aqWorlds`;
+    const ret = (/[?&]ret=([A-Za-z0-9_-]+)/.exec(location.search) || [])[1] || "aqWorlds";
+    const href = `${base}${["en", "uk"].includes(lang) ? "/" : `/${lang}/`}#${ret}`;
     $$('a[href="https://vpauk81.github.io/WEBWORKS/"], a[data-main-back]').forEach(a => { a.href = href; a.dataset.mainBack = ""; a.removeAttribute("target"); });
   };
   applyLang();
