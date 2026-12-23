@@ -10,7 +10,7 @@
 // ID своей Google Таблицы (из её ссылки:
 // https://docs.google.com/spreadsheets/d/ЭТОТ_ID/edit)
 // Версия кода: меняется при каждом обновлении — проверить развертывание: адрес веб-приложения + ?action=version
-const CODE_VERSION = "2026-12-17 lock-pf24";
+const CODE_VERSION = "2026-12-23 aureliq-demo";
 const SPREADSHEET_ID = "1bF083S-JgnAWPtx_3f3_PAqDJgmBEAv5nFoEAeXHHhI";
 const SHEET_NAME = "Заявки";
 // Адрес владельца теперь берётся функцией getOwnerEmail_() (см. ниже): сначала из Свойства скрипта
@@ -1248,12 +1248,13 @@ const DEMO_NAMES = {
   electronics: "VoltForge",
   "business-tools": "OrderFlow",
   "contact-forms": "ClearForm",
-  women: "Bloom"
+  women: "Bloom",
+  aureliq: "AURELIQ"
 };
 const DEMO_KEYS = Object.keys(DEMO_NAMES);
 
 // Ячейка «Смотрели примеры»: все открытые примеры одной строкой, в порядке портфолио.
-// Открыли все — в начале «✅ Все 7:»
+// Открыли все — в начале «✅ Все N:» (N — число примеров в DEMO_NAMES, сейчас 8)
 function demosCellText_(keys) {
   const list = DEMO_KEYS.filter(function(k){ return keys.indexOf(k) !== -1; });
   if (!list.length) return "";
