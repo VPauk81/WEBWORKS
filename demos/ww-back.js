@@ -10,7 +10,8 @@
     if (ref.indexOf(main + "/") === 0 && ref.indexOf("demos/") < 0) RET = [0, "g3d"];
   }
   if (!RET) return;
-  var SITE = (LOCAL ? location.origin : "https://webworks-studio.com") + "/";
+  var HOME = /[?&]home=(http%3A%2F%2F(?:localhost|127\.0\.0\.1)(?:%3A\d+)?)(?:&|$)/.exec(location.search);   // пример открыт с локального сайта — возвращаем на него
+  var SITE = (HOME ? decodeURIComponent(HOME[1]) : LOCAL ? location.origin : "https://webworks-studio.com") + "/";
   var T = { en: "Main site", pl: "Strona główna", de: "Zur Hauptseite", fr: "Site principal",
             it: "Sito principale", es: "Sitio principal", ru: "Главный сайт" };
   var BACK = { en: "Back", pl: "Wstecz", de: "Zurück", fr: "Retour", it: "Indietro", es: "Atrás", ru: "Назад" };

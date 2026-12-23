@@ -36,7 +36,8 @@
       if (rt) {
         var ok2 = /^(pl|de|fr|it|es|ru)$/, q = (document.documentElement.getAttribute("lang") || "").slice(0, 2), mq = /[?&]lang=([a-z]{2})(&|$)/.exec(location.search);
         if (!ok2.test(q)) q = mq && ok2.test(mq[1]) ? mq[1] : "en";
-        return "https://webworks-studio.com/?back=1&lang=" + q + "&to=" + rt[1];
+        var hm = /[?&]home=(http%3A%2F%2F(?:localhost|127\.0\.0\.1)(?:%3A\d+)?)(?:&|$)/.exec(location.search);
+        return (hm ? decodeURIComponent(hm[1]) : "https://webworks-studio.com") + "/?back=1&lang=" + q + "&to=" + rt[1];
       }   // portfolio card of this example, in the language chosen here (or on the main site)
       var ok = /^(en|pl|de|fr|it|es|ru)$/, l = (document.documentElement.getAttribute("lang") || "").slice(0, 2),
           m = /[?&]lang=([a-z]{2})(&|$)/.exec(location.search);
@@ -642,6 +643,6 @@
     <script src="js/config.js?v=1"></script>
     <script src="js/i18n.js?v=4"></script>
     <script src="js/script.js?v=3"></script>
-<script src="../ww-back.js?v=5" defer></script>
+<script src="../ww-back.js?v=6" defer></script>
 </body>
 </html>
