@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en" translate="no">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>AURELIQ — parfum atelier · online store (demo)</title>
+  <meta name="description" content="Demo online store of a perfume atelier: catalogue, scent quiz, cart and checkout.">
+  <meta name="theme-color" content="#0c0910">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="loading">
+
+  <!-- Логотип: капля-флакон внутри орбиты -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#fff1d6"/><stop offset=".5" stop-color="#e8b57a"/><stop offset="1" stop-color="#b56fa8"/>
+      </linearGradient>
+    </defs>
+    <symbol id="logo" viewBox="0 0 64 64">
+      <path class="lg-drop" d="M32 7C39 19 48 29 48 40a16 16 0 0 1-32 0C16 29 25 19 32 7Z" fill="none" stroke="url(#gold)" stroke-width="2.4"/>
+      <path class="lg-a" d="M24.5 47 32 27l7.500 20M27.500 40.500h9" fill="none" stroke="url(#gold)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+      <ellipse class="lg-orbit" cx="32" cy="38" rx="28" ry="9" fill="none" stroke="url(#gold)" stroke-width="1.200" transform="rotate(-18 32 38)" stroke-dasharray="120 40"/>
+    </symbol>
+    <symbol id="i-bag" viewBox="0 0 24 24"><path d="M5 8h14l-1 12H6L5 8Zm4 0V7a3 3 0 0 1 6 0v1"/></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-8-5-8-11a4.500 4.500 0 0 1 8-2.800A4.500 4.500 0 0 1 20 9c0 6-8 11-8 11Z"/></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm-7 8c0-3.500 3-5.500 7-5.500s7 2 7 5.500"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  </svg>
+
+  <div class="preloader" id="preloader">
+    <svg class="preloader__drop" viewBox="0 0 64 64" aria-hidden="true">
+      <clipPath id="dropClip"><path d="M32 7C39 19 48 29 48 40a16 16 0 0 1-32 0C16 29 25 19 32 7Z"/></clipPath>
+      <g clip-path="url(#dropClip)"><path class="preloader__juice" fill="url(#gold)" d="M-32 0q8-5 16 0t16 0 16 0 16 0 16 0 16 0V70h-96Z"/></g>
+      <use href="#logo" width="64" height="64"/>
+    </svg>
+    <div class="preloader__name">AURELIQ</div>
+  </div>
+
+  <canvas class="mist" id="mist" aria-hidden="true"></canvas>
+
+  <aside class="topbar" id="topbar">
+    <p class="topbar__free">♥ <span id="barFree"></span> ♥</p>
+    <p class="topbar__note" id="barNote" hidden></p>
+  </aside>
+
+  <header class="nav" id="nav">
+    <div class="container nav__in">
+      <a href="#top" class="brand">
+        <svg class="brand__mark"><use href="#logo"/></svg>
+        <span class="brand__txt"><b>AURELIQ</b><small>parfum atelier</small></span>
+      </a>
+      <nav class="nav__links">
+        <a href="#shop" data-i18n="nav.shop">Shop</a>
+        <a href="#quiz" data-i18n="nav.quiz">Scent quiz</a>
+        <a href="#about" data-i18n="nav.about">Atelier</a>
+        <a href="https://vpauk81.github.io/WEBWORKS/" class="nav__back">← <span data-i18n="nav.back">Portfolio</span></a>
+      </nav>
+      <div class="nav__tools">
+        <div class="lang" id="lang">
+          <button type="button" class="lang__btn" id="langBtn" aria-haspopup="true" aria-expanded="false" aria-controls="langMenu" aria-label="Language"></button>
+          <div class="lang__menu" id="langMenu" hidden></div>
+        </div>
+        <button class="icon-btn acc" id="accBtn" aria-label="Account"></button>
+        <button class="icon-btn" id="favBtn" aria-label="Favourites"><svg class="ico"><use href="#i-heart"/></svg><b class="count" id="favCount" hidden>0</b></button>
+        <button class="icon-btn" id="cartBtn" aria-label="Cart"><svg class="ico"><use href="#i-bag"/></svg><b class="count" id="cartCount" hidden>0</b></button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero container">
+      <div class="hero__text">
+        <p class="kicker" data-i18n="hero.kicker">Small-batch perfumery</p>
+        <h1><span data-i18n="hero.t1">A scent that</span> <em data-i18n="hero.t2">speaks first</em></h1>
+        <p class="lead" data-i18n="hero.lead">Eight fragrances, poured by hand. Pick a mood and feel the air around the bottle change.</p>
+        <div class="hero__cta">
+          <a href="#shop" class="btn btn--gold" data-i18n="hero.shop">Open the collection</a>
+          <a href="#quiz" class="btn btn--ghost" data-i18n="hero.quiz">Find my scent</a>
+        </div>
+        <div class="dots" id="heroDots"></div>
+      </div>
+      <div class="hero__stage" id="stage">
+        <div class="hero__bottle" id="heroBottle"></div>
+        <button class="spray" id="spray"><span data-i18n="hero.spray">Spray</span></button>
+        <div class="hero__label" aria-live="off"><b id="heroName"></b><span id="heroNotes"></span></div>
+      </div>
+    </section>
+
+    <section class="section container" id="worlds">
+      <header class="section__head reveal">
+        <p class="kicker" data-i18n="worlds.kicker">Four worlds</p>
+        <h2 data-i18n="worlds.title">Step into your world</h2>
+      </header>
+      <div class="worlds reveal">
+        <button class="world" data-world="floral"><img src="img/rich/floral.jpg" alt="" loading="lazy"><span data-i18n="floral">Floral</span></button>
+        <button class="world" data-world="fresh"><img src="img/rich/fresh.jpg" alt="" loading="lazy"><span data-i18n="fresh">Fresh</span></button>
+        <button class="world" data-world="woody"><img src="img/rich/woody.jpg" alt="" loading="lazy"><span data-i18n="woody">Woody</span></button>
+        <button class="world" data-world="oriental"><img src="img/rich/oriental.jpg" alt="" loading="lazy"><span data-i18n="oriental">Oriental</span></button>
+      </div>
+    </section>
+
+    <section class="section container" id="notes">
+      <header class="section__head reveal">
+        <p class="kicker" data-i18n="notes.kicker">Ingredients</p>
+        <h2 data-i18n="notes.title">What a scent is made of</h2>
+        <p class="lead" data-i18n="notes.lead">Tap an ingredient and see which fragrances carry it.</p>
+      </header>
+      <div class="notes reveal" id="noteList"></div>
+      <div class="notes__found" id="noteFound" aria-live="polite"></div>
+    </section>
+
+    <section class="section container" id="shop">
+      <header class="section__head reveal">
+        <p class="kicker" data-i18n="shop.kicker">Collection</p>
+        <h2 data-i18n="shop.title">Choose your character</h2>
+      </header>
+      <div class="toolbar reveal">
+        <div class="chips" id="filters"></div>
+        <input type="search" class="field" id="search" data-i18n-ph="shop.search" placeholder="Search">
+        <select class="field" id="sort" aria-label="Sort">
+          <option value="pop" data-i18n="sort.pop">Popular first</option>
+          <option value="up" data-i18n="sort.up">Price: low to high</option>
+          <option value="down" data-i18n="sort.down">Price: high to low</option>
+        </select>
+      </div>
+      <div class="grid" id="grid"></div>
+      <p class="empty" id="empty" data-i18n="shop.empty" hidden>Nothing found.</p>
+    </section>
+
+    <section class="section container" id="giftbox">
+      <header class="section__head reveal">
+        <p class="kicker" data-i18n="set.kicker">Gift box</p>
+        <h2 data-i18n="set.title">Build your own box</h2>
+        <p class="lead" data-i18n="set.lead">Three fragrances of 10 ml in a velvet box.</p>
+      </header>
+      <div class="gift reveal">
+        <div class="box" id="box">
+          <div class="box__slots" id="slots"></div>
+          <i class="ribbon ribbon--h"></i><i class="ribbon ribbon--v"></i>
+          <svg class="box__seal" aria-hidden="true"><use href="#logo"/></svg>
+        </div>
+        <div class="gift__side">
+          <div class="gift__pick" id="pick"></div>
+          <p class="gift__hint" id="giftHint" aria-live="polite"></p>
+          <button class="btn btn--gold btn--wide" id="giftAdd"></button>
+        </div>
+      </div>
+    </section>
+
+    <section class="banner reveal">
+      <img src="img/rich/banner.jpg" alt="" loading="lazy">
+      <div class="banner__text">
+        <svg class="banner__mark" aria-hidden="true"><use href="#logo"/></svg>
+        <blockquote data-i18n="banner.quote">A scent is a memory you can wear</blockquote>
+        <a href="#quiz" class="btn btn--gold" data-i18n="hero.quiz">Find my scent</a>
+      </div>
+    </section>
+
+    <section class="section container" id="quiz">
+      <div class="quiz reveal">
+        <p class="kicker" data-i18n="quiz.kicker">30 seconds</p>
+        <h2 data-i18n="quiz.title">Which scent is yours?</h2>
+        <div class="quiz__bar"><i id="quizBar"></i></div>
+        <div id="quizBody"></div>
+      </div>
+    </section>
+
+    <section class="section container" id="about">
+      <div class="perks">
+        <article class="perk reveal"><span>01</span><h3 data-i18n="p1.t">Hand poured</h3><p data-i18n="p1.d">Small batches, each bottle numbered.</p></article>
+        <article class="perk reveal"><span>02</span><h3 data-i18n="p2.t">Sample first</h3><p data-i18n="p2.d">A 2 ml sample comes with every order. Try it before opening the bottle.</p></article>
+        <article class="perk reveal"><span>03</span><h3 data-i18n="p3.t">Fast delivery</h3><p data-i18n="p3.d">Dispatch within 24 hours, free from €120.</p></article>
+      </div>
+    </section>
+
+    <section class="section container" id="shipping">
+      <header class="section__head reveal">
+        <p class="kicker" data-i18n="ship.kicker">Delivery and payment</p>
+        <h2 data-i18n="ship.title">Any carrier, any bank</h2>
+      </header>
+      <div class="ways reveal">
+        <div class="way"><h3 data-i18n="ship.carriers">We deliver with</h3><ul id="carrierList"></ul></div>
+        <div class="way"><h3 data-i18n="ship.pay">Pay your way</h3><ul id="payList"></ul><ul id="bankList" class="way__banks"></ul></div>
+      </div>
+    </section>
+
+    <section class="section container" id="reviews">
+      <header class="section__head reveal">
+        <p class="kicker" data-i18n="rev.kicker">Reviews</p>
+        <h2 data-i18n="rev.title">What our guests say</h2>
+        <p class="rating" id="rating"></p>
+      </header>
+      <div class="reviews reveal" id="reviewList"></div>
+      <div class="reviews__foot">
+        <button class="btn btn--ghost" id="reviewBtn" data-i18n="rev.write">Write a review</button>
+        <p class="acc__note" data-i18n="rev.note"></p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__in">
+      <a href="#top" class="brand"><svg class="brand__mark"><use href="#logo"/></svg><span class="brand__txt"><b>AURELIQ</b><small>parfum atelier</small></span></a>
+      <p data-i18n="ft.demo">Demo concept: products and prices are fictional, orders are not sent.</p>
+      <a href="https://vpauk81.github.io/WEBWORKS/">← <span data-i18n="nav.back">Portfolio</span></a>
+    </div>
+    <nav class="container footer__info">
+      <button data-info="delivery" data-i18n="i.delivery">Delivery &amp; payment</button>
+      <button data-info="returns" data-i18n="i.returns">Returns</button>
+      <button data-info="terms" data-i18n="i.terms">Terms of sale</button>
+      <button data-info="privacy" data-i18n="i.privacy">Privacy &amp; cookies</button>
+      <button data-info="faq" data-i18n="i.faq">FAQ</button>
+      <button data-info="contacts" data-i18n="i.contacts">Contacts</button>
+      <button id="ordersBtn" data-i18n="orders">My orders</button>
+      <a href="admin.html" data-i18n="ft.admin">Admin (demo)</a>
+    </nav>
+    <a class="made" href="https://webworks-studio.com/" target="_blank" rel="noopener"><span data-emblem></span><span data-i18n="made">Website by</span><b>WebWorks Studio</b></a>
+  </footer>
+
+  <div class="veil" id="veil"></div>
+
+  <aside class="drawer" id="drawer" aria-hidden="true" inert>
+    <header><h3 id="drawerTitle"></h3><button class="icon-btn" data-close aria-label="Close"><svg class="ico"><use href="#i-x"/></svg></button></header>
+    <div class="drawer__body" id="drawerBody"></div>
+    <footer id="drawerFoot"></footer>
+  </aside>
+
+  <div class="modal" id="modal" role="dialog" aria-modal="true" aria-hidden="true" inert>
+    <button class="icon-btn modal__x" data-close aria-label="Close"><svg class="ico"><use href="#i-x"/></svg></button>
+    <div id="modalBody"></div>
+  </div>
+
+  <div class="cookie" id="cookie" hidden><p data-i18n="ck.text"></p><button class="btn btn--gold" id="cookieOk" data-i18n="ck.ok">OK</button></div>
+
+  <div class="toast" id="toast" role="status"></div>
+
+  <script src="js/config.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/i18n-shop.js"></script>
+  <script src="js/i18n-account.js"></script>
+  <script src="js/account.js"></script>
+  <script src="js/logos.js"></script>
+  <script src="js/extras.js"></script>
+  <script src="js/script.js"></script>
+  <script src="js/emblem.js"></script>
+</body>
+</html>
