@@ -50,6 +50,7 @@
         if (a) { a.setAttribute("data-pf", ""); a.href = card(); }
       }, true);
     });
+    if (/[?&]ret=/.test(location.search)) return;   // opened from the main site: only the "Main site" button returns there, the browser Back is left alone
     if (!(history.state && history.state.ww === "page")) {
       if ((document.referrer || "").indexOf(location.origin + "/WEBWORKS/") === 0) return;   // Back already leads there
       history.replaceState({ ww: "back" }, "");
