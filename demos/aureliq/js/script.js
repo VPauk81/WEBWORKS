@@ -614,6 +614,7 @@
     const u = new URL(location.href);
     if (u.searchParams.has("lang")) { u.searchParams.set("lang", lang); history.replaceState(history.state, "", u); }
     applyLang();
+    setBack();
   });
 
   /* ---------- шапка, появление блоков ---------- */
@@ -621,7 +622,15 @@
   const io = new IntersectionObserver(list => list.forEach(x => { if (x.isIntersecting) { x.target.classList.add("in"); io.unobserve(x.target); } }), { threshold: .08 });
   $$(".reveal").forEach(el => io.observe(el));
 
+  // кнопка «Назад» ведёт на главный сайт, к блоку «Примеры моих работ», на языке магазина
+  const setBack = () => {
+    const local = /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
+    const base = local ? location.origin : "https://webworks-studio.com";
+    const href = `${base}${["en", "uk"].includes(lang) ? "/" : `/${lang}/`}#aqWorlds`;
+    $$('a[href="https://vpauk81.github.io/WEBWORKS/"], a[data-main-back]').forEach(a => { a.href = href; a.dataset.mainBack = ""; a.removeAttribute("target"); });
+  };
   applyLang();
+  setBack();
   counts();
   // переход с главного сайта по плитке «мира»: ?world=floral открывает каталог с этим фильтром
   const wParam = new URLSearchParams(location.search).get("world");

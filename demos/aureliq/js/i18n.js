@@ -4,7 +4,7 @@ window.TEXT = {
   "nav.shop": ["Shop", "Sklep", "Shop", "Boutique", "Negozio", "Tienda", "Магазин", "Крамниця"],
   "nav.quiz": ["Scent quiz", "Dobór zapachu", "Duftfinder", "Quiz parfum", "Trova profumo", "Test de aroma", "Подбор аромата", "Підбір аромату"],
   "nav.about": ["Atelier", "Atelier", "Atelier", "Atelier", "Atelier", "Atelier", "Ателье", "Ательє"],
-  "nav.back": ["Portfolio", "Portfolio", "Portfolio", "Portfolio", "Portfolio", "Portafolio", "Портфолио", "Портфоліо"],
+  "nav.back": ["Back to WebWorks", "Wróć do WebWorks", "Zurück zu WebWorks", "Retour à WebWorks", "Torna a WebWorks", "Volver a WebWorks", "Назад на сайт", "Назад на сайт"],
   "hero.kicker": ["Small-batch perfumery", "Perfumy z małych partii", "Parfums in kleinen Chargen", "Parfumerie en petites séries", "Profumeria in piccoli lotti", "Perfumería en pequeños lotes", "Парфюмерия малых партий", "Парфумерія малих партій"],
   "hero.t1": ["A scent that", "Zapach, który", "Ein Duft, der", "Un parfum qui", "Un profumo che", "Un aroma que", "Аромат, который", "Аромат, який"],
   "hero.t2": ["speaks first", "mówi pierwszy", "zuerst spricht", "parle en premier", "parla per primo", "habla primero", "говорит первым", "говорить першим"],
