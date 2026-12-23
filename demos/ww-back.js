@@ -44,11 +44,27 @@
     l = (l || document.documentElement.getAttribute("lang") || (pm && pm[1]) || "en").slice(0, 2).toLowerCase();
     return T[l] ? l : "en";
   }
+  var BACKSEL = 'a[href*="vpauk81.github.io/WEBWORKS"], a.nav__back, a[data-pf], a[data-main-back]';
+  var cur = "";
+  function retarget() {   // the page's own "Back" links lead to the same place on the main site, in the language chosen here
+    var list = document.querySelectorAll(BACKSEL);
+    for (var i = 0; i < list.length; i++) {
+      if (list[i] === a) continue;
+      if (list[i].getAttribute("href") !== cur) list[i].setAttribute("href", cur);
+      list[i].removeAttribute("target");
+    }
+  }
+  addEventListener("click", function (e) {
+    var el = e.target.closest && e.target.closest(BACKSEL);
+    if (el && el !== a && cur) { el.setAttribute("href", cur); el.removeAttribute("target"); }
+  }, true);
   function update() {
     var l = lang();
+    cur = SITE + "?back=1&lang=" + l + "&to=" + RET[1];   // главный сайт без заставки и выбора языка, сразу на нужное место
+    retarget();
     if (l === shown) return;
     shown = l;
-    var url = SITE + (l === "en" ? "" : l + "/") + "#" + RET[1];
+    var url = cur;
     a.href = url;
     a.innerHTML = "<i>" + GLOBE + "</i><span><small>WebWorks</small><b>" + T[l] + "</b></span><em>→</em>";
     a.title = "WebWorks — " + T[l];
