@@ -3,9 +3,13 @@
 (function () {
   if (window.top !== window) return;
   // кнопка есть только у примеров, открытых с главного сайта (в адресе ?ret=<место на главной>)
-  var RET = /[?&]ret=([A-Za-z0-9_-]+)/.exec(location.search);
-  if (!RET) return;
   var LOCAL = /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
+  var RET = /[?&]ret=([A-Za-z0-9_-]+)/.exec(location.search);
+  if (!RET) {   // метки нет (например, страница главного в кэше), но пример открыт с главного сайта — вернём в ленту
+    var ref = document.referrer || "", main = LOCAL ? location.origin : "https://webworks-studio.com";
+    if (ref.indexOf(main + "/") === 0 && ref.indexOf("demos/") < 0) RET = [0, "g3d"];
+  }
+  if (!RET) return;
   var SITE = (LOCAL ? location.origin : "https://webworks-studio.com") + "/";
   var T = { en: "Main site", pl: "Strona główna", de: "Zur Hauptseite", fr: "Site principal",
             it: "Sito principale", es: "Sitio principal", ru: "Главный сайт" };
@@ -24,7 +28,7 @@
     ".ww-back .wwb-flow{animation:wwbFlow 1.4s linear infinite}@keyframes wwbFlow{to{stroke-dashoffset:-15}}" +
     ".ww-back .wwb-pulse{animation:wwbPulse 1.8s ease-in-out infinite}@keyframes wwbPulse{50%{opacity:.25}}" +
     ".ww-back span{display:flex;flex-direction:column;gap:4px;padding:0 6px 0 6px;line-height:1;transition:opacity .3s}" +
-    ".ww-back small{font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#b8ff5c}" +
+    ".ww-back small{font-size:12px;font-weight:700;letter-spacing:.04em;color:#b8ff5c}" +
     ".ww-back b{font-size:16px;font-weight:800}" +
     ".ww-back em{flex:none;font-style:normal;font-size:20px;padding:0 18px 0 8px;color:#5cffc8;transition:transform .3s}" +
     "@media (hover:hover) and (pointer:fine){.ww-back:hover em,.ww-back:focus-visible em{transform:translateX(4px)}}" +
