@@ -23,8 +23,8 @@ window.SHOP = {
   shippingPrice: 9,
   // объявление вверху «заказы с … отправим …»: даты сами двигаются вперёд каждые step дней.
   // В день anchor (и ещё step-1 дней) показывается: с (anchor − before) отправим (anchor + after), считая сам день за первый.
-  // Для step: 1 даты меняются каждый день; null — не показывать объявление.
-  holiday: { anchor: "2026-12-23", step: 1, before: 4, after: 14 },
+  // Даты стоят на месте и сдвигаются сразу на step дней, когда они прошли (step: 1 — каждый день); null — не показывать объявление.
+  holiday: { anchor: "2026-12-23", step: 5, before: 4, after: 14 },
   // перевозчики по странам: [название, тип: courier | locker | point, цена в евро]; самовывоз добавляется сам
   carriers: {
     en: [["USPS", "courier", 6], ["UPS", "courier", 9], ["FedEx", "courier", 10], ["DHL Express", "courier", 12]],
