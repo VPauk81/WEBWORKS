@@ -2,6 +2,68 @@
 <html lang="en" translate="no">
 <head>
   <meta charset="UTF-8">
+<!-- ENTRY THROUGH THE PORTFOLIO (owner's rule): a direct link to an example opens the portfolio first; the main site
+     is reached only from there. Let through: arrivals from the main site (?from=site or referrer), moving between
+     portfolio pages, the preview frame, search-engine crawlers, local testing. Must stay the first script. -->
+<script>
+(function(){
+  try {
+    if (location.hostname !== "vpauk81.github.io" || window.top !== window) return;
+    var ref = document.referrer || "", ok = false;
+    try { ok = sessionStorage.getItem("ww_gate_ok") === "1"; } catch (e) {}
+    ok = ok || /[?&]from=site(&|$)/.test(location.search)
+      || /^https?:\/\/(www\.)?webworks-studio\.com(\/|$)/i.test(ref)
+      || ref.indexOf(location.origin + "/WEBWORKS/") === 0
+      || /bot\b|bot\/|crawl|spider|slurp|mediapartners|google-inspectiontool|bingpreview|lighthouse|pagespeed/i.test(navigator.userAgent);
+    if (ok) { try { sessionStorage.setItem("ww_gate_ok", "1"); } catch (e) {} return; }
+    window.__wwGated = true;
+    document.documentElement.style.display = "none";
+    if (window.stop) window.stop();
+    location.replace("https://vpauk81.github.io/WEBWORKS/?from=site#project7");
+  } catch (e) { /* never block the page */ }
+})();
+</script>
+<!-- BACK GOES TO THE PORTFOLIO FIRST (owner's rule): an example opened from outside the portfolio (main site, new tab)
+     gets one extra history step, so the browser's Back button / phone gesture opens the portfolio card of this example. -->
+<script>
+(function(){
+  try {
+    if (window.__wwGated || window.top !== window) return;
+    var local = location.protocol === "file:" || /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
+    if (location.hostname !== "vpauk81.github.io" && !(local && /\/demos\//.test(location.pathname))) return;
+    function card() {
+      var rt = /[?&]ret=([A-Za-z0-9_-]+)/.exec(location.search) || (/^https:\/\/(www\.)?webworks-studio\.com(\/|$)/.test(document.referrer) ? [0, "g3d"] : null);   // opened from the main site: Back leads to the main site, same place and language
+      if (rt) {
+        var ok2 = /^(pl|de|fr|it|es|ru)$/, q = (document.documentElement.getAttribute("lang") || "").slice(0, 2), mq = /[?&]lang=([a-z]{2})(&|$)/.exec(location.search);
+        if (!ok2.test(q)) q = mq && ok2.test(mq[1]) ? mq[1] : "en";
+        var hm = /[?&]home=(http%3A%2F%2F(?:localhost|127\.0\.0\.1)(?:%3A\d+)?)(?:&|$)/.exec(location.search);
+        return (hm ? decodeURIComponent(hm[1]) : "https://webworks-studio.com") + "/?back=1&lang=" + q + "&to=" + rt[1];
+      }   // portfolio card of this example, in the language chosen here (or on the main site)
+      var ok = /^(en|pl|de|fr|it|es|ru)$/, l = (document.documentElement.getAttribute("lang") || "").slice(0, 2),
+          m = /[?&]lang=([a-z]{2})(&|$)/.exec(location.search);
+      if (!ok.test(l)) l = m && ok.test(m[1]) ? m[1] : "en";
+      return local ? "../../" + l + "/index.html?lang=" + l + "#project7"
+        : "https://vpauk81.github.io/WEBWORKS/" + l + "/?lang=" + l + "&from=site#project7";
+    }
+    ["pointerdown", "click", "auxclick", "contextmenu"].forEach(function (type) {   // the "Back" links of the page
+      document.addEventListener(type, function (e) {
+        var a = e.target.closest && e.target.closest('a[href*="/WEBWORKS/"], a[data-pf]');
+        if (a) { a.setAttribute("data-pf", ""); a.href = card(); }
+      }, true);
+    });
+    if (/[?&]ret=/.test(location.search) || /^https:\/\/(www\.)?webworks-studio\.com(\/|$)/.test(document.referrer)) return;   // opened from the main site: only the "Main site" button returns there, the browser Back is left alone
+    if (!(history.state && history.state.ww === "page")) {
+      if ((document.referrer || "").indexOf(location.origin + "/WEBWORKS/") === 0) return;   // Back already leads there
+      history.replaceState({ ww: "back" }, "");
+      history.pushState({ ww: "page" }, "");
+    }
+    addEventListener("popstate", function (e) {
+      if (!e.state || e.state.ww !== "back") return;
+      location.replace(card());
+    });
+  } catch (e) { /* never block the page */ }
+})();
+</script>
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>AURELIQ — parfum atelier · online store (demo)</title>
   <meta name="description" content="Demo online store of a perfume atelier: catalogue, scent quiz, cart and checkout.">

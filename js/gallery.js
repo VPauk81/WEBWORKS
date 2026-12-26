@@ -191,7 +191,7 @@
 
   // .../#project3 (the "Back" button of an example) — show that card
   function fromHash() {
-    var m = /^#project([1-6])$/.exec(location.hash);
+    var m = /^#project([1-7])$/.exec(location.hash);
     if (!m) return;
     cards.forEach(function (c, i) { if (c.id === "project" + m[1]) { go(i); user(); } });
     var align = function () { gal.scrollIntoView({ block: "start" }); };

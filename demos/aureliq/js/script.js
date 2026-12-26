@@ -627,6 +627,7 @@
 
   // кнопка «Назад» ведёт на главный сайт, к блоку «Примеры моих работ», на языке магазина
   const setBack = () => {
+    if (/[?&]pf=1(&|$)/.test(location.search)) return;   // opened from the portfolio gallery: Back leads to its card (script at the top of index.html)
     const local = /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
     const hm = /[?&]home=(http%3A%2F%2F(?:localhost|127\.0\.0\.1)(?:%3A\d+)?)(?:&|$)/.exec(location.search);
     const base = hm ? decodeURIComponent(hm[1]) : local ? location.origin : "https://webworks-studio.com";
