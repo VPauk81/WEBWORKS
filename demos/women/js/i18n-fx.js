@@ -2,6 +2,7 @@
 (() => {
   const add = {
     "pl": {
+      "ft.made": "Stronę stworzyło",
       "gl.kicker": "Nasze prace",
       "gl.title": "Efekty, które kochają klientki",
       "gl.lead": "Paznokcie, włosy, skóra i ciało — tak wygląda zwykły dzień w Bloom.",
@@ -13,6 +14,7 @@
       "bd.text": "Zwolnij, odetchnij i zostaw resztę naszym specjalistkom."
     },
     "de": {
+      "ft.made": "Website erstellt von",
       "gl.kicker": "Unsere Arbeiten",
       "gl.title": "Looks, die unsere Kundinnen lieben",
       "gl.lead": "Nägel, Haare, Haut und Körper — ein Blick in einen ganz normalen Tag bei Bloom.",
@@ -24,6 +26,7 @@
       "bd.text": "Komm zur Ruhe, atme durch und überlass den Rest unseren Stylistinnen."
     },
     "fr": {
+      "ft.made": "Site créé par",
       "gl.kicker": "Nos réalisations",
       "gl.title": "Les looks préférés de nos clientes",
       "gl.lead": "Ongles, cheveux, peau et corps — un aperçu d’une journée ordinaire chez Bloom.",
@@ -35,6 +38,7 @@
       "bd.text": "Ralentissez, respirez et laissez nos expertes s’occuper du reste."
     },
     "it": {
+      "ft.made": "Sito realizzato da",
       "gl.kicker": "I nostri lavori",
       "gl.title": "I look più amati dalle clienti",
       "gl.lead": "Unghie, capelli, pelle e corpo — uno sguardo a una giornata qualunque da Bloom.",
@@ -46,6 +50,7 @@
       "bd.text": "Rallenta, respira e lascia il resto alle nostre specialiste."
     },
     "es": {
+      "ft.made": "Sitio creado por",
       "gl.kicker": "Nuestros trabajos",
       "gl.title": "Los looks que enamoran a nuestras clientas",
       "gl.lead": "Uñas, cabello, piel y cuerpo: así es un día cualquiera en Bloom.",
@@ -57,6 +62,7 @@
       "bd.text": "Baja el ritmo, respira y deja el resto en manos de nuestras especialistas."
     },
     "ru": {
+      "ft.made": "Сайт создан",
       "gl.kicker": "Наши работы",
       "gl.title": "Образы, в которые влюбляются клиентки",
       "gl.lead": "Ногти, волосы, кожа и тело — обычный день в Bloom.",

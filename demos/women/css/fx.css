@@ -100,9 +100,12 @@ html.has-intro { overflow: hidden; }
 .why__ico { transition: transform .35s cubic-bezier(.2, .8, .2, 1.4); }
 .why:hover .why__ico { transform: translateY(-6px) rotate(-8deg) scale(1.12); }
 
-/* ---------- Оттенки ногтей ---------- */
-.shades__hand { position: relative; background: radial-gradient(circle at 50% 40%, #fff 30%, color-mix(in srgb, var(--nail, #f2b8c6) 38%, #fff)); transition: box-shadow .4s; box-shadow: 0 30px 60px -30px var(--nail, #f2b8c6), var(--shadow); }
-.nails rect { filter: drop-shadow(0 0 5px var(--nail, #f2b8c6)); }
+/* ---------- Оттенки ногтей: фото руки, лак поверх настоящих ногтей ---------- */
+.shades__hand { position: relative; width: 100%; max-width: 520px; margin-inline: auto; padding: 0; overflow: hidden; background: #eff1f4; box-shadow: 0 30px 60px -30px var(--nail, #f2b8c6), var(--shadow); transition: box-shadow .4s; }
+.hand { max-height: none; }
+.nails path { fill: var(--nail, #f2b8c6); fill-opacity: .94; stroke: var(--nail, #f2b8c6); stroke-width: 1.5; stroke-linejoin: round; transition: fill .35s ease, stroke .35s ease; }
+.nail-curve path { pointer-events: none; }
+.nail-gloss path { fill: none; stroke: #fff; stroke-opacity: .7; stroke-width: 11; stroke-linecap: round; }
 .spark { position: absolute; z-index: 2; width: 16px; height: 16px; margin: -8px; pointer-events: none; background: var(--c); clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%); animation: spark .8s ease-out forwards; }
 @keyframes spark { from { transform: scale(0) rotate(0); } 45% { transform: scale(1.5) rotate(90deg); } to { transform: scale(0) rotate(160deg) translateY(-30px); } }
 
@@ -159,3 +162,19 @@ html.has-intro { overflow: hidden; }
   .js .shot.reveal { transform: none; }
 }
 main { overflow-x: clip; }  /* наклонная бегущая строка не расширяет страницу */
+
+/* ---------- Подпись автора сайта в рамке ---------- */
+.made { display: flex; align-items: center; justify-content: center; gap: 14px; width: max-content; max-width: calc(100% - 32px); margin: 22px auto 0; padding: 12px 28px 12px 18px; border: 2px solid transparent; border-radius: 99px; background: linear-gradient(#fff, #fff) padding-box, linear-gradient(120deg, #f27aa2, #e8c878, #8a5fd6, #f27aa2) border-box; background-size: auto, 300% 100%; box-shadow: var(--shadow); font-size: 15px; color: var(--muted); animation: madeRim 7s linear infinite; transition: transform .2s; }
+@keyframes madeRim { to { background-position: 0 0, 300% 0; } }
+.made:hover { transform: translateY(-3px); }
+.made__globe { flex: none; width: 54px; aspect-ratio: 1; }
+.made__text { display: flex; flex-direction: column; align-items: center; line-height: 1.45; text-align: center; }
+.made b { color: var(--plum); letter-spacing: .03em; white-space: nowrap; }
+.made__url { font-size: 13.5px; letter-spacing: .06em; color: var(--rose); text-decoration: underline; text-underline-offset: 3px; }
+[data-emblem] svg { display: block; width: 100%; height: 100%; overflow: visible; }
+[data-emblem] .em-flow { animation: emDash 1.2s linear infinite; }
+[data-emblem] .em-pulse { animation: emPulse 1.8s ease-in-out infinite; }
+@keyframes emDash { to { stroke-dashoffset: -15; } }
+@keyframes emPulse { 50% { opacity: .25; } }
+@media (max-width: 900px) { .made { margin-bottom: 70px; } }  /* не под плавающими кнопками */
+@media (prefers-reduced-motion: reduce) { .made, [data-emblem] svg * { animation: none !important; } }
