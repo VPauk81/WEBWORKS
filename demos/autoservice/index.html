@@ -82,6 +82,8 @@
       rel="stylesheet"
     />
     <link rel="stylesheet" href="css/styles.css?v=3" />
+    <link rel="stylesheet" href="css/fx.css?v=1" />
+    <link rel="preload" as="image" href="img/hero.webp" />
     <script>document.documentElement.classList.add("js");</script>
   </head>
   <body>
@@ -113,6 +115,21 @@
       <symbol id="i-caret"viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" /></symbol>
       <symbol id="i-star"viewBox="0 0 24 24"><path d="m12 3 2.8 5.8 6.2.9-4.5 4.4 1 6.3L12 17.5 6.5 20.4l1-6.3L3 9.7l6.2-.9z" /></symbol>
     </svg>
+
+    <!-- Intro screen and effects layers -->
+    <div class="preloader" aria-hidden="true">
+      <div class="preloader__half preloader__half--top"></div>
+      <div class="preloader__half preloader__half--bottom"></div>
+      <div class="preloader__core">
+        <svg viewBox="0 0 100 100">
+          <circle class="preloader__arc" cx="50" cy="50" r="45.5" transform="rotate(135 50 50)" />
+          <path class="preloader__needle" d="M50 50V18" />
+        </svg>
+        <b>AutoService</b>
+      </div>
+    </div>
+    <div class="progress" aria-hidden="true"></div>
+    <div class="cursor-glow" aria-hidden="true"></div>
 
     <!-- Header -->
     <header class="header" id="top">
@@ -178,6 +195,9 @@
     <main>
       <!-- Hero -->
       <section class="hero">
+        <div class="hero__bg" aria-hidden="true"><img src="img/hero.webp" alt="" fetchpriority="high" /></div>
+        <div class="hero__shade" aria-hidden="true"></div>
+        <canvas class="hero__sparks" aria-hidden="true"></canvas>
         <div class="hero__glow" aria-hidden="true"></div>
         <div class="container hero__inner">
           <div class="hero__content">
@@ -325,6 +345,22 @@
         </div>
       </section>
 
+      <!-- Photo band -->
+      <section class="showcase">
+        <img class="showcase__img" src="img/show.webp" alt="" loading="lazy" />
+        <div class="container">
+          <div class="showcase__text reveal">
+            <p class="kicker" data-i18n="show.kicker">Attention to detail</p>
+            <h2 data-i18n="show.title">Your car deserves <span class="accent">the best</span></h2>
+            <p class="section__sub" data-i18n="show.sub">From a simple oil change to fine-tuned diagnostics, we treat every car as if it were our own.</p>
+            <a class="btn btn--primary" href="#booking">
+              <span data-i18n="hero.cta">Book a service</span>
+              <svg class="ico"><use href="#i-arrow" /></svg>
+            </a>
+          </div>
+        </div>
+      </section>
+
       <!-- Why us -->
       <section class="section section--alt" id="about">
         <div class="container why">
@@ -407,6 +443,39 @@
           </ol>
         </div>
       </section>
+
+      <!-- Gallery -->
+      <section class="section" id="gallery">
+        <div class="container">
+          <div class="section__head reveal">
+            <p class="kicker" data-i18n="gal.kicker">Up close</p>
+            <h2 data-i18n="gal.title">Work you can see</h2>
+          </div>
+          <div class="gallery">
+            <button type="button" class="shot shot--big reveal">
+              <img src="img/oil.webp" alt="" loading="lazy" />
+              <span data-i18n="gal.1">Engine servicing</span>
+            </button>
+            <button type="button" class="shot reveal">
+              <img src="img/brake.webp" alt="" loading="lazy" />
+              <span data-i18n="gal.2">Braking system</span>
+            </button>
+            <button type="button" class="shot reveal">
+              <img src="img/dash.webp" alt="" loading="lazy" />
+              <span data-i18n="gal.3">Electronics and gauges</span>
+            </button>
+            <button type="button" class="shot shot--wide reveal">
+              <img src="img/battery.webp" alt="" loading="lazy" />
+              <span data-i18n="gal.4">Battery and electrics</span>
+            </button>
+          </div>
+        </div>
+      </section>
+      <dialog class="lightbox">
+        <button type="button" data-i18n-attr="aria-label:gal.close" aria-label="Close">×</button>
+        <img alt="" />
+        <p></p>
+      </dialog>
 
       <!-- Prices -->
       <section class="section section--alt" id="prices">
@@ -734,6 +803,10 @@
           <a href="#privacy" id="privacy" data-i18n="legal.privacy">Privacy Policy</a>
           <span>© <span id="year"></span> AutoService</span>
         </div>
+        <details class="credits">
+          <summary data-i18n="credits">Photo credits</summary>
+          <p>Wikimedia Commons, resized: <a href="https://commons.wikimedia.org/wiki/File:Car_mechanic_checking_oil_levels.jpg" target="_blank" rel="noopener">Shixart1985</a> (<a href="https://creativecommons.org/licenses/by/2.0/" target="_blank" rel="noopener">CC BY 2.0</a>), <a href="https://commons.wikimedia.org/wiki/File:Mercedes-AMG_GT_63_%28C192%29_APXGP_Edition_DSC_0692.jpg" target="_blank" rel="noopener">Alexander-93</a> (<a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>), <a href="https://commons.wikimedia.org/wiki/File:Mechanic_Performing_an_Oil_Change.jpg" target="_blank" rel="noopener">JD Gale</a> (<a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener">CC0</a>), <a href="https://commons.wikimedia.org/wiki/File:Disk_brake_dsc03682.jpg" target="_blank" rel="noopener">Wikimedia Commons</a> (<a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener">CC BY-SA 3.0</a>), <a href="https://commons.wikimedia.org/wiki/File:Mechanic_working_on_a_car_battery.jpg" target="_blank" rel="noopener">Kwamitsey</a> (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>), <a href="https://commons.wikimedia.org/wiki/File:Cee%27d_speedometer_and_tachometer.JPG" target="_blank" rel="noopener">Divega</a> (<a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener">CC BY-SA 3.0</a>)</p>
+        </details>
       </div>
     </footer>
 
@@ -748,8 +821,10 @@
 
     <script src="js/config.js?v=2"></script>
     <script src="js/i18n.js?v=3"></script>
+    <script src="js/i18n-fx.js?v=1"></script>
     <script src="js/cars.js?v=2"></script>
     <script src="js/script.js?v=3"></script>
+    <script src="js/fx.js?v=1"></script>
 <script src="../ww-back.js?v=6" defer></script>
 </body>
 </html>
