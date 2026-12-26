@@ -86,10 +86,39 @@
       <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Sora:wght@600;700;800&display=swap" rel="stylesheet" />
     </noscript>
     <link rel="stylesheet" href="css/styles.css?v=3" />
-    <link rel="stylesheet" href="css/fx.css?v=1" />
+    <link rel="stylesheet" href="css/fx.css?v=2" />
     <script>document.documentElement.classList.add("js");</script>
   </head>
   <body>
+    <!-- Заставка загрузки -->
+    <div class="intro" id="intro" aria-hidden="true">
+      <div class="intro__rings"><i></i><i></i><i></i></div>
+      <div class="env">
+        <span class="env__back"></span>
+        <span class="env__letter"><b style="--d:1.4s;--w:11em"></b><b style="--d:1.65s;--w:13em"></b><b style="--d:1.9s;--w:8em"></b></span>
+        <span class="env__front"></span>
+        <span class="env__flap"></span>
+      </div>
+      <svg class="intro__plane" viewBox="0 0 24 24"><path d="M2 3 23 12 2 21l4-9z"/></svg>
+      <div class="intro__name"><span style="--i:0">C</span><span style="--i:1">l</span><span style="--i:2">e</span><span style="--i:3">a</span><span style="--i:4">r</span><span style="--i:5">F</span><span style="--i:6">o</span><span style="--i:7">r</span><span style="--i:8">m</span></div>
+      <p class="intro__tag" data-i18n="hero.eyebrow">Contact forms that get finished</p>
+      <div class="intro__load"><i></i><output>0%</output></div>
+    </div>
+    <script>
+      (function () {
+        var box = document.getElementById("intro"), num = box.querySelector("output"), start = Date.now();
+        var timer = setInterval(function () { num.textContent = Math.min(100, Math.round((Date.now() - start) / 27)) + "%"; }, 40);
+        function open() {
+          if (box.className.indexOf("is-done") > -1) return;
+          clearInterval(timer);
+          num.textContent = "100%";
+          box.className += " is-done";
+          setTimeout(function () { box.remove(); }, 850);
+        }
+        setTimeout(open, 3050);
+        box.addEventListener("click", open); // нетерпеливые могут пропустить
+      })();
+    </script>
     <svg width="0" height="0" style="position: absolute" aria-hidden="true">
       <symbol id="i-check-ring" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" /><path d="m8 12 3 3 5-6" /></symbol>
       <symbol id="i-phone-ui" viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2.5" /><path d="M11 18.5h2" /></symbol>
