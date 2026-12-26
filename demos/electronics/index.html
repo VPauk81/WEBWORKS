@@ -86,10 +86,14 @@
       <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
     </noscript>
     <link rel="stylesheet" href="css/styles.css?v=2" />
-    <link rel="stylesheet" href="css/fx.css?v=2" />
+    <link rel="stylesheet" href="css/fx.css?v=3" />
     <script>document.documentElement.classList.add("js");</script>
   </head>
   <body>
+    <div class="boot" aria-hidden="true">
+      <svg class="boot__traces"></svg>
+      <div class="boot__chip"><b>Volt<em>Forge</em></b><span>0%</span></div>
+    </div>
     <svg width="0" height="0" style="position: absolute" aria-hidden="true">
       <symbol id="i-chip" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2" /><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4" /></symbol>
       <symbol id="i-wifi" viewBox="0 0 24 24"><path d="M2.5 9a14 14 0 0 1 19 0M5.5 12.5a9.5 9.5 0 0 1 13 0M8.6 16a5 5 0 0 1 6.8 0" /><circle cx="12" cy="19.2" r=".8" /></symbol>
@@ -191,7 +195,7 @@
             </div>
             <div class="board-card">
               <div class="board-card__bar"><i></i><i></i><i></i><span>ESP32 · Weather station</span></div>
-              <img class="board-card__photo" src="img/hero-weather.webp" alt="" width="960" height="570" />
+              <img class="board-card__photo" src="img/hero-esp32.webp" alt="" width="960" height="570" />
               <div class="readout">
                 <div><span data-i18n="hero.r1">Temperature</span><b id="heroTemp">23.4 °C</b></div>
                 <div><span data-i18n="hero.r2">Humidity</span><b id="heroHum">48 %</b></div>
@@ -537,7 +541,7 @@
         <a href="#top" data-i18n="ft.top">Back to top ↑</a>
         <details class="credits">
           <summary data-i18n="credits">Photo credits</summary>
-          <p>Resized and cropped: <a href="https://www.flickr.com/photos/7320302@N07/2276285010" target="_blank" rel="noopener">Adam Greig, Flickr</a> (<a href="https://creativecommons.org/licenses/by-sa/2.0/" target="_blank" rel="noopener">CC BY-SA 2.0</a>), Wikimedia Commons: <a href="https://commons.wikimedia.org/wiki/File:Desoldering.jpg" target="_blank" rel="noopener">U.S. Air Force / Jessica Struble</a> (Public domain), <a href="https://commons.wikimedia.org/wiki/File:Robotik_ve_Kodlama.jpg" target="_blank" rel="noopener">Bahadir Ozgen</a> (<a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>), <a href="https://commons.wikimedia.org/wiki/File:Audio_Visualizer.jpg" target="_blank" rel="noopener">Chloe Fan</a> (<a href="https://creativecommons.org/licenses/by-sa/2.0/" target="_blank" rel="noopener">CC BY-SA 2.0</a>), <a href="https://commons.wikimedia.org/wiki/File:Arduino_Nano_V3.0.JPG" target="_blank" rel="noopener">Mauricio V. Genta</a> (<a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener">CC0</a>), <a href="https://commons.wikimedia.org/wiki/File:ESP32-C3_with_Traffic_Light_Module.jpg" target="_blank" rel="noopener">DavesCodeMusings</a> (<a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener">CC0</a>), <a href="https://commons.wikimedia.org/wiki/File:Circuit_Board_(260854457).jpeg" target="_blank" rel="noopener">Tobias Hanf</a> (<a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener">CC BY-SA 3.0</a>), <a href="https://commons.wikimedia.org/wiki/File:RelayArduinoTest.jpg" target="_blank" rel="noopener">1sfoerster</a> (<a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener">CC BY-SA 3.0</a>), <a href="https://commons.wikimedia.org/wiki/File:ESP32-C3_with_Traffic_Light_Module_from_Above.jpg" target="_blank" rel="noopener">DavesCodeMusings</a> (<a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener">CC0</a>), <a href="https://commons.wikimedia.org/wiki/File:MicroSD_card_connected_to_Arduino_nano_with_OLED_display.jpg" target="_blank" rel="noopener">Turbospok</a> (<a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>)</p>
+          <p>Resized and cropped: <a href="https://commons.wikimedia.org/w/index.php?curid=156372840" target="_blank" rel="noopener">King of Pwnt</a> (<a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener">CC0</a>), Wikimedia Commons: <a href="https://commons.wikimedia.org/wiki/File:Desoldering.jpg" target="_blank" rel="noopener">U.S. Air Force / Jessica Struble</a> (Public domain), <a href="https://commons.wikimedia.org/wiki/File:Robotik_ve_Kodlama.jpg" target="_blank" rel="noopener">Bahadir Ozgen</a> (<a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>), <a href="https://commons.wikimedia.org/wiki/File:Audio_Visualizer.jpg" target="_blank" rel="noopener">Chloe Fan</a> (<a href="https://creativecommons.org/licenses/by-sa/2.0/" target="_blank" rel="noopener">CC BY-SA 2.0</a>), <a href="https://commons.wikimedia.org/wiki/File:Arduino_Nano_V3.0.JPG" target="_blank" rel="noopener">Mauricio V. Genta</a> (<a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener">CC0</a>), <a href="https://commons.wikimedia.org/wiki/File:ESP32-C3_with_Traffic_Light_Module.jpg" target="_blank" rel="noopener">DavesCodeMusings</a> (<a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener">CC0</a>), <a href="https://commons.wikimedia.org/wiki/File:Circuit_Board_(260854457).jpeg" target="_blank" rel="noopener">Tobias Hanf</a> (<a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener">CC BY-SA 3.0</a>), <a href="https://commons.wikimedia.org/wiki/File:RelayArduinoTest.jpg" target="_blank" rel="noopener">1sfoerster</a> (<a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener">CC BY-SA 3.0</a>), <a href="https://commons.wikimedia.org/wiki/File:ESP32-C3_with_Traffic_Light_Module_from_Above.jpg" target="_blank" rel="noopener">DavesCodeMusings</a> (<a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener">CC0</a>), <a href="https://commons.wikimedia.org/wiki/File:MicroSD_card_connected_to_Arduino_nano_with_OLED_display.jpg" target="_blank" rel="noopener">Turbospok</a> (<a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>)</p>
         </details>
       </div>
       <div class="container">
@@ -557,7 +561,7 @@
     <script src="js/i18n.js?v=4"></script>
     <script src="js/i18n-fx.js?v=1"></script>
     <script src="js/script.js?v=3"></script>
-    <script src="js/fx.js?v=1"></script>
+    <script src="js/fx.js?v=2"></script>
     <script src="js/emblem.js?v=1"></script>
 <script src="../ww-back.js?v=6" defer></script>
 </body>

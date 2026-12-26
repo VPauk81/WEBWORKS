@@ -17,6 +17,52 @@
     return { ctx, w, h };
   };
 
+  /* ---------- Загрузка страницы ---------- */
+  const boot = $(".boot");
+  if (boot && calm) boot.remove();
+  else if (boot) {
+    const svg = boot.querySelector("svg");
+    const W = innerWidth;
+    const H = innerHeight;
+    svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+    const add = (tag, attrs, delay) => {
+      const el = document.createElementNS("http://www.w3.org/2000/svg", tag);
+      Object.entries(attrs).forEach(([k, v]) => el.setAttribute(k, v));
+      el.style.setProperty("--d", `${delay}s`);
+      svg.appendChild(el);
+    };
+    // по пять дорожек с каждой стороны чипа
+    [[1, 0], [-1, 0], [0, 1], [0, -1]].forEach(([dx, dy], side) => {
+      for (let i = -2; i <= 2; i++) {
+        const off = i * 30;
+        const reach = dx ? W / 2 : H / 2;
+        const bend = i * Math.min(46, (dx ? H : W) / 14);
+        const p = (along, across) => `${W / 2 + dx * along + Math.abs(dy) * across} ${H / 2 + dy * along + Math.abs(dx) * across}`;
+        const k = Math.abs(bend);
+        const color = (i + side) % 2 ? "#3fe0ff" : "#b6f23a";
+        const delay = Math.abs(i) * 0.12 + side * 0.07;
+        add("path", { d: `M${p(reach + 20, off + bend)} L${p(150 + k, off + bend)} L${p(150, off)} L${p(96, off)}`, stroke: color, pathLength: 1 }, delay);
+        const [cx, cy] = p(96, off).split(" ");
+        add("circle", { cx, cy, r: 5, fill: color }, delay);
+      }
+    });
+    const num = boot.querySelector("span");
+    const start = performance.now();
+    const count = (now) => {
+      const done = Math.min((now - start) / 1600, 1);
+      num.textContent = `${Math.round(done * 100)}%`;
+      if (done < 1) requestAnimationFrame(count);
+    };
+    requestAnimationFrame(count);
+    const open = () => {
+      if (boot.classList.contains("is-done")) return;
+      boot.classList.add("is-done");
+      setTimeout(() => boot.remove(), 900);
+    };
+    setTimeout(open, 2000);
+    boot.addEventListener("pointerdown", open); // нетерпеливые могут пропустить
+  }
+
   /* ---------- Фон: дорожки платы, по которым бежит ток ---------- */
   const bg = document.createElement("canvas");
   bg.className = "pcb-bg";

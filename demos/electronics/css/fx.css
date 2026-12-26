@@ -145,3 +145,35 @@ body { background: transparent; }
 }
 .kit__flag { z-index: 2; }
 .board-card__photo { width: 100%; height: auto; aspect-ratio: 32 / 19; object-fit: cover; padding: 14px 14px 4px; border-radius: 26px 26px 16px 16px; }
+
+/* ---------- Загрузка: дорожки сходятся в чип, чип «включается», сайт раскрывается из него ---------- */
+@property --hole { syntax: "<length-percentage>"; inherits: false; initial-value: 0%; }
+.boot { display: none; }
+.js .boot { position: fixed; inset: 0; z-index: 200; display: grid; place-items: center; overflow: hidden; background: radial-gradient(circle at 50% 50%, #0d2142, #030712 70%); animation: bootFailsafe 0s linear 6s forwards; }
+.boot__traces { position: absolute; inset: 0; width: 100%; height: 100%; }
+.boot__traces path { fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 1; animation: draw 0.9s cubic-bezier(0.6, 0, 0.3, 1) var(--d) forwards; }
+.boot__traces circle { opacity: 0; animation: pin 0.2s linear calc(var(--d) + 0.85s) forwards; }
+@keyframes draw { to { stroke-dashoffset: 0; } }
+@keyframes pin { to { opacity: 1; } }
+.boot__chip { position: relative; display: grid; place-content: center; justify-items: center; width: 190px; height: 190px; border: 2px solid #3fe0ff; border-radius: 26px; background: linear-gradient(150deg, #17263f, #070d1a); box-shadow: 0 0 40px -6px rgba(63, 224, 255, 0.7), inset 0 0 30px rgba(63, 224, 255, 0.15); font-family: var(--font-display); color: #fff; animation: chipOn 0.5s ease-out 1.65s forwards; }
+.boot__chip::before { content: ""; position: absolute; top: 14px; left: 14px; width: 10px; height: 10px; border-radius: 50%; background: #b6f23a; box-shadow: 0 0 12px #b6f23a; }
+.boot__chip b { font-size: 30px; letter-spacing: 0.04em; }
+.boot__chip b em { font-style: normal; color: #b6f23a; }
+.boot__chip span { margin-top: 6px; font-size: 22px; color: #3fe0ff; font-variant-numeric: tabular-nums; }
+@keyframes chipOn { 40% { transform: scale(1.12); box-shadow: 0 0 120px 30px rgba(182, 242, 58, 0.85); border-color: #fff; } 100% { transform: scale(1); box-shadow: 0 0 60px 0 rgba(182, 242, 58, 0.6); border-color: #b6f23a; } }
+.boot.is-done { pointer-events: none; -webkit-mask-image: radial-gradient(circle at center, transparent var(--hole), #000 calc(var(--hole) + 3px)); mask-image: radial-gradient(circle at center, transparent var(--hole), #000 calc(var(--hole) + 3px)); transition: --hole 0.8s cubic-bezier(0.7, 0, 0.3, 1), opacity 0.3s ease 0.55s; --hole: 110%; opacity: 0; }
+.boot.is-done > * { opacity: 0; transform: scale(2.4); transition: opacity 0.35s ease, transform 0.6s ease; }
+@keyframes bootFailsafe { to { visibility: hidden; } }
+/* первый экран собирается по частям после загрузки */
+.js .hero__content > * { animation: rise 0.8s cubic-bezier(0.22, 1, 0.36, 1) both; animation-delay: 1.95s; }
+.js .hero__content > :nth-child(2) { animation-delay: 2.05s; }
+.js .hero__content > :nth-child(3) { animation-delay: 2.15s; }
+.js .hero__content > :nth-child(4) { animation-delay: 2.25s; }
+.js .hero__content > :nth-child(5) { animation-delay: 2.35s; }
+.js .hero__visual { animation: assemble 1s cubic-bezier(0.22, 1, 0.36, 1) 2.05s both; }
+@keyframes rise { from { opacity: 0; translate: 0 34px; filter: blur(8px); } }
+@keyframes assemble { from { opacity: 0; transform: translateX(70px) scale(0.85); filter: blur(12px); } }
+@media (prefers-reduced-motion: reduce) {
+  .js .boot { display: none; }
+  .js .hero__content > *, .js .hero__visual { animation: none; }
+}
