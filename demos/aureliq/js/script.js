@@ -578,11 +578,14 @@
   /* ---------- объявление над шапкой ---------- */
   function renderTopbar() {
     $("#barFree").textContent = t("bar.free");
-    const h = S.holiday, show = !!h && Date.now() < new Date(h.ship + "T00:00").getTime();
-    $("#barNote").hidden = !show;
-    if (!show) return;
-    const day = iso => new Intl.DateTimeFormat(cur().locale, { day: "numeric", month: "long" }).format(new Date(iso + "T12:00"));
-    $("#barNote").textContent = t("bar.holiday", { from: day(h.from), ship: day(h.ship) });
+    const h = S.holiday;
+    $("#barNote").hidden = !h;
+    if (!h) return;
+    const noon = d => Date.UTC(d.getFullYear(), d.getMonth(), d.getDate(), 12);     // по местной дате посетителя, без сдвигов часовых поясов
+    const today = noon(new Date()), start = new Date(h.anchor + "T12:00:00Z").getTime();
+    const base = start + Math.floor(Math.round((today - start) / 864e5) / h.step) * h.step * 864e5;
+    const day = ms => new Intl.DateTimeFormat(cur().locale, { day: "numeric", month: "long", timeZone: "UTC" }).format(new Date(ms));
+    $("#barNote").textContent = t("bar.holiday", { from: day(base - h.before * 864e5), ship: day(base + h.after * 864e5) });
   }
 
   const extras = window.initExtras({ $, $$, t, esc, store, toast, show, modal, live, acc,
