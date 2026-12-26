@@ -9,14 +9,14 @@
     it: ["Cura dei dettagli", 'La tua auto merita <span class="accent">il meglio</span>', "Dal semplice cambio olio alla diagnosi più fine: trattiamo ogni auto come fosse la nostra.", "Da vicino", "Un lavoro che si vede", "Manutenzione motore", "Impianto frenante", "Elettronica e strumenti", "Batteria ed elettrico", "Chiudi", "Crediti fotografici"],
     es: ["Atención al detalle", 'Tu coche merece <span class="accent">lo mejor</span>', "Desde un cambio de aceite hasta el diagnóstico más fino: tratamos cada coche como si fuera nuestro.", "De cerca", "Un trabajo que se ve", "Mantenimiento del motor", "Sistema de frenos", "Electrónica e instrumentos", "Batería y electricidad", "Cerrar", "Créditos de las fotos"],
   };
-  const offerKeys = ["offer.over", "offer.title", "offer.lead", "offer.btn", "offer.made"];
+  const offerKeys = ["offer.made"];
   const offer = {
-    ru: ["Это демонстрация моей работы", 'Нравится <span class="accent">такой сайт?</span>', "Бренд, цены и запись здесь демонстрационные. Если вам понравилась моя работа, перейдите на мой сайт: там мои контакты и можно оставить заявку.", "Перейти на мой сайт", "Сайт создан"],
-    pl: ["To przykład mojej pracy", 'Podoba Ci się <span class="accent">taka strona?</span>', "Marka, ceny i rezerwacje są tu przykładowe. Jeśli podoba Ci się moja praca, wejdź na moją stronę: znajdziesz tam mój kontakt i możesz zostawić zgłoszenie.", "Przejdź na moją stronę", "Strona stworzona przez"],
-    de: ["Ein Beispiel meiner Arbeit", 'Gefällt Ihnen <span class="accent">diese Website?</span>', "Marke, Preise und Buchungen dienen hier nur der Demonstration. Wenn Ihnen meine Arbeit gefällt, besuchen Sie meine Website: Dort finden Sie meine Kontaktdaten und können eine Anfrage senden.", "Zu meiner Website", "Website erstellt von"],
-    fr: ["Un exemple de mon travail", 'Ce site <span class="accent">vous plaît ?</span>', "La marque, les prix et les réservations sont ici fictifs. Si mon travail vous plaît, visitez mon site : vous y trouverez mes coordonnées et pourrez envoyer une demande.", "Visiter mon site", "Site créé par"],
-    it: ["Un esempio del mio lavoro", 'Ti piace <span class="accent">questo sito?</span>', "Marchio, prezzi e prenotazioni qui sono solo dimostrativi. Se ti piace il mio lavoro, visita il mio sito: troverai i miei contatti e potrai inviare una richiesta.", "Vai al mio sito", "Sito realizzato da"],
-    es: ["Una muestra de mi trabajo", '¿Te gusta <span class="accent">esta web?</span>', "La marca, los precios y las reservas son solo de demostración. Si te gusta mi trabajo, visita mi web: allí encontrarás mis datos de contacto y podrás enviar una solicitud.", "Visitar mi web", "Web creada por"],
+    ru: ["Сайт создан"],
+    pl: ["Strona stworzona przez"],
+    de: ["Website erstellt von"],
+    fr: ["Site créé par"],
+    it: ["Sito realizzato da"],
+    es: ["Web creada por"],
   };
   Object.entries(offer).forEach(([lang, list]) => {
     offerKeys.forEach((key, i) => ((window.I18N[lang] ||= {})[key] = list[i]));
