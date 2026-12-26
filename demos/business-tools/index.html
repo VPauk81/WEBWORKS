@@ -86,6 +86,7 @@
       <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Sora:wght@600;700;800&display=swap" rel="stylesheet" />
     </noscript>
     <link rel="stylesheet" href="css/styles.css?v=3" />
+    <link rel="stylesheet" href="css/fx.css?v=1" />
     <script>document.documentElement.classList.add("js");</script>
   </head>
   <body>
@@ -107,6 +108,19 @@
       <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" /></symbol>
       <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 3 2.8 5.8 6.2.9-4.5 4.4 1 6.3L12 17.5 6.5 20.4l1-6.3L3 9.7l6.2-.9z" /></symbol>
     </svg>
+
+    <div class="preloader" aria-hidden="true">
+      <div class="pre__strips"><i style="--s:0"></i><i style="--s:1"></i><i style="--s:2"></i><i style="--s:3"></i><i style="--s:4"></i><i style="--s:5"></i><i style="--s:6"></i><i style="--s:7"></i></div>
+      <div class="pre__core">
+        <div class="pre__stage"><div class="box"><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+        <div class="pre__name"><span style="--n:0">O</span><span style="--n:1">r</span><span style="--n:2">d</span><span style="--n:3">e</span><span style="--n:4">r</span><span style="--n:5" class="hi">F</span><span style="--n:6" class="hi">l</span><span style="--n:7" class="hi">o</span><span style="--n:8" class="hi">w</span></div>
+        <ul class="pre__steps"><li data-i18n="pre.1">Form</li><li data-i18n="pre.2">Sheet</li><li data-i18n="pre.3">E-mail</li></ul>
+        <div class="pre__bar"><span class="pre__fill"></span></div>
+        <div class="pre__num">0%</div>
+      </div>
+    </div>
+    <div class="progress" aria-hidden="true"></div>
+    <div class="cursor-glow" aria-hidden="true"></div>
 
     <header class="header" id="top">
       <div class="container header__inner">
@@ -159,6 +173,8 @@
       <!-- Hero -->
       <section class="hero">
         <div class="hero__glow" aria-hidden="true"></div>
+        <div class="hero__floor" aria-hidden="true"></div>
+        <canvas class="hero__net" aria-hidden="true"></canvas>
         <div class="container hero__inner">
           <div class="hero__content">
             <p class="eyebrow"><span class="dot"></span><span data-i18n="hero.eyebrow">Order management for small businesses</span></p>
@@ -239,6 +255,24 @@
               <p data-i18n="t4.text">Move an order from New to Shipped with one click and keep a full history of every change.</p>
             </article>
           </div>
+        </div>
+      </section>
+
+      <!-- Order journey -->
+      <section class="section journey" id="journey">
+        <div class="container">
+          <header class="section__head reveal">
+            <p class="kicker" data-i18n="jr.kicker">The journey of an order</p>
+            <h2 class="section__title" data-i18n="jr.title">From click to doorstep — <span class="accent">on its own</span></h2>
+            <p class="section__lead" data-i18n="jr.sub">Scroll down and watch an order pass every stage.</p>
+          </header>
+          <ol class="track">
+            <li class="track__line" aria-hidden="true"><b></b><i class="track__parcel"></i></li>
+            <li class="station"><span class="station__ico"><svg class="ico"><use href="#i-form" /></svg></span><h3 data-i18n="jr.1">Order placed</h3><p data-i18n="jr.1s">The customer fills in a short form</p></li>
+            <li class="station"><span class="station__ico"><svg class="ico"><use href="#i-sheet" /></svg></span><h3 data-i18n="jr.2">Row in the sheet</h3><p data-i18n="jr.2s">Google Sheets updates by itself</p></li>
+            <li class="station"><span class="station__ico"><svg class="ico"><use href="#i-mail" /></svg></span><h3 data-i18n="jr.3">E-mail to the customer</h3><p data-i18n="jr.3s">The confirmation leaves at once</p></li>
+            <li class="station"><span class="station__ico"><svg class="ico"><use href="#i-check" /></svg></span><h3 data-i18n="jr.4">Delivered</h3><p data-i18n="jr.4s">The customer knows every step</p></li>
+          </ol>
         </div>
       </section>
 
@@ -358,6 +392,39 @@
         </div>
       </section>
 
+      <!-- Photo band -->
+      <section class="showcase">
+        <img src="img/desk.webp" alt="" loading="lazy" width="1600" height="1068" />
+        <div class="container">
+          <p class="kicker reveal" data-i18n="show.kicker">For small businesses</p>
+          <h2 class="section__title reveal" data-i18n="show.title">You do your craft — <span class="accent">orders run themselves</span></h2>
+          <p class="showcase__sub reveal" data-i18n="show.sub">No paper notes, no lost messages, no copying into a table at night.</p>
+          <ul class="counts reveal">
+            <li><b data-count="8">8</b><span data-i18n="stat.1">e-mail statuses</span></li>
+            <li><b data-count="7">7</b><span data-i18n="stat.2">site languages</span></li>
+            <li><b data-count="4">4</b><span data-i18n="stat.3">tools working together</span></li>
+            <li><b data-count="3">3</b><span data-i18n="stat.4">steps to launch</span></li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- Gallery -->
+      <section class="section" id="for">
+        <div class="container">
+          <header class="section__head reveal">
+            <p class="kicker" data-i18n="gal.kicker">Who it is for</p>
+            <h2 class="section__title" data-i18n="gal.title">One system — any business</h2>
+          </header>
+          <div class="gallery">
+            <button type="button" class="shot reveal shot--big"><img src="img/parcels.webp" alt="" loading="lazy" width="1100" height="733" /><span data-i18n="gal.1">Online shop</span></button>
+            <button type="button" class="shot reveal"><img src="img/bakery.webp" alt="" loading="lazy" width="900" height="600" /><span data-i18n="gal.2">Bakery</span></button>
+            <button type="button" class="shot reveal"><img src="img/candles.webp" alt="" loading="lazy" width="900" height="675" /><span data-i18n="gal.3">Candle workshop</span></button>
+            <button type="button" class="shot reveal shot--wide"><img src="img/flowers.webp" alt="" loading="lazy" width="900" height="675" /><span data-i18n="gal.4">Flower shop</span></button>
+          </div>
+        </div>
+        <dialog class="lightbox"><img alt="" /><button type="button" data-i18n-attr="aria-label:gal.close" aria-label="Close">×</button></dialog>
+      </section>
+
       <!-- Pricing -->
       <section class="section section--tint" id="pricing">
         <div class="container">
@@ -469,13 +536,29 @@
         <span data-i18n="ft.demo">Example website — no real orders or e-mails are sent.</span>
         <a href="#top" data-i18n="ft.top">Back to top ↑</a>
       </div>
+      <div class="container">
+        <details class="footer__legal">
+          <summary data-i18n="credits">Photo credits</summary>
+          <p>Wikimedia Commons, cropped and resized: <a href="https://commons.wikimedia.org/wiki/File:Attackfoto_-_In_the_photostudio_(10246934063).jpg" target="_blank" rel="noopener">Susanne Nilsson</a> (<a href="https://creativecommons.org/licenses/by-sa/2.0" target="_blank" rel="noopener">CC BY-SA 2.0</a>), <a href="https://commons.wikimedia.org/wiki/File:Local_bakery_bread.jpg" target="_blank" rel="noopener">Abdellah zou</a> (<a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener">CC BY-SA 4.0</a>), <a href="https://commons.wikimedia.org/wiki/File:Candlemaking,_candle_molds,_poured_candles.JPG" target="_blank" rel="noopener">WillieWax</a> (<a href="https://creativecommons.org/licenses/by-sa/3.0" target="_blank" rel="noopener">CC BY-SA 3.0</a>), <a href="https://commons.wikimedia.org/wiki/File:Any_Rose,_Yerevan_(1).jpg" target="_blank" rel="noopener">Armineaghayan</a> (<a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener">CC BY-SA 4.0</a>), <a href="https://commons.wikimedia.org/wiki/File:A_person_holds_a_white_cup_of_coffee.jpg" target="_blank" rel="noopener">Shixart1985</a> (<a href="https://creativecommons.org/licenses/by/2.0" target="_blank" rel="noopener">CC BY 2.0</a>)</p>
+        </details>
+        <a class="made" href="https://webworks-studio.com/" target="_blank" rel="noopener">
+          <span class="made__globe" data-emblem></span>
+          <span class="made__text">
+            <span><span data-i18n="made">Website by</span> <b>WebWorks Studio</b></span>
+            <span class="made__url">webworks-studio.com</span>
+          </span>
+        </a>
+      </div>
     </footer>
 
     <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
     <script src="js/config.js?v=1"></script>
     <script src="js/i18n.js?v=5"></script>
+    <script src="js/i18n-fx.js?v=1"></script>
     <script src="js/script.js?v=2"></script>
+    <script src="js/fx.js?v=1"></script>
+    <script src="js/emblem.js?v=1"></script>
 <script src="../ww-back.js?v=6" defer></script>
 </body>
 </html>
