@@ -1,0 +1,15 @@
+// Переводы новых блоков (английский — прямо в index.html).
+(() => {
+  const keys = ["show.kicker", "show.title", "show.sub", "stat.1", "stat.2", "stat.3", "stat.4", "gal.kicker", "gal.title", "gal.1", "gal.2", "gal.3", "gal.4", "gal.close", "credits", "made"];
+  const texts = {
+    ru: ["Мастерская мужского стиля", 'Место, где рождается <span class="accent">ваш образ</span>', "Тёплый свет, острые лезвия и мастера, которые никуда не торопятся.", "лет в профессии", "рейтинг клиентов", "отзывов", "мастера в салоне", "Наша работа", "Детали решают всё", "Точная стрижка", "Переходы машинкой", "Инструменты мастера", "Атмосфера салона", "Закрыть", "Авторы фотографий", "Сайт создан"],
+    pl: ["Warsztat męskiego stylu", 'Miejsce, gdzie powstaje <span class="accent">Twój styl</span>', "Ciepłe światło, ostre brzytwy i mistrzowie, którzy się nie spieszą.", "lat w zawodzie", "ocena klientów", "opinii", "fryzjerów w salonie", "Nasza praca", "Liczą się detale", "Precyzyjne cięcie", "Cieniowanie maszynką", "Narzędzia mistrza", "Klimat salonu", "Zamknij", "Autorzy zdjęć", "Strona stworzona przez"],
+    de: ["Werkstatt für Männerstil", 'Der Ort, an dem <span class="accent">Ihr Look</span> entsteht', "Warmes Licht, scharfe Klingen und Barbiere, die sich Zeit nehmen.", "Jahre Erfahrung", "Kundenbewertung", "Bewertungen", "Barbiere im Salon", "Unsere Arbeit", "Auf die Details kommt es an", "Präziser Schnitt", "Übergänge mit der Maschine", "Werkzeug des Meisters", "Die Atmosphäre", "Schließen", "Bildnachweis", "Website erstellt von"],
+    fr: ["L'atelier du style masculin", 'Là où naît <span class="accent">votre style</span>', "Une lumière chaude, des lames affûtées et des barbiers qui prennent leur temps.", "ans de métier", "note des clients", "avis", "barbiers au salon", "Notre travail", "Tout est dans le détail", "Coupe précise", "Dégradé à la tondeuse", "Les outils du maître", "L'ambiance du salon", "Fermer", "Crédits photo", "Site créé par"],
+    it: ["L'officina dello stile maschile", 'Dove nasce <span class="accent">il tuo stile</span>', "Luce calda, lame affilate e barbieri che si prendono il loro tempo.", "anni di mestiere", "voto dei clienti", "recensioni", "barbieri in salone", "Il nostro lavoro", "I dettagli fanno la differenza", "Taglio di precisione", "Sfumature a macchinetta", "Gli attrezzi del maestro", "L'atmosfera del salone", "Chiudi", "Crediti fotografici", "Sito realizzato da"],
+    es: ["El taller del estilo masculino", 'Donde nace <span class="accent">tu estilo</span>', "Luz cálida, navajas afiladas y barberos que no tienen prisa.", "años de oficio", "nota de los clientes", "reseñas", "barberos en el salón", "Nuestro trabajo", "Los detalles lo son todo", "Corte de precisión", "Degradado a máquina", "Las herramientas del maestro", "El ambiente del salón", "Cerrar", "Créditos de las fotos", "Web creada por"],
+  };
+  Object.entries(texts).forEach(([lang, list]) => {
+    keys.forEach((key, i) => ((window.I18N[lang] ||= {})[key] = list[i]));
+  });
+})();
