@@ -144,3 +144,4 @@ body { background: transparent; }
   .board-card::after, .float-card, .kit--hot, .step__n, .board-card .pcb__chip, .pcb__current path, [data-emblem] svg *, .shot::after { animation: none !important; }
 }
 .kit__flag { z-index: 2; }
+.board-card__photo { width: 100%; height: auto; aspect-ratio: 32 / 19; object-fit: cover; padding: 14px 14px 4px; border-radius: 26px 26px 16px 16px; }

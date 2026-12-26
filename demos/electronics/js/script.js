@@ -173,7 +173,7 @@
       const hv = Math.round(48 + Math.cos(step / 3) * 2);
       temp.textContent = `${tv} °C`;
       hum.textContent = `${hv} %`;
-      oled.textContent = `${tv}°C`;
+      if (oled) oled.textContent = `${tv}°C`;
     }, 2200);
   }
 
