@@ -1,0 +1,85 @@
+/* ==========================================================
+   ClearForm — эффекты: свечение, узоры, путь сообщения, подпись
+   ========================================================== */
+.progress { position: fixed; top: 0; left: 0; right: 0; z-index: 90; height: 4px; background: linear-gradient(90deg, var(--coral), var(--amber), var(--green-2)); transform-origin: left; transform: scaleX(0); pointer-events: none; }
+
+/* первый экран: та же композиция, живой фон */
+.hero__sky { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.hero__glow { animation: glow 9s ease-in-out infinite alternate; }
+@keyframes glow { to { filter: hue-rotate(28deg) brightness(1.25); transform: scale(1.08); } }
+.hero__title em { background-image: linear-gradient(90deg, var(--coral-2), #ffd27a, var(--green-2), var(--coral-2)); background-size: 300% 100%; animation: shine 6s linear infinite; }
+@keyframes shine { to { background-position: -300% 0; } }
+.float-card { animation: bob 5s ease-in-out infinite; }
+.float-card--b { animation-delay: -2.5s; }
+@keyframes bob { 50% { translate: 0 -12px; } }
+.panel { transition: transform .25s ease-out; box-shadow: 0 40px 80px -30px rgba(0, 0, 0, .6), 0 0 60px -14px rgba(47, 208, 164, .55); }
+.dot { animation: ping 1.8s ease-out infinite; }
+@keyframes ping { 50% { box-shadow: 0 0 0 9px rgba(47, 208, 164, .06); } }
+.btn--primary { position: relative; overflow: hidden; }
+.btn--primary::after { content: ""; position: absolute; top: 0; bottom: 0; width: 40%; left: -60%; background: linear-gradient(100deg, transparent, rgba(255, 255, 255, .45), transparent); transform: skewX(-20deg); animation: sweep 3.6s ease-in-out infinite; }
+@keyframes sweep { 60%, 100% { left: 130%; } }
+
+/* светлые разделы: мягкие цветные пятна и точечный узор */
+.section:not(.section--dark) { position: relative; background-image: radial-gradient(520px 420px at 0% 0%, rgba(47, 208, 164, .17), transparent 70%), radial-gradient(520px 420px at 100% 100%, rgba(255, 107, 74, .14), transparent 70%), radial-gradient(rgba(18, 98, 80, .13) 1.3px, transparent 1.6px); background-size: auto, auto, 26px 26px; }
+.section__head .kicker { display: inline-block; padding: 5px 14px; border-radius: 999px; background: var(--coral-soft); color: #c4411f; }
+.section--dark .section__head .kicker { background: rgba(47, 208, 164, .16); color: var(--green-2); }
+.section__title::after { content: ""; display: block; width: 76px; height: 5px; margin-top: 14px; border-radius: 5px; background: linear-gradient(90deg, var(--coral), var(--green-2)); }
+.section--dark { position: relative; background-image: radial-gradient(60% 40% at 90% 0%, rgba(18, 163, 127, .35), transparent 70%), radial-gradient(50% 40% at 0% 100%, rgba(255, 107, 74, .22), transparent 70%), linear-gradient(rgba(255, 255, 255, .045) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, .045) 1px, transparent 1px); background-size: auto, auto, 44px 44px, 44px 44px; }
+.order, .board { box-shadow: 0 30px 70px -30px rgba(0, 0, 0, .7), 0 0 50px -18px rgba(47, 208, 164, .5); }
+
+/* карточки: цветная кромка и блик под курсором */
+.card, .step, .quote { position: relative; border-top: 4px solid var(--green); }
+.card:nth-child(even), .step:nth-child(even), .quote:nth-child(even) { border-top-color: var(--coral); }
+.js .tilt.reveal.is-in { transition: transform .18s ease-out, box-shadow .2s; }
+.tilt:hover { box-shadow: 0 30px 50px -26px rgba(12, 60, 50, .55); }
+.tilt::before { content: ""; position: absolute; inset: 0; border-radius: inherit; background: radial-gradient(240px circle at var(--mx, 50%) var(--my, 50%), rgba(47, 208, 164, .2), transparent 70%); opacity: 0; transition: opacity .25s; pointer-events: none; }
+.tilt:hover::before { opacity: 1; }
+.card__ico { background: linear-gradient(135deg, var(--green), var(--green-2)); color: #fff; box-shadow: 0 12px 22px -10px rgba(18, 163, 127, .8); }
+.card:nth-child(even) .card__ico { background: linear-gradient(135deg, var(--coral), var(--coral-2)); box-shadow: 0 12px 22px -10px rgba(255, 107, 74, .8); }
+.plan--hot { border-color: transparent; background: linear-gradient(var(--card), var(--card)) padding-box, linear-gradient(120deg, var(--coral), var(--amber), var(--green-2), var(--coral)) border-box; background-size: auto, 300% 100%; border-width: 3px; animation: rim 5s linear infinite; }
+@keyframes rim { to { background-position: 0 0, -300% 0; } }
+
+/* путь сообщения */
+.journey { position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px 90px; align-items: center; }
+.journey > svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.journey__line { fill: none; stroke-width: 2.5; stroke-dasharray: 7 8; opacity: .75; animation: dash 1s linear infinite; }
+.journey__dot { filter: drop-shadow(0 0 8px currentColor); }
+@keyframes dash { to { stroke-dashoffset: -15; } }
+.journey__col { display: grid; gap: 22px; }
+.node { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 6px; padding: 22px 18px; border: 1px solid rgba(255, 255, 255, .2); border-radius: 20px; background: #143d37; color: #fff; overflow-wrap: anywhere; }
+.node b { font-family: var(--font-display); font-size: 17px; line-height: 1.3; }
+.node small { font-size: 14.5px; color: rgba(255, 255, 255, .76); line-height: 1.45; }
+.node__ico { display: grid; place-items: center; width: 54px; height: 54px; margin-bottom: 6px; border-radius: 16px; background: linear-gradient(135deg, var(--coral-2), var(--coral)); font-size: 25px; }
+.node--hub { padding: 34px 18px; box-shadow: 0 0 60px -12px rgba(47, 208, 164, .8); border-color: var(--green-2); }
+.node--hub .node__ico { width: 76px; height: 76px; border-radius: 50%; font-size: 36px; background: linear-gradient(135deg, var(--green), var(--green-2)); animation: ping 1.8s ease-out infinite; }
+.node--target .node__ico { background: linear-gradient(135deg, var(--green), var(--green-2)); }
+.journey__col .node { padding: 18px 16px; }
+
+/* самолётик и салют после отправки */
+.flyer { position: fixed; left: 0; top: 0; z-index: 100; width: 44px; height: 44px; margin: -22px 0 0 -22px; pointer-events: none; filter: drop-shadow(0 8px 14px rgba(255, 107, 74, .8)); }
+.flyer svg { width: 100%; height: 100%; fill: var(--coral); stroke: #fff; stroke-width: 1; }
+.confetti { position: fixed; z-index: 100; width: 9px; height: 13px; border-radius: 2px; pointer-events: none; }
+
+/* подвал и подпись WebWorks Studio в рамке */
+.footer { border-top: 1px solid var(--line); background: #fff; }
+[data-emblem] svg { display: block; width: 100%; height: 100%; overflow: visible; }
+[data-emblem] .em-flow { animation: dash 1.2s linear infinite; }
+[data-emblem] .em-pulse { animation: pulse 1.8s ease-in-out infinite; }
+@keyframes pulse { 50% { opacity: .25; } }
+.made { display: flex; align-items: center; justify-content: center; gap: 14px; width: max-content; max-width: 100%; margin: 22px auto 0; padding: 12px 28px 12px 18px; border: 2px solid transparent; border-radius: 99px; background: linear-gradient(var(--ink-d), var(--ink-d)) padding-box, linear-gradient(120deg, var(--coral), var(--amber), var(--green-2), var(--coral)) border-box; background-size: auto, 300% 100%; animation: rim 6s linear infinite; font-size: 15px; color: rgba(255, 255, 255, .8); box-shadow: 0 0 34px -10px rgba(47, 208, 164, .9); transition: transform .3s; }
+.made:hover { transform: translateY(-3px); }
+.made__globe { flex: none; width: 52px; aspect-ratio: 1; }
+.made__text { display: flex; flex-direction: column; align-items: center; line-height: 1.5; text-align: center; }
+.made b { color: #fff; letter-spacing: .04em; white-space: nowrap; }
+.made__url { font-size: 13.5px; letter-spacing: .08em; color: var(--green-2); text-decoration: underline; text-underline-offset: 3px; }
+
+@media (max-width: 900px) {
+  .journey { grid-template-columns: minmax(0, 1fr); gap: 40px; max-width: 460px; margin-inline: auto; }
+  .journey__col { gap: 40px; }
+}
+@media (max-width: 560px) {
+  .made { margin-bottom: 64px; gap: 10px; padding: 10px 20px 10px 12px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero__glow, .hero__title em, .float-card, .dot, .btn--primary::after, .plan--hot, .made, .journey__line, .node--hub .node__ico, [data-emblem] svg * { animation: none !important; }
+}

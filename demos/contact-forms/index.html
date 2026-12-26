@@ -86,6 +86,7 @@
       <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Sora:wght@600;700;800&display=swap" rel="stylesheet" />
     </noscript>
     <link rel="stylesheet" href="css/styles.css?v=3" />
+    <link rel="stylesheet" href="css/fx.css?v=1" />
     <script>document.documentElement.classList.add("js");</script>
   </head>
   <body>
@@ -356,6 +357,27 @@
         </div>
       </section>
 
+      <!-- Путь сообщения -->
+      <section class="section section--dark" id="journey">
+        <div class="container">
+          <header class="section__head section__head--light reveal">
+            <p class="kicker" data-i18n="jr.kicker">Message journey</p>
+            <h2 class="section__title" data-i18n="jr.title">One click — and it is everywhere you need it</h2>
+            <p class="section__lead" data-i18n="jr.lead">Watch a message travel: checked on the way, then delivered to all your channels at once.</p>
+          </header>
+          <div class="journey">
+            <svg aria-hidden="true"></svg>
+            <div class="node node--source reveal"><span class="node__ico"><svg class="ico"><use href="#i-send" /></svg></span><b data-i18n="jr.form">Visitor presses Send</b><small data-i18n="jr.formS">Name, e-mail and phone</small></div>
+            <div class="node node--hub reveal"><span class="node__ico"><svg class="ico"><use href="#i-shield" /></svg></span><b data-i18n="jr.check">Checked on the way</b><small data-i18n="jr.checkS">Spam and typos stay outside</small></div>
+            <div class="journey__col">
+              <div class="node node--target reveal"><span class="node__ico"><svg class="ico"><use href="#i-mail" /></svg></span><b data-i18n="jr.mail">Your e-mail</b><small data-i18n="jr.mailS">A clear message in your inbox</small></div>
+              <div class="node node--target reveal"><span class="node__ico"><svg class="ico"><use href="#i-sheet" /></svg></span><b data-i18n="jr.sheet">Google Sheets</b><small data-i18n="jr.sheetS">A new row, nothing lost</small></div>
+              <div class="node node--target reveal"><span class="node__ico"><svg class="ico"><use href="#i-check-ring" /></svg></span><b data-i18n="jr.reply">Auto-reply</b><small data-i18n="jr.replyS">The customer knows you got it</small></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
       <!-- How it works -->
       <section class="section" id="how">
         <div class="container">
@@ -489,13 +511,25 @@
         <span data-i18n="ft.demo">Example website — no real messages or e-mails are sent.</span>
         <a href="#top" data-i18n="ft.top">Back to top ↑</a>
       </div>
+      <div class="container">
+        <a class="made" href="https://webworks-studio.com/" target="_blank" rel="noopener">
+          <span class="made__globe" data-emblem></span>
+          <span class="made__text">
+            <span><span data-i18n="made">Website by</span> <b>WebWorks Studio</b></span>
+            <span class="made__url">webworks-studio.com</span>
+          </span>
+        </a>
+      </div>
     </footer>
 
     <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
     <script src="js/config.js?v=1"></script>
     <script src="js/i18n.js?v=5"></script>
+    <script src="js/i18n-fx.js?v=1"></script>
     <script src="js/script.js?v=3"></script>
+    <script src="js/fx.js?v=1"></script>
+    <script src="js/emblem.js?v=1"></script>
 <script src="../ww-back.js?v=6" defer></script>
 </body>
 </html>
