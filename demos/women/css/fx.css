@@ -178,3 +178,31 @@ main { overflow-x: clip; }  /* наклонная бегущая строка н
 @keyframes emPulse { 50% { opacity: .25; } }
 @media (max-width: 900px) { .made { margin-bottom: 70px; } }  /* не под плавающими кнопками */
 @media (prefers-reduced-motion: reduce) { .made, [data-emblem] svg * { animation: none !important; } }
+
+/* ---------- Узорное полотно сайта ---------- */
+:root { --pat: url(../img/pattern.svg); --pat-dark: url(../img/pattern-dark.svg); }
+body { background: var(--pat) 0 0 / 240px, linear-gradient(180deg, #fff9f6, #fff3f7) var(--cream); }
+.section--tint { background: var(--pat) 0 0 / 240px, linear-gradient(160deg, #f4eafc, #eee0f9); }
+.section--rose { background: var(--pat) 0 0 / 240px, linear-gradient(160deg, #ffe6ee 0%, #ffd6e4 60%, #f9e0f0 100%); }
+.section--plum { background: var(--pat-dark) 0 0 / 240px, linear-gradient(160deg, #2c0f33 0%, #4d1c54 100%); }
+.hero { background: var(--pat-dark) 0 0 / 240px, radial-gradient(120% 90% at 78% 30%, #7a2a68 0%, #3b1244 45%, #190720 100%); }
+.section, .hero { box-shadow: inset 0 1px 0 rgba(201, 161, 74, .35); }
+.band::after { background: var(--pat-dark) 0 0 / 240px, linear-gradient(120deg, rgba(31, 11, 40, .86), rgba(110, 25, 80, .66)); }
+.footer { position: relative; border-top: 3px solid transparent; border-image: linear-gradient(90deg, #d6336c, #e8c878, #8a5fd6) 1; }
+
+/* ---------- Чёткий и контрастный шрифт ---------- */
+:root { --ink: #1e0c25; --muted: #46304d; --plum: #2e0f36; --plum-2: #47194f; --rose: #bd1459; --rose-2: #dc3f7c; }
+body { font-weight: 500; -webkit-font-smoothing: auto; text-rendering: optimizeLegibility; }
+.kicker { font-size: 14.5px; }
+.section__lead { font-size: 20px; }
+.nav a { color: var(--plum); font-weight: 600; }
+.svc p, .master p:not(.master__role), .why p, .faq details p { font-size: 17px; }
+.stepper li { color: #6f5876; }
+.section--plum .kicker { color: #f6d488; }
+.section--plum .section__lead { color: #fff; }
+.summary__empty, .summary__meta dt { color: rgba(255, 255, 255, .9); }
+.hero__lead, .hero__facts span, .band__text p { color: #fff; }
+.hero__lead { text-shadow: 0 1px 3px rgba(20, 4, 28, .7); }
+.hero__title { text-shadow: 0 4px 24px rgba(20, 4, 28, .55); }
+.hero__title em { text-shadow: none; }
+.footer { font-size: 15.5px; color: var(--plum); }
