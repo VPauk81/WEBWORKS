@@ -5,11 +5,61 @@
   const $ = (sel) => document.querySelector(sel);
   const $$ = (sel) => document.querySelectorAll(sel);
 
-  /* ---------- Заставка ---------- */
+  /* ---------- Заставка: проценты, салют, занавес ---------- */
   const pre = $(".preloader");
-  if (pre) {
-    setTimeout(() => pre.classList.add("is-done"), calm ? 0 : 1250);
-    setTimeout(() => pre.remove(), calm ? 0 : 2300);
+  if (pre && calm) pre.remove();
+  else if (pre) {
+    const OPEN = 1750;
+    const num = pre.querySelector(".preloader__num");
+    const start = performance.now();
+    const count = (now) => {
+      const p = Math.min((now - start) / 1600, 1);
+      num.textContent = `${Math.round(p * 100)}%`;
+      if (p < 1) requestAnimationFrame(count);
+    };
+    requestAnimationFrame(count);
+
+    const burst = () => {
+      const canvas = pre.querySelector(".preloader__burst");
+      const ctx = canvas.getContext("2d");
+      canvas.width = innerWidth;
+      canvas.height = innerHeight;
+      const colors = ["#ff2d75", "#ff5a1f", "#ffb020", "#35e0a1", "#22c3ff", "#8b5cff", "#ffffff"];
+      const reach = Math.max(innerWidth, innerHeight) / 55;
+      const bits = Array.from({ length: innerWidth < 700 ? 90 : 220 }, (_, i) => {
+        const angle = Math.random() * Math.PI * 2;
+        const speed = reach * (0.25 + Math.random() * 0.9);
+        return { x: innerWidth / 2, y: innerHeight / 2, vx: Math.cos(angle) * speed, vy: Math.sin(angle) * speed, color: colors[i % colors.length], size: 2 + Math.random() * 4 };
+      });
+      const born = performance.now();
+      const draw = (now) => {
+        const age = (now - born) / 1200;
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        if (age >= 1 || !pre.isConnected) return;
+        ctx.globalAlpha = 1 - age * age;
+        ctx.lineCap = "round";
+        bits.forEach((b) => {
+          b.x += b.vx;
+          b.y += b.vy;
+          b.vx *= 0.965;
+          b.vy = b.vy * 0.965 + 0.18;
+          ctx.strokeStyle = b.color;
+          ctx.lineWidth = b.size;
+          ctx.beginPath();
+          ctx.moveTo(b.x, b.y);
+          ctx.lineTo(b.x - b.vx * 2.5, b.y - b.vy * 2.5);
+          ctx.stroke();
+        });
+        requestAnimationFrame(draw);
+      };
+      requestAnimationFrame(draw);
+    };
+
+    setTimeout(() => {
+      pre.classList.add("is-done");
+      burst();
+    }, OPEN);
+    setTimeout(() => pre.remove(), OPEN + 1300);
   }
 
   /* ---------- Заголовок по словам (до смены языка) ---------- */

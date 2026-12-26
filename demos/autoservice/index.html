@@ -82,7 +82,7 @@
       rel="stylesheet"
     />
     <link rel="stylesheet" href="css/styles.css?v=3" />
-    <link rel="stylesheet" href="css/fx.css?v=2" />
+    <link rel="stylesheet" href="css/fx.css?v=3" />
     <link rel="preload" as="image" href="img/hero.webp" />
     <script>document.documentElement.classList.add("js");</script>
   </head>
@@ -118,15 +118,30 @@
 
     <!-- Intro screen and effects layers -->
     <div class="preloader" aria-hidden="true">
-      <div class="preloader__half preloader__half--top"></div>
-      <div class="preloader__half preloader__half--bottom"></div>
+      <i class="preloader__bar" style="--n:0;--c:#ff2d75"></i>
+      <i class="preloader__bar" style="--n:1;--c:#ff5a1f"></i>
+      <i class="preloader__bar" style="--n:2;--c:#ffb020"></i>
+      <i class="preloader__bar" style="--n:3;--c:#35e0a1"></i>
+      <i class="preloader__bar" style="--n:4;--c:#22c3ff"></i>
+      <i class="preloader__bar" style="--n:5;--c:#8b5cff"></i>
       <div class="preloader__core">
-        <svg viewBox="0 0 100 100">
-          <circle class="preloader__arc" cx="50" cy="50" r="45.5" transform="rotate(135 50 50)" />
-          <path class="preloader__needle" d="M50 50V18" />
-        </svg>
-        <b>AutoService</b>
+        <div class="preloader__dial">
+          <svg viewBox="0 0 100 100">
+            <defs>
+              <linearGradient id="preRainbow" x1="0" y1="1" x2="1" y2="0">
+                <stop offset="0" stop-color="#22c3ff" /><stop offset=".3" stop-color="#35e0a1" /><stop offset=".55" stop-color="#ffb020" />
+                <stop offset=".78" stop-color="#ff5a1f" /><stop offset="1" stop-color="#ff2d75" />
+              </linearGradient>
+            </defs>
+            <circle class="preloader__arc" cx="50" cy="50" r="45.5" transform="rotate(135 50 50)" stroke="url(#preRainbow)" />
+            <path class="preloader__needle" d="M50 50V18" />
+            <circle class="preloader__hub" cx="50" cy="50" r="5" />
+          </svg>
+          <output class="preloader__num">0%</output>
+        </div>
+        <b><span style="--n:0;--c:#ff2d75">A</span><span style="--n:1;--c:#ff5a1f">u</span><span style="--n:2;--c:#ffb020">t</span><span style="--n:3;--c:#35e0a1">o</span><span style="--n:4;--c:#22c3ff">S</span><span style="--n:5;--c:#8b5cff">e</span><span style="--n:6;--c:#ff2d75">r</span><span style="--n:7;--c:#ff5a1f">v</span><span style="--n:8;--c:#ffb020">i</span><span style="--n:9;--c:#35e0a1">c</span><span style="--n:10;--c:#22c3ff">e</span></b>
       </div>
+      <canvas class="preloader__burst"></canvas>
     </div>
     <div class="progress" aria-hidden="true"></div>
     <div class="cursor-glow" aria-hidden="true"></div>
@@ -840,7 +855,7 @@
     <script src="js/i18n-fx.js?v=2"></script>
     <script src="js/cars.js?v=2"></script>
     <script src="js/script.js?v=3"></script>
-    <script src="js/fx.js?v=1"></script>
+    <script src="js/fx.js?v=2"></script>
     <script src="js/emblem.js?v=1"></script>
 <script src="../ww-back.js?v=6" defer></script>
 </body>

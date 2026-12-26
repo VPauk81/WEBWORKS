@@ -11,44 +11,61 @@
   z-index: 200;
   display: grid;
   place-items: center;
+  overflow: hidden;
   /* страховка: если fx.js не загрузится, заставка всё равно уйдёт */
-  animation: preFailsafe 0s linear 4s forwards;
+  animation: preFailsafe 0s linear 5s forwards;
 }
-.preloader__half {
+/* шесть полос занавеса, у каждой свой цвет свечения */
+.preloader__bar {
   position: absolute;
-  left: 0;
-  width: 100%;
-  height: 50.5%;
-  background: #08090b;
-  transition: transform 0.9s cubic-bezier(0.76, 0, 0.24, 1);
+  top: 0;
+  bottom: 0;
+  left: calc(var(--n) * 100% / 6);
+  width: calc(100% / 6 + 1px);
+  background:
+    linear-gradient(0deg, var(--c), transparent 55%) bottom / 100% 100% no-repeat,
+    #0a0a12;
+  animation: preGlow 1.4s ease-in-out calc(var(--n) * -0.23s) infinite alternate;
+  transition: transform 0.8s cubic-bezier(0.76, 0, 0.24, 1) calc(var(--n) * 0.07s);
 }
-.preloader__half--top { top: 0; border-bottom: 1px solid rgba(255, 90, 31, 0.5); }
-.preloader__half--bottom { bottom: 0; }
+.preloader__bar::after { content: ""; position: absolute; inset: auto 0 0; height: 5px; background: var(--c); box-shadow: 0 0 30px 6px var(--c); }
+@keyframes preGlow { from { filter: brightness(0.45); } to { filter: brightness(1); } }
 .preloader__core {
   position: relative;
   display: grid;
   justify-items: center;
-  gap: 18px;
+  gap: 22px;
   font-family: var(--font-display);
-  transition: opacity 0.35s ease, transform 0.35s ease;
+  transition: opacity 0.35s ease, transform 0.45s ease;
 }
-.preloader__core svg {
-  width: 110px;
-  height: 110px;
-  fill: none;
-  stroke-linecap: round;
-  stroke-width: 5;
-  filter: drop-shadow(0 0 14px rgba(255, 90, 31, 0.8));
+.preloader__dial { position: relative; width: min(230px, 56vw); aspect-ratio: 1; }
+.preloader__dial::before {
+  content: "";
+  position: absolute;
+  inset: -14%;
+  border-radius: 50%;
+  background: conic-gradient(#ff2d75, #ffb020, #35e0a1, #22c3ff, #8b5cff, #ff2d75);
+  filter: blur(34px);
+  opacity: 0.75;
+  animation: preSpin 2.2s linear infinite;
 }
-.preloader__arc { stroke: var(--accent); stroke-dasharray: 214 286; stroke-dashoffset: 214; animation: preArc 1.2s cubic-bezier(0.6, 0, 0.3, 1) forwards; }
-.preloader__needle { stroke: #fff; transform-origin: 50px 50px; animation: preNeedle 1.2s cubic-bezier(0.6, 0, 0.3, 1) forwards; }
-.preloader__core b { font-size: 1.5rem; letter-spacing: 0.3em; text-transform: uppercase; }
-.preloader.is-done { pointer-events: none; }
-.preloader.is-done .preloader__core { opacity: 0; transform: scale(1.15); }
-.preloader.is-done .preloader__half--top { transform: translateY(-101%); }
-.preloader.is-done .preloader__half--bottom { transform: translateY(101%); }
+.preloader__dial::after { content: ""; position: absolute; inset: 3%; border-radius: 50%; background: rgba(10, 10, 18, 0.92); }
+.preloader__dial svg { position: relative; z-index: 1; width: 100%; height: 100%; fill: none; stroke-linecap: round; stroke-width: 6; }
+.preloader__arc { stroke-dasharray: 214 286; stroke-dashoffset: 214; animation: preArc 1.6s cubic-bezier(0.6, 0, 0.3, 1) forwards; }
+.preloader__needle { stroke: #fff; stroke-width: 3.5; transform-origin: 50px 50px; animation: preNeedle 1.6s cubic-bezier(0.6, 0, 0.3, 1) forwards; }
+.preloader__hub { fill: #ff2d75; stroke: #fff; stroke-width: 2; }
+.preloader__num { position: absolute; z-index: 1; left: 0; right: 0; bottom: 13%; text-align: center; font-size: 1.5rem; font-weight: 700; color: #fff; }
+.preloader__core b { display: flex; font-size: clamp(1.3rem, 5vw, 2.2rem); letter-spacing: 0.16em; text-transform: uppercase; }
+.preloader__core b span { color: var(--c); text-shadow: 0 0 18px var(--c); animation: preLetter 0.6s cubic-bezier(0.34, 1.7, 0.64, 1) both; animation-delay: calc(var(--n) * 0.07s); }
+.preloader__burst { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.js .preloader.is-done { pointer-events: none; }
+.preloader.is-done .preloader__core { opacity: 0; transform: scale(1.5); }
+.preloader.is-done .preloader__bar { transform: translateY(-105%); }
+.preloader.is-done .preloader__bar:nth-of-type(even) { transform: translateY(105%); }
 @keyframes preArc { to { stroke-dashoffset: 0; } }
 @keyframes preNeedle { from { transform: rotate(-135deg); } to { transform: rotate(135deg); } }
+@keyframes preSpin { to { transform: rotate(360deg); } }
+@keyframes preLetter { from { opacity: 0; transform: translateY(30px) scale(0.3) rotate(-20deg); } }
 @keyframes preFailsafe { to { visibility: hidden; } }
 
 /* ---------- Прогресс прокрутки и свечение за курсором ---------- */
@@ -123,7 +140,7 @@
 .hero__title .w {
   display: inline-block;
   animation: wordIn 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
-  animation-delay: calc(var(--i) * 0.09s + 1.45s);
+  animation-delay: calc(var(--i) * 0.09s + 2.1s);
 }
 .hero__title .accent .w {
   background: linear-gradient(90deg, var(--accent-2), var(--accent), #ffd27a, var(--accent-2));
@@ -132,7 +149,7 @@
   background-clip: text;
   color: transparent;
   animation: wordIn 0.9s cubic-bezier(0.22, 1, 0.36, 1) both, shine 5s linear infinite;
-  animation-delay: calc(var(--i) * 0.09s + 1.45s), 0s;
+  animation-delay: calc(var(--i) * 0.09s + 2.1s), 0s;
 }
 @keyframes wordIn { from { opacity: 0; translate: 0 0.7em; rotate: 4deg; filter: blur(10px); } }
 @keyframes shine { to { background-position: -300% 0; } }
