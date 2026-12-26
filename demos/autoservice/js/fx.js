@@ -155,6 +155,17 @@
     });
   }
 
+  /* ---------- «Фонарик» на узоре: за курсором, а без мыши плавает сам ---------- */
+  const lit = $(".bg__lit");
+  if (lit && !calm) {
+    const aim = (x, y) => {
+      lit.style.setProperty("--cx", `${x}px`);
+      lit.style.setProperty("--cy", `${y}px`);
+    };
+    if (mouse) addEventListener("pointermove", (e) => aim(e.clientX, e.clientY), { passive: true });
+    else addEventListener("scroll", () => aim(innerWidth * (0.5 + 0.4 * Math.sin(scrollY / 320)), innerHeight * (0.5 + 0.3 * Math.cos(scrollY / 410))), { passive: true });
+  }
+
   /* ---------- Искры на первом экране ---------- */
   const canvas = $(".hero__sparks");
   const ctx = canvas?.getContext("2d");

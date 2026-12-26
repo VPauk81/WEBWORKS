@@ -316,3 +316,39 @@
 .made b { letter-spacing: 0.04em; color: var(--text); }
 .made__url { font-size: 0.8rem; letter-spacing: 0.08em; color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
 @media (max-width: 920px) { .made { margin-bottom: 64px; } } /* не под кнопкой звонка */
+
+/* ---------- Полотно с узором ---------- */
+.bg { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
+.bg i { position: absolute; inset: 0; }
+.bg__glow {
+  inset: -20% !important;
+  background:
+    radial-gradient(38% 32% at 18% 22%, rgba(255, 90, 31, 0.30), transparent 70%),
+    radial-gradient(34% 34% at 84% 30%, rgba(139, 92, 255, 0.28), transparent 70%),
+    radial-gradient(36% 30% at 70% 82%, rgba(34, 195, 255, 0.20), transparent 70%),
+    radial-gradient(30% 30% at 20% 85%, rgba(255, 45, 117, 0.20), transparent 70%);
+  animation: aurora 18s ease-in-out infinite alternate;
+}
+@keyframes aurora { to { transform: translate(5%, -4%) rotate(8deg) scale(1.08); } }
+.bg__hex { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='97'%3E%3Cpath fill='none' stroke='%23ffffff' stroke-opacity='.09' stroke-width='1' d='M28 1 55 16.7V48L28 63.7 1 48V16.7zM28 63.7V97M1 16.7 0 16M55 16.7 56 16M1 48 0 48.7M55 48 56 48.7M28 1V0'/%3E%3C/svg%3E"); }
+/* яркий узор виден только внутри «фонарика» */
+.bg__lit {
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='97'%3E%3Cpath fill='none' stroke='%23ff8a3d' stroke-opacity='.95' stroke-width='1.6' d='M28 1 55 16.7V48L28 63.7 1 48V16.7zM28 63.7V97M1 16.7 0 16M55 16.7 56 16M1 48 0 48.7M55 48 56 48.7M28 1V0'/%3E%3C/svg%3E");
+  -webkit-mask-image: radial-gradient(circle 340px at var(--cx, 70%) var(--cy, 30%), #000, transparent);
+  mask-image: radial-gradient(circle 340px at var(--cx, 70%) var(--cy, 30%), #000, transparent);
+}
+/* разделы полупрозрачные, чтобы узор был виден; карточки плотные, чтобы текст читался */
+.section--alt { background: rgba(22, 24, 34, 0.62); border-color: rgba(255, 120, 60, 0.25); }
+.service, .review, .step, .feature, .price-panels, .faq details, .booking__form-wrap, .contacts, .stat, .tabs { background-color: rgba(17, 19, 26, 0.94); }
+.step { background-image: none; }
+
+/* ---------- Чёткий контрастный текст ---------- */
+:root { --text: #ffffff; --muted: #cdd1dc; --line: rgba(255, 255, 255, 0.14); --line-strong: rgba(255, 255, 255, 0.28); }
+body { font-weight: 500; text-rendering: optimizeLegibility; }
+h1, h2 { text-shadow: 0 2px 18px rgba(0, 0, 0, 0.65); }
+.hero__lead, .hero__facts span { color: #e4e6ee; text-shadow: 0 1px 8px rgba(0, 0, 0, 0.9); }
+.kicker { color: #ff7a45; font-weight: 700; }
+.field input::placeholder, .field textarea::placeholder { color: rgba(255, 255, 255, 0.55); }
+.marquee__track span { color: rgba(255, 255, 255, 0.7); }
+.showcase .section__sub { color: #eef0f5; }
+@media (max-width: 920px) { .bg__lit { opacity: 0.4; } }
