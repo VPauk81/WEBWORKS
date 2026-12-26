@@ -208,10 +208,18 @@ body { font-weight: 500; -webkit-font-smoothing: auto; text-rendering: optimizeL
 
 /* Телефоны: узор мельче и заметнее — на маленьком ярком экране бледный не виден */
 @media (max-width: 900px) {
-  body, .section--tint, .section--rose { background-image: url(../img/pattern-m.svg), linear-gradient(180deg, #fff9f6, #fff1f6); background-size: 170px, auto; }
-  .section--tint { background-image: url(../img/pattern-m.svg), linear-gradient(160deg, #f4eafc, #eee0f9); }
-  .section--rose { background-image: url(../img/pattern-m.svg), linear-gradient(160deg, #ffe6ee, #ffd6e4 60%, #f9e0f0); }
-  .section--plum { background-image: url(../img/pattern-dark-m.svg), linear-gradient(160deg, #2c0f33, #4d1c54); background-size: 170px, auto; }
-  .hero { background-image: url(../img/pattern-dark-m.svg), radial-gradient(120% 90% at 78% 30%, #7a2a68 0%, #3b1244 45%, #190720 100%); background-size: 170px, auto; }
-  .band::after { background-image: url(../img/pattern-dark-m.svg), linear-gradient(120deg, rgba(31, 11, 40, .86), rgba(110, 25, 80, .66)); background-size: 170px, auto; }
+  body, .section--tint, .section--rose { background-image: url(../img/pattern-m.svg?v=2), linear-gradient(180deg, #fff9f6, #fff1f6); background-size: 170px, auto; }
+  .section--tint { background-image: url(../img/pattern-m.svg?v=2), linear-gradient(160deg, #f4eafc, #eee0f9); }
+  .section--rose { background-image: url(../img/pattern-m.svg?v=2), linear-gradient(160deg, #ffe6ee, #ffd6e4 60%, #f9e0f0); }
+  .section--plum { background-image: url(../img/pattern-dark-m.svg?v=2), linear-gradient(160deg, #2c0f33, #4d1c54); background-size: 170px, auto; }
+  .hero { background-image: url(../img/pattern-dark-m.svg?v=2), radial-gradient(120% 90% at 78% 30%, #7a2a68 0%, #3b1244 45%, #190720 100%); background-size: 170px, auto; }
+  .band::after { background-image: url(../img/pattern-dark-m.svg?v=2), linear-gradient(120deg, rgba(31, 11, 40, .86), rgba(110, 25, 80, .66)); background-size: 170px, auto; }
 }
+
+/* ---------- Текст не лежит прямо на узоре: плотные подложки ---------- */
+.why, .section__head { background: rgba(255, 255, 255, .95); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); }
+.why { padding: 24px 22px; }
+.section__head { width: fit-content; max-width: min(760px, 100%); padding: 24px 30px 26px; }
+.section__head--light { background: rgba(32, 9, 40, .93); border-color: rgba(232, 200, 120, .4); }
+.footer__inner { padding: 14px 22px; border-radius: 18px; background: rgba(255, 255, 255, .95); }
+@media (max-width: 560px) { .section__head { width: 100%; padding: 18px 18px 20px; } }
