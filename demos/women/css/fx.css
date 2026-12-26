@@ -101,11 +101,11 @@ html.has-intro { overflow: hidden; }
 .why:hover .why__ico { transform: translateY(-6px) rotate(-8deg) scale(1.12); }
 
 /* ---------- Оттенки ногтей: фото руки, лак поверх настоящих ногтей ---------- */
-.shades__hand { position: relative; width: 100%; max-width: 520px; margin-inline: auto; padding: 0; overflow: hidden; background: #eff1f4; box-shadow: 0 30px 60px -30px var(--nail, #f2b8c6), var(--shadow); transition: box-shadow .4s; }
+.shades__hand { position: relative; width: 100%; max-width: 480px; margin-inline: auto; padding: 0; overflow: hidden; background: #c4c1bd; box-shadow: 0 30px 60px -30px var(--nail, #f2b8c6), var(--shadow); transition: box-shadow .4s; }
 .hand { max-height: none; }
 .nails path { fill: var(--nail, #f2b8c6); fill-opacity: .94; stroke: var(--nail, #f2b8c6); stroke-width: 1.5; stroke-linejoin: round; transition: fill .35s ease, stroke .35s ease; }
 .nail-curve path { pointer-events: none; }
-.nail-gloss path { fill: none; stroke: #fff; stroke-opacity: .7; stroke-width: 11; stroke-linecap: round; }
+.nail-gloss path { fill: none; stroke: #fff; stroke-opacity: .6; stroke-width: 7; stroke-linecap: round; }
 .spark { position: absolute; z-index: 2; width: 16px; height: 16px; margin: -8px; pointer-events: none; background: var(--c); clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%); animation: spark .8s ease-out forwards; }
 @keyframes spark { from { transform: scale(0) rotate(0); } 45% { transform: scale(1.5) rotate(90deg); } to { transform: scale(0) rotate(160deg) translateY(-30px); } }
 

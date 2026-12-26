@@ -137,7 +137,7 @@
   if (hand && art && swatches) {
     const sync = () => hand.style.setProperty("--nail", art.style.getPropertyValue("--nail"));
     sync();
-    const nails = [[15.6, 65], [44, 32], [60.5, 16], [83, 24]];
+    const nails = [[10.5, 24.5], [20.7, 10.2], [41.7, 9.4], [90.2, 18.2], [18.9, 75.2]];
     swatches.addEventListener("click", (e) => {
       if (!e.target.closest(".swatch")) return;
       sync();
