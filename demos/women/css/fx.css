@@ -180,14 +180,13 @@ main { overflow-x: clip; }  /* наклонная бегущая строка н
 @media (prefers-reduced-motion: reduce) { .made, [data-emblem] svg * { animation: none !important; } }
 
 /* ---------- Узорное полотно сайта ---------- */
-:root { --pat: url(../img/pattern.svg); --pat-dark: url(../img/pattern-dark.svg); }
-body { background: var(--pat) 0 0 / 240px, linear-gradient(180deg, #fff9f6, #fff3f7) var(--cream); }
-.section--tint { background: var(--pat) 0 0 / 240px, linear-gradient(160deg, #f4eafc, #eee0f9); }
-.section--rose { background: var(--pat) 0 0 / 240px, linear-gradient(160deg, #ffe6ee 0%, #ffd6e4 60%, #f9e0f0 100%); }
-.section--plum { background: var(--pat-dark) 0 0 / 240px, linear-gradient(160deg, #2c0f33 0%, #4d1c54 100%); }
-.hero { background: var(--pat-dark) 0 0 / 240px, radial-gradient(120% 90% at 78% 30%, #7a2a68 0%, #3b1244 45%, #190720 100%); }
+body { background: url(../img/pattern.svg) 0 0 / 240px, linear-gradient(180deg, #fff9f6, #fff3f7) var(--cream); }
+.section--tint { background: url(../img/pattern.svg) 0 0 / 240px, linear-gradient(160deg, #f4eafc, #eee0f9); }
+.section--rose { background: url(../img/pattern.svg) 0 0 / 240px, linear-gradient(160deg, #ffe6ee 0%, #ffd6e4 60%, #f9e0f0 100%); }
+.section--plum { background: url(../img/pattern-dark.svg) 0 0 / 240px, linear-gradient(160deg, #2c0f33 0%, #4d1c54 100%); }
+.hero { background: url(../img/pattern-dark.svg) 0 0 / 240px, radial-gradient(120% 90% at 78% 30%, #7a2a68 0%, #3b1244 45%, #190720 100%); }
 .section, .hero { box-shadow: inset 0 1px 0 rgba(201, 161, 74, .35); }
-.band::after { background: var(--pat-dark) 0 0 / 240px, linear-gradient(120deg, rgba(31, 11, 40, .86), rgba(110, 25, 80, .66)); }
+.band::after { background: url(../img/pattern-dark.svg) 0 0 / 240px, linear-gradient(120deg, rgba(31, 11, 40, .86), rgba(110, 25, 80, .66)); }
 .footer { position: relative; border-top: 3px solid transparent; border-image: linear-gradient(90deg, #d6336c, #e8c878, #8a5fd6) 1; }
 
 /* ---------- Чёткий и контрастный шрифт ---------- */
@@ -206,3 +205,13 @@ body { font-weight: 500; -webkit-font-smoothing: auto; text-rendering: optimizeL
 .hero__title { text-shadow: 0 4px 24px rgba(20, 4, 28, .55); }
 .hero__title em { text-shadow: none; }
 .footer { font-size: 15.5px; color: var(--plum); }
+
+/* Телефоны: узор мельче и заметнее — на маленьком ярком экране бледный не виден */
+@media (max-width: 900px) {
+  body, .section--tint, .section--rose { background-image: url(../img/pattern-m.svg), linear-gradient(180deg, #fff9f6, #fff1f6); background-size: 170px, auto; }
+  .section--tint { background-image: url(../img/pattern-m.svg), linear-gradient(160deg, #f4eafc, #eee0f9); }
+  .section--rose { background-image: url(../img/pattern-m.svg), linear-gradient(160deg, #ffe6ee, #ffd6e4 60%, #f9e0f0); }
+  .section--plum { background-image: url(../img/pattern-dark-m.svg), linear-gradient(160deg, #2c0f33, #4d1c54); background-size: 170px, auto; }
+  .hero { background-image: url(../img/pattern-dark-m.svg), radial-gradient(120% 90% at 78% 30%, #7a2a68 0%, #3b1244 45%, #190720 100%); background-size: 170px, auto; }
+  .band::after { background-image: url(../img/pattern-dark-m.svg), linear-gradient(120deg, rgba(31, 11, 40, .86), rgba(110, 25, 80, .66)); background-size: 170px, auto; }
+}
