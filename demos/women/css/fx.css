@@ -101,7 +101,7 @@ html.has-intro { overflow: hidden; }
 .why:hover .why__ico { transform: translateY(-6px) rotate(-8deg) scale(1.12); }
 
 /* ---------- Оттенки ногтей: фото руки, лак поверх настоящих ногтей ---------- */
-.shades__hand { position: relative; width: 100%; max-width: 480px; margin-inline: auto; padding: 0; overflow: hidden; background: #c4c1bd; box-shadow: 0 30px 60px -30px var(--nail, #f2b8c6), var(--shadow); transition: box-shadow .4s; }
+.shades__hand { position: relative; width: 100%; max-width: 480px; margin-inline: auto; padding: 0; overflow: hidden; background: #c3c6c9; box-shadow: 0 30px 60px -30px var(--nail, #f2b8c6), var(--shadow); transition: box-shadow .4s; }
 .hand { max-height: none; }
 .nails path { fill: var(--nail, #f2b8c6); fill-opacity: .94; stroke: var(--nail, #f2b8c6); stroke-width: 1.5; stroke-linejoin: round; transition: fill .35s ease, stroke .35s ease; }
 .nail-curve path { pointer-events: none; }
