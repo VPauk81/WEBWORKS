@@ -40,7 +40,7 @@ Per mostrare una pagina, il tuo browser carica file dai server di altri fornitor
 - Google Fonts (fonts.googleapis.com, fonts.gstatic.com; Google): i caratteri del sito;
 - flagcdn.com: le immagini delle bandiere nel selettore della lingua e nel selettore del prefisso internazionale del modulo di contatto;
 - WordPress mshots (s0.wp.com; Automattic): uno screenshot di anteprima di un progetto di esempio esterno, caricato poco prima che questa parte della pagina venga mostrata;
-- luminous-profiterole.netlify.app (Netlify): la pagina prepara in anticipo una connessione a questo server perché il progetto di esempio esterno si apra più in fretta; una connessione può quindi essere aperta già al caricamento della pagina, prima che tu clicchi sul link.
+- arduino-esp.netlify.app (Netlify): la pagina prepara in anticipo una connessione a questo server perché il progetto di esempio esterno si apra più in fretta; una connessione può quindi essere aperta già al caricamento della pagina, prima che tu clicchi sul link.
 
 Ogni fornitore tratta questi dati secondo la propria informativa sulla privacy. I link ad altri siti (il progetto di esempio online, WhatsApp, Telegram, GitHub) ti portano fuori da questo sito quando li clicchi; si applica allora l'informativa sulla privacy del sito di destinazione.
 """),
@@ -198,7 +198,7 @@ Para mostrar una página, tu navegador carga archivos desde servidores de otros 
 - Google Fonts (fonts.googleapis.com, fonts.gstatic.com; Google): las tipografías del sitio;
 - flagcdn.com: las imágenes de banderas del selector de idioma y del selector de prefijo telefónico del formulario de contacto;
 - WordPress mshots (s0.wp.com; Automattic): una captura de pantalla de vista previa de un proyecto de ejemplo externo, que se carga justo antes de mostrar esa parte de la página;
-- luminous-profiterole.netlify.app (Netlify): la página prepara de antemano una conexión con este servidor para que el proyecto de ejemplo externo se abra más rápido; por eso puede abrirse una conexión ya al cargar la página, antes de que hagas clic en el enlace.
+- arduino-esp.netlify.app (Netlify): la página prepara de antemano una conexión con este servidor para que el proyecto de ejemplo externo se abra más rápido; por eso puede abrirse una conexión ya al cargar la página, antes de que hagas clic en el enlace.
 
 Cada proveedor trata estos datos conforme a su propia política de privacidad. Los enlaces a otros sitios (el proyecto de ejemplo en línea, WhatsApp, Telegram, GitHub) te sacan de este sitio al hacer clic en ellos; entonces se aplica la política de privacidad del sitio de destino.
 """),
@@ -356,7 +356,7 @@ LEGAL["ru"] = {
 - Google Fonts (fonts.googleapis.com, fonts.gstatic.com; Google): шрифты сайта;
 - flagcdn.com: изображения флагов в переключателе языка и в выборе кода страны для телефона в форме обратной связи;
 - WordPress mshots (s0.wp.com; Automattic): снимок экрана внешнего примера проекта для предпросмотра, который загружается незадолго до показа этой части страницы;
-- luminous-profiterole.netlify.app (Netlify): страница заранее готовит соединение с этим сервером, чтобы внешний пример проекта открывался быстрее; поэтому соединение может быть установлено уже при загрузке страницы, ещё до того как вы нажмёте на ссылку.
+- arduino-esp.netlify.app (Netlify): страница заранее готовит соединение с этим сервером, чтобы внешний пример проекта открывался быстрее; поэтому соединение может быть установлено уже при загрузке страницы, ещё до того как вы нажмёте на ссылку.
 
 Каждый поставщик обрабатывает эти данные в соответствии со своей политикой конфиденциальности. Ссылки на другие сайты (действующий пример проекта, WhatsApp, Telegram, GitHub) уводят вас с этого сайта при нажатии; дальше действует политика конфиденциальности сайта назначения.
 """),

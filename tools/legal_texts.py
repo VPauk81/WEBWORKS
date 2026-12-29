@@ -60,7 +60,7 @@ To display a page, your browser loads files from servers of other providers. Whe
 - Google Fonts (fonts.googleapis.com, fonts.gstatic.com; Google): the typefaces of the website;
 - flagcdn.com: the national flag images in the language switcher and in the telephone country selector of the contact form;
 - WordPress mshots (s0.wp.com; Automattic): a preview screenshot of an external example project, loaded when that part of the page is about to be displayed;
-- luminous-profiterole.netlify.app (Netlify): the page prepares a connection to this server in advance so that the external example project opens faster, so a connection may be opened when the page loads, before you click the link.
+- arduino-esp.netlify.app (Netlify): the page prepares a connection to this server in advance so that the external example project opens faster, so a connection may be opened when the page loads, before you click the link.
 
 Each provider processes this data under its own privacy policy. Links to other websites (the live example project, WhatsApp, Telegram, GitHub) take you away from this website when you click them; the privacy policy of the target site then applies.
 """),
@@ -218,7 +218,7 @@ Aby wyświetlić stronę, przeglądarka pobiera pliki z serwerów innych dostawc
 - Google Fonts (fonts.googleapis.com, fonts.gstatic.com; Google): krój pisma strony;
 - flagcdn.com: obrazy flag w przełączniku języka i w wyborze kierunkowego kraju w formularzu kontaktowym;
 - WordPress mshots (s0.wp.com; Automattic): podgląd (zrzut ekranu) zewnętrznego projektu przykładowego, ładowany tuż przed wyświetleniem tej części strony;
-- luminous-profiterole.netlify.app (Netlify): strona z wyprzedzeniem przygotowuje połączenie z tym serwerem, aby zewnętrzny projekt przykładowy otwierał się szybciej, więc połączenie może zostać nawiązane już przy ładowaniu strony, przed kliknięciem linku.
+- arduino-esp.netlify.app (Netlify): strona z wyprzedzeniem przygotowuje połączenie z tym serwerem, aby zewnętrzny projekt przykładowy otwierał się szybciej, więc połączenie może zostać nawiązane już przy ładowaniu strony, przed kliknięciem linku.
 
 Każdy dostawca przetwarza te dane zgodnie z własną polityką prywatności. Linki do innych stron (projekt przykładowy na żywo, WhatsApp, Telegram, GitHub) po kliknięciu prowadzą poza tę stronę; obowiązuje wtedy polityka prywatności strony docelowej.
 """),

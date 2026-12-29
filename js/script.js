@@ -1989,7 +1989,7 @@
   function demoKeyOf(href){
     var m = String(href || "").match(/\/demos\/([a-z-]+)\//);
     if (m) return m[1];
-    return /luminous-profiterole\.netlify\.app/.test(String(href || "")) ? "live" : "";
+    return /arduino-esp\.netlify\.app/.test(String(href || "")) ? "live" : "";
   }
   // Examples open in the language of this page (?lang=de), like on the WebWorks site.
   // The live project has ru / pl / en / de — any other language opens it in English.
@@ -2001,7 +2001,7 @@
     var links = document.querySelectorAll("a[href]");
     for (var i = 0; i < links.length; i++){
       var raw = links[i].getAttribute("href") || "";
-      var isLive = /luminous-profiterole\.netlify\.app/.test(raw);
+      var isLive = /arduino-esp\.netlify\.app/.test(raw);
       if (!isLive && !/(^|\/)demos\/[a-z-]+\//.test(raw)) continue;
       var l = isLive && ["ru", "pl", "en", "de"].indexOf(lang) === -1 ? "en" : lang;
       var hi = raw.indexOf("#"), hash = hi >= 0 ? raw.slice(hi) : "", base = (hi >= 0 ? raw.slice(0, hi) : raw);

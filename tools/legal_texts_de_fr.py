@@ -40,7 +40,7 @@ Zur Darstellung einer Seite lädt Ihr Browser Dateien von Servern anderer Anbiet
 - Google Fonts (fonts.googleapis.com, fonts.gstatic.com; Google): die Schriftarten der Website;
 - flagcdn.com: die Flaggenbilder in der Sprachauswahl und in der Länderauswahl für die Telefonnummer im Kontaktformular;
 - WordPress mshots (s0.wp.com; Automattic): ein Vorschau-Screenshot eines externen Beispielprojekts, der geladen wird, kurz bevor dieser Teil der Seite angezeigt wird;
-- luminous-profiterole.netlify.app (Netlify): die Seite bereitet eine Verbindung zu diesem Server im Voraus vor, damit sich das externe Beispielprojekt schneller öffnet; eine Verbindung kann daher schon beim Laden der Seite aufgebaut werden, noch bevor Sie den Link anklicken.
+- arduino-esp.netlify.app (Netlify): die Seite bereitet eine Verbindung zu diesem Server im Voraus vor, damit sich das externe Beispielprojekt schneller öffnet; eine Verbindung kann daher schon beim Laden der Seite aufgebaut werden, noch bevor Sie den Link anklicken.
 
 Jeder Anbieter verarbeitet diese Daten nach seiner eigenen Datenschutzerklärung. Links zu anderen Websites (das Live-Beispielprojekt, WhatsApp, Telegram, GitHub) führen Sie beim Anklicken von dieser Website weg; es gilt dann die Datenschutzerklärung der Zielseite.
 """),
@@ -198,7 +198,7 @@ Pour afficher une page, votre navigateur charge des fichiers depuis les serveurs
 - Google Fonts (fonts.googleapis.com, fonts.gstatic.com ; Google) : les polices du site ;
 - flagcdn.com : les images de drapeaux du sélecteur de langue et du sélecteur d'indicatif du formulaire de contact ;
 - WordPress mshots (s0.wp.com ; Automattic) : une capture d'écran d'aperçu d'un projet d'exemple externe, chargée juste avant l'affichage de cette partie de la page ;
-- luminous-profiterole.netlify.app (Netlify) : la page prépare à l'avance une connexion à ce serveur pour que le projet d'exemple externe s'ouvre plus vite ; une connexion peut donc être établie dès le chargement de la page, avant que vous ne cliquiez sur le lien.
+- arduino-esp.netlify.app (Netlify) : la page prépare à l'avance une connexion à ce serveur pour que le projet d'exemple externe s'ouvre plus vite ; une connexion peut donc être établie dès le chargement de la page, avant que vous ne cliquiez sur le lien.
 
 Chaque prestataire traite ces données selon sa propre politique de confidentialité. Les liens vers d'autres sites (le projet d'exemple en ligne, WhatsApp, Telegram, GitHub) vous font quitter ce site lorsque vous cliquez dessus ; la politique de confidentialité du site de destination s'applique alors.
 """),
