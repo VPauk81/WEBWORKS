@@ -10,7 +10,7 @@
 // ID своей Google Таблицы (из её ссылки:
 // https://docs.google.com/spreadsheets/d/ЭТОТ_ID/edit)
 // Версия кода: меняется при каждом обновлении — проверить развертывание: адрес веб-приложения + ?action=version
-const CODE_VERSION = "2026-12-23 aureliq-demo";
+const CODE_VERSION = "2027-01-02 game-column";
 const SPREADSHEET_ID = "1bF083S-JgnAWPtx_3f3_PAqDJgmBEAv5nFoEAeXHHhI";
 const SHEET_NAME = "Заявки";
 // Адрес владельца теперь берётся функцией getOwnerEmail_() (см. ниже): сначала из Свойства скрипта
@@ -1222,7 +1222,7 @@ const VISITS_SHEET_NAME = "Visits";
 // действие, "Путь посетителя" — всю цепочку. Порядок столбцов не менять:
 // на него завязаны индексы VCOL ниже. Новые поля — только в конец.
 const VISITS_HEADERS = [
-  "Дата/время", "Вход / выход", "Событие", "Смотрели примеры",
+  "Дата/время", "Вход / выход", "Событие", "Смотрели примеры", "Играли в игру",
   "Язык сайта", "Язык браузера", "Просмотр видео", "Отзыв", "Часовой пояс (посетителя)",
   "Источник (домен)", "Referrer (полный)", "UTM Source", "UTM Medium",
   "UTM Campaign", "Устройство", "Разрешение экрана", "Страница",
@@ -1233,12 +1233,13 @@ const VISITS_HEADERS = [
 
 // Номера столбцов (0-based) листа "Visits"
 const VCOL = {
-  time: 0, raw: 1, event: 2, demos: 3, siteLang: 4, browserLang: 5, video: 6, review: 7, timezone: 8,
-  domain: 9, device: 14, page: 16, ua: 17, country: 18,
-  localTime: 19, id: 20, path: 21, langs: 22, last: 23, rawKeep: 24
+  time: 0, raw: 1, event: 2, demos: 3, game: 4, siteLang: 5, browserLang: 6, video: 7, review: 8, timezone: 9,
+  domain: 10, device: 15, page: 17, ua: 18, country: 19,
+  localTime: 20, id: 21, path: 22, langs: 23, last: 24, rawKeep: 25
 };
 const REVIEW_HEADER = "Отзыв";
 const DEMOS_HEADER = "Смотрели примеры";
+const GAME_HEADER = "Играли в игру";
 
 // Примеры работ: ключ (приходит с сайта) -> короткое имя в таблице. Порядок — как в портфолио
 const DEMO_NAMES = {
@@ -1362,6 +1363,47 @@ function writeVideoCell_(sheet, row, data) {
   } else {
     cell.setValue("⏸ Остановил на " + videoTimeLabel_(position) +
       " (видео " + videoTimeLabel_(duration) + ")").setBackground("#fff3b0");
+  }
+}
+
+// Пишет в ячейку "Играли в игру" строки посетителя (игра «Живая раскраска», /game/):
+//   нажал на карточку игры на сайте -> голубая,  "👀 Открыл игру"
+//   начал играть (тронул игру)      -> голубая,  "🎮 Начал играть"
+//   играет (раз в минуту)           -> голубая,  "🎮 Играет — 2 мин 10 сек"
+//   ушёл из игры                    -> зелёная (от минуты) / жёлтая (короче), "🎮 Играл — 3 мин 5 сек"
+// «Открыл» никогда не затирает «Играл»; отчёты, пришедшие не по порядку, игнорируются (побеждает новее).
+function writeGameCell_(sheet, row, data) {
+  const cell = sheet.getRange(row, VCOL.game + 1);
+  const cur = String(cell.getValue() || "");
+  const state = String(data.gameState || "");
+  const secs = Math.max(0, Math.round(Number(data.gameSeconds) || 0));
+
+  const ts = Number(data.gameTs) || 0;
+  if (ts && data.visitId) {
+    try {
+      const cache = CacheService.getScriptCache();
+      const key = "gts:" + data.visitId;
+      const prev = Number(cache.get(key)) || 0;
+      if (ts < prev) return;
+      cache.put(key, String(ts), 21600);
+    } catch (e) { /* кэша нет — пишем как есть */ }
+  }
+
+  if (state === "open") {
+    if (cur.trim() === "") cell.setValue("👀 Открыл игру").setBackground("#e3f2fd");
+    return;
+  }
+  if (state === "play") {
+    if (cur.indexOf("🎮 Играл") === 0) return;   // уже играл раньше — не затираем
+    cell.setValue("🎮 Начал играть").setBackground("#bbdefb");
+    return;
+  }
+  if (state === "progress") {
+    cell.setValue("🎮 Играет — " + videoTimeLabel_(secs)).setBackground("#bbdefb");
+    return;
+  }
+  if (state === "left") {
+    cell.setValue("🎮 Играл — " + videoTimeLabel_(secs)).setBackground(secs >= 60 ? "#a5d6a7" : "#fff3b0");
   }
 }
 
@@ -1871,7 +1913,7 @@ function getOrCreateVisitsSheet(force) {
   // Заголовки и служебные ячейки проверяем не на каждое событие, а раз в 6 часов (и при ручном запуске setupVisitsSheet) —
   // иначе каждый визит тратит время на лишние чтения листа, и строка обновляется с задержкой
   const cache = CacheService.getScriptCache();
-  if (!force && sheet && cache.get("visits:ready:v6")) return sheet;
+  if (!force && sheet && cache.get("visits:ready:v7")) return sheet;
 
   if (!sheet) {
     sheet = ss.insertSheet(VISITS_SHEET_NAME);
@@ -1886,6 +1928,12 @@ function getOrCreateVisitsSheet(force) {
   // существующие данные сдвигаются вправо вместе со столбцами
   if (hasAny && String(sheet.getRange(1, VCOL.demos + 1).getValue()) !== DEMOS_HEADER) {
     sheet.insertColumnAfter(VCOL.event + 1);
+  }
+
+  // Один раз вставляем столбец "Играли в игру" сразу после "Смотрели примеры":
+  // существующие данные сдвигаются вправо вместе со столбцами
+  if (hasAny && String(sheet.getRange(1, VCOL.game + 1).getValue()) !== GAME_HEADER) {
+    sheet.insertColumnAfter(VCOL.demos + 1);
   }
 
   // Один раз вставляем столбец "Просмотр видео" после "Язык браузера":
@@ -1913,6 +1961,7 @@ function getOrCreateVisitsSheet(force) {
     sheet.setColumnWidth(1, 190);
     sheet.setColumnWidth(VCOL.event + 1, 190);
     sheet.setColumnWidth(VCOL.demos + 1, 260);
+    sheet.setColumnWidth(VCOL.game + 1, 230);
     sheet.setColumnWidth(VCOL.video + 1, 300);
     sheet.setColumnWidth(VCOL.review + 1, 150);
     sheet.setColumnWidth(VCOL.raw + 1, 280);
@@ -1931,7 +1980,7 @@ function getOrCreateVisitsSheet(force) {
   colA.setNumberFormat("@");
   colA.setHorizontalAlignment("right");
 
-  try { cache.put("visits:ready:v6", "1", 21600); } catch (e) { /* без кэша — проверяем при каждом обращении */ }
+  try { cache.put("visits:ready:v7", "1", 21600); } catch (e) { /* без кэша — проверяем при каждом обращении */ }
 
   return sheet;
 }
@@ -2564,6 +2613,17 @@ function logVisitInner_(data) {
     return;
   }
 
+  // Быстрый путь для игры «Живая раскраска» (как у видео): правится одна ячейка «Играли в игру»
+  if (data.event === "game_progress") {
+    const gSheet = SpreadsheetApp.openById(SPREADSHEET_ID).getSheetByName(VISITS_SHEET_NAME);
+    const gRow = findVisitRowLocked_(gSheet, data.visitId);
+    if (gRow) {
+      writeGameCell_(gSheet, gRow, data);
+      SpreadsheetApp.flush();
+    }
+    return;
+  }
+
   // Перестали вводить данные (inquiry_idle) или закрыли форму (inquiry_form_closed) — «Пишут свои данные» / «Открыли описание»
   // снова становятся «Смотрит сайт 🔵» (у каждого посетителя в своей строке)
   if (data.event === "inquiry_idle" || data.event === "inquiry_form_closed") {
@@ -2782,6 +2842,7 @@ function logVisitInner_(data) {
         sheet.getRange(row, VCOL.id + 1).setValue(visitId);
         sheet.getRange(row, VCOL.path + 1, 1, 2).setValues([["", ""]]);
         sheet.getRange(row, VCOL.video + 1).setValue("").setBackground(null); sheet.getRange(row, VCOL.demos + 1).setValue("").setBackground(null);
+        sheet.getRange(row, VCOL.game + 1).setValue("").setBackground(null);
       }
 
     }
@@ -2899,6 +2960,7 @@ function logVisitInner_(data) {
         // Всё, что пришло из браузера, пишем через safeCell_ (значение на = + - @ не станет формулой) и с ограничением длины
         safeCell_(cut_(label, 60)) + ONLINE_MARK,
         demoKey ? demosCellText_([demoKey]) : "",   // Смотрели примеры
+        "",                                    // Играли в игру — заполняется позже (открыл / играет / сколько играл)
         safeCell_(cut_(lang, 20)),
         safeCell_(cut_(data.browserLang, 40)),
         "",                                    // Просмотр видео — заполняется позже
