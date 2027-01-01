@@ -10,7 +10,7 @@
 // ID своей Google Таблицы (из её ссылки:
 // https://docs.google.com/spreadsheets/d/ЭТОТ_ID/edit)
 // Версия кода: меняется при каждом обновлении — проверить развертывание: адрес веб-приложения + ?action=version
-const CODE_VERSION = "2027-01-02 game-column";
+const CODE_VERSION = "2027-01-01 game-count";
 const SPREADSHEET_ID = "1bF083S-JgnAWPtx_3f3_PAqDJgmBEAv5nFoEAeXHHhI";
 const SHEET_NAME = "Заявки";
 // Адрес владельца теперь берётся функцией getOwnerEmail_() (см. ниже): сначала из Свойства скрипта
@@ -1374,7 +1374,11 @@ function writeVideoCell_(sheet, row, data) {
 // «Открыл» никогда не затирает «Играл»; отчёты, пришедшие не по порядку, игнорируются (побеждает новее).
 function writeGameCell_(sheet, row, data) {
   const cell = sheet.getRange(row, VCOL.game + 1);
-  const cur = String(cell.getValue() || "");
+  const raw = String(cell.getValue() || "").trim();
+  // В ячейке «N/статус»: N — сколько раз открывал игру (1/👀 Открыл игру, 2/🎮 Играл — 3 мин 5 сек)
+  const m = raw.match(/^(\d+)\/(.*)$/);
+  let count = m ? Number(m[1]) : (raw ? 1 : 0);
+  const cur = m ? m[2] : raw;
   const state = String(data.gameState || "");
   const secs = Math.max(0, Math.round(Number(data.gameSeconds) || 0));
 
@@ -1390,20 +1394,23 @@ function writeGameCell_(sheet, row, data) {
   }
 
   if (state === "open") {
-    if (cur.trim() === "") cell.setValue("👀 Открыл игру").setBackground("#e3f2fd");
+    count += 1;
+    if (cur === "") cell.setValue(count + "/👀 Открыл игру").setBackground("#e3f2fd");
+    else cell.setValue(count + "/" + cur);   // статус («Играл…») не затираем, растёт только счётчик
     return;
   }
+  if (count < 1) count = 1;   // игра открыта без клика по карточке (прямая ссылка с номером визита)
   if (state === "play") {
     if (cur.indexOf("🎮 Играл") === 0) return;   // уже играл раньше — не затираем
-    cell.setValue("🎮 Начал играть").setBackground("#bbdefb");
+    cell.setValue(count + "/🎮 Начал играть").setBackground("#bbdefb");
     return;
   }
   if (state === "progress") {
-    cell.setValue("🎮 Играет — " + videoTimeLabel_(secs)).setBackground("#bbdefb");
+    cell.setValue(count + "/🎮 Играет — " + videoTimeLabel_(secs)).setBackground("#bbdefb");
     return;
   }
   if (state === "left") {
-    cell.setValue("🎮 Играл — " + videoTimeLabel_(secs)).setBackground(secs >= 60 ? "#a5d6a7" : "#fff3b0");
+    cell.setValue(count + "/🎮 Играл — " + videoTimeLabel_(secs)).setBackground(secs >= 60 ? "#a5d6a7" : "#fff3b0");
   }
 }
 
