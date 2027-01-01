@@ -10,7 +10,7 @@
 // ID своей Google Таблицы (из её ссылки:
 // https://docs.google.com/spreadsheets/d/ЭТОТ_ID/edit)
 // Версия кода: меняется при каждом обновлении — проверить развертывание: адрес веб-приложения + ?action=version
-const CODE_VERSION = "2027-01-01 game-count";
+const CODE_VERSION = "2027-01-01 time-fix";
 const SPREADSHEET_ID = "1bF083S-JgnAWPtx_3f3_PAqDJgmBEAv5nFoEAeXHHhI";
 const SHEET_NAME = "Заявки";
 // Адрес владельца теперь берётся функцией getOwnerEmail_() (см. ниже): сначала из Свойства скрипта
@@ -2132,12 +2132,46 @@ function updateOnlineMarks() {
   try { updateOnlineMarksLocked_(); } finally { releaseVisitsLock_(lk); }
 }
 
+// Таблица сама превращает «01.01.2027 9:12» в дату. getValue() тогда отдаёт Date, а String(Date) кончается словами «…стандартное время)»:
+// в «Вход / выход» и «Событии» попадало «выход время)». Приводим дату обратно к виду «дд.мм.гггг чч:мм» (в часовом поясе таблицы)
+function cellDateText_(v, sheet) {
+  if (Object.prototype.toString.call(v) === "[object Date]") {
+    if (isNaN(v.getTime())) return "";
+    let tz = APP_TIMEZONE;
+    try { tz = sheet.getParent().getSpreadsheetTimeZone() || APP_TIMEZONE; } catch (e) {}
+    return Utilities.formatDate(v, tz, "dd.MM.yyyy HH:mm");
+  }
+  return String(v || "").trim();
+}
+
+// Разовая починка уже записанных строк: вместо «время)» ставит время из «Последнего действия» (или «Даты/времени»).
+// Запустить один раз вручную: выбрать fixBrokenTimes в Apps Script и нажать «Выполнить»
+function fixBrokenTimes() {
+  const sheet = SpreadsheetApp.openById(SPREADSHEET_ID).getSheetByName(VISITS_SHEET_NAME);
+  const last = sheet ? sheet.getLastRow() : 0;
+  if (last < 2) return 0;
+  const n = last - 1, w = VCOL.last + 1;
+  const vals = sheet.getRange(2, 1, n, w).getValues();
+  let fixed = 0;
+  for (let i = 0; i < n; i++) {
+    const b = String(vals[i][VCOL.raw] || ""), c = String(vals[i][VCOL.event] || "");
+    if (b.indexOf("время)") === -1 && c.indexOf("время)") === -1) continue;
+    const src = cellDateText_(vals[i][VCOL.last], sheet) || cellDateText_(vals[i][VCOL.time], sheet);
+    const m = src.match(/(\d{1,2}:\d{2})\s*$/);
+    if (!m) continue;
+    if (b.indexOf("время)") !== -1) sheet.getRange(i + 2, VCOL.raw + 1).setValue(b.replace("время)", m[1]));
+    if (c.indexOf("время)") !== -1) sheet.getRange(i + 2, VCOL.event + 1).setValue(c.replace("время)", m[1]));
+    fixed++;
+  }
+  return fixed;
+}
+
 // Посетитель ушёл, а «Покинул сайт» не пришёл (закрыл вкладку на телефоне, пропал интернет): сигналов нет дольше ONLINE_TIMEOUT_SEC —
 // пишем «Покинул сайт – время последнего сигнала «сколько смотрел»» сами. Возвращает true, если записали
 function markLeftByTimeout_(sheet, row, id, label, bText) {
   try {
     if (!id || isLeftText_(label) || bText.indexOf("ДИАГНОСТИКА") === 0 || label.indexOf("Перешёл") === 0) return false;
-    const lastText = String(sheet.getRange(row, VCOL.last + 1).getValue() || "").trim();
+    const lastText = cellDateText_(sheet.getRange(row, VCOL.last + 1).getValue(), sheet);
     if (!/\d{1,2}:\d{2}/.test(lastText)) return false;
     const leftAt = timeOnly_(lastText);
     let watched = "";
@@ -2777,7 +2811,7 @@ function logVisitInner_(data) {
       const gotPf = pfHistText_(data.visitId);
       const watchedText = ((hasViewing_(data.visitId) || gotPf) ? " «" + fmtWatch_(mainMs_(data.visitId, !onPf)) + "»" : "") + gotPf + sentMark;
       lSheet.getRange(lRow, VCOL.event + 1).setValue(lLabel + " – " + timeOnly_(leftText) + watchedText);
-      lSheet.getRange(lRow, VCOL.last + 1).setValue(leftText);
+      lSheet.getRange(lRow, VCOL.last + 1).setNumberFormat("@").setValue(leftText);
       // строка ДИАГНОСТИКА: выход пишем и тогда, когда владелец ушёл со страницы live-портфолио (там diagnostic = false)
       if (leftIsDiag) setDiagTime_(lSheet, lRow, "", leftText, diagMark_(data));   // выход владельца
       else setLeftInB_(lSheet, lRow, leftText);
